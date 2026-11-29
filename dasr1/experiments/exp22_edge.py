@@ -4,10 +4,21 @@ Question: how many users can one cloud GPU serve, and how fast is each answer, w
 the model is split (the cloud runs layers k+1..L) versus cloud-only (the cloud runs
 every layer)? Fast-dLLM backend, bf16 rows, Dream, GSM8K.
 
-Each user is a thread with its own TCP connection, its own emulated access link (the
-relay of src/net_relay.py --duplex gives every connection its own link) and its own
-CUDA stream; the users share one copy of the edge layers on the edge GPU, whose steps
-are slowed by --slowdown (time.sleep, as in Exp21) to stand for a slower edge GPU.
+Each user is a thread with its own TCP connection and its own emulated access link (the
+relay of src/net_relay.py --duplex gives every connection its own link).
+
+Edge devices (--edge replay, the default): real users each have an edge device of their
+own, but here all users would share ONE edge GPU, which becomes the bottleneck with many
+users and deep splits (the first run, tag "lab": the split after layer 20 was limited by
+the shared edge GPU at about 1,500 answers per hour). So the edge first answers every
+question of the pool alone, computing for real and recording, step by step, the cloud's
+request, the rows it sent and its edge time (recording pass). In the timed runs every
+user replays its recording: at each step it waits --slowdown x the recorded edge time,
+as an edge GPU of its own that is --slowdown times slower than an A6000 would, and sends
+the recorded rows. The cloud computes everything for real; since answers do not depend
+on the number of users (same_as_one_user = 1 in the first run), it asks for the same
+steps, and every step is checked against the recording.
+--edge compute: every user computes on the shared edge GPU (the first run).
 All N users start together (barrier) and each answers Q = max(pool // N, min_q)
 questions from a pool of the first `pool` GSM8K problems; user u starts at question
 u * pool // N, so the users spread over the pool.
@@ -59,7 +70,27 @@ def parse_links(text):
     return out
 
 
-def run_users(runner, link, n_users, q, prompts, pool, split, k_cfg, mask_id):
+def record_pass(runner, link, prompts, split, k_cfg, mask_id):
+    """Every pool question once, alone, computing for real: {question: recording}."""
+    sock = connect(link["addr"], wait_s=120)
+    sock.settimeout(900)
+    rec = {}
+    try:
+        for qi, (case, ids) in enumerate(prompts):
+            c = session_cfg("fastdllm", split, "bf16", case["case_id"])
+            c.update(user=0, users=0, link=link["name"], config=k_cfg)
+            rec[qi] = []
+            runner.session(sock, c, ids, mask_id, record=rec[qi])
+    finally:
+        try:
+            send_frame(sock, F_BYE)
+        except OSError:
+            pass
+        sock.close()
+    return rec
+
+
+def run_users(runner, link, n_users, q, prompts, pool, split, k_cfg, mask_id, replays=None):
     """N users at once; returns one dict per answer (text still as ids)."""
     barrier = threading.Barrier(n_users)
     rows, errors, lock = [], [], threading.Lock()
@@ -79,7 +110,8 @@ def run_users(runner, link, n_users, q, prompts, pool, split, k_cfg, mask_id):
                     c = session_cfg("fastdllm", split, "bf16", case["case_id"])
                     c.update(user=u, users=n_users, link=link["name"], config=k_cfg)
                     t0 = time.time()
-                    answer, info = runner.session(sock, c, ids, mask_id)
+                    answer, info = runner.session(sock, c, ids, mask_id,
+                                                  replay=replays[qi] if replays else None)
                     with lock:
                         rows.append({"user": u, "j": j, "question": qi, "case_id": case["case_id"],
                                      "start": t0, "end": time.time(), "answer_ids": answer,
@@ -152,7 +184,10 @@ def main():
     ap.add_argument("--slowdown", type=float, default=3.0)
     ap.add_argument("--tag", default="lab")
     ap.add_argument("--device", default="cuda:0")
+    ap.add_argument("--edge", choices=["replay", "compute"], default="replay")
     a = ap.parse_args()
+    if a.split == 0:
+        a.edge = "compute"          # cloud-only: the edge computes nothing
 
     from exp9b_official_feature_cache_diagnostics import prepare_input
     from exp10d_gsm8k_refresh import gsm8k_score, load_cases
@@ -174,8 +209,9 @@ def main():
     users = [int(u) for u in a.users.split(",")]
     old = pd.read_csv(runs_path) if runs_path.is_file() else pd.DataFrame()
     print(f"Exp22 edge | {torch.cuda.get_device_name(dev)} | {a.config} (split {a.split}) | "
-          f"links {[l['name'] for l in links]} | users {users} | slowdown {a.slowdown:g}",
-          flush=True)
+          f"links {[l['name'] for l in links]} | users {users} | slowdown {a.slowdown:g} | "
+          f"edge {a.edge}", flush=True)
+    replays = None
     for link in links:
         for n in users:
             q = max(a.pool // n, a.min_q)
@@ -183,16 +219,24 @@ def main():
                              & (old["users"] == n)).sum() >= n * q:
                 print(f"  {link['name']} users={n}: already done", flush=True)
                 continue
+            if a.edge == "replay" and replays is None:
+                t_rec = time.time()
+                replays = record_pass(runner, link, prompts, a.split, a.config, mask_id)
+                print(f"  recording pass: {len(replays)} questions, "
+                      f"{sum(len(v) for v in replays.values())} steps in {time.time() - t_rec:.0f} s",
+                      flush=True)
             # warm-up: one answer over this link before the timed users start
-            run_users(runner, link, 1, 1, prompts, a.pool, a.split, a.config, mask_id)
+            run_users(runner, link, 1, 1, prompts, a.pool, a.split, a.config, mask_id, replays)
             t0 = time.time()
-            rows = run_users(runner, link, n, q, prompts, a.pool, a.split, a.config, mask_id)
+            rows = run_users(runner, link, n, q, prompts, a.pool, a.split, a.config, mask_id,
+                             replays)
             for r in rows:
                 case = prompts[r["question"]][0]
                 text = describe(tok, r.pop("answer_ids"))["text"]
                 r.update({"config": a.config, "split": a.split, "link": link["name"],
                           "mbps": link["mbps"], "rtt_ms": link["rtt_ms"], "users": n,
-                          "slowdown": runner.slow, "latency_s": r["edge_wall_s"],
+                          "slowdown": runner.slow, "edge_mode": a.edge,
+                          "latency_s": r["edge_wall_s"],
                           "ok": bool(gsm8k_score(case, text)["ok"]), "text": text})
             new = pd.DataFrame(rows).sort_values(["start"])
             if len(old):   # drop a partial earlier attempt of the same combination
@@ -217,6 +261,7 @@ def main():
                  "python": platform.python_version(), "host": platform.node()})
     meta.setdefault("configs", {})[a.config] = {
         "split": a.split, "links": links, "users": users, "slowdown": runner.slow,
+        "edge_mode": a.edge,
         "edge_gpu": torch.cuda.get_device_name(dev)}
     meta_path.write_text(json.dumps(meta, indent=2, default=str), encoding="utf-8")
     print(f"\nExp22 edge {a.config} completed. Output: {out_dir}")

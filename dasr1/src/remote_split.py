@@ -483,8 +483,14 @@ class EdgeRunner:
             torch.cuda.set_device(self.device)
         self.slow = float(slowdown)
 
-    def session(self, sock, cfg, prompt_ids, mask_id):
-        """Send BEGIN, answer STEP requests until DONE. Returns (answer ids, info)."""
+    def session(self, sock, cfg, prompt_ids, mask_id, record=None, replay=None):
+        """Send BEGIN, answer STEP requests until DONE. Returns (answer ids, info).
+
+        record  a list: every step's request, ROWS body and edge time are appended to it
+        replay  such a list from an earlier session of the same prompt (Exp22): instead of
+                computing, the edge waits slowdown x the recorded edge time and sends the
+                recorded rows, as an edge device of its own would; the cloud's requests
+                must match the recording step by step."""
         torch = self.torch
         backend = cfg["backend"]
         plen = len(prompt_ids)
@@ -516,7 +522,10 @@ class EdgeRunner:
                 f, pos, tok = unpack_step(body)
                 canvas[0, torch.from_numpy(pos)] = torch.from_numpy(tok)
                 flags[0], flags[1] = f["g"], f["p"]
-                state["up"] += self._step(sock, model, backend, canvas, f, state)
+                if replay is not None:
+                    state["up"] += self._replay(sock, f, replay, state)
+                else:
+                    state["up"] += self._step(sock, model, backend, canvas, f, state, record)
                 state["steps"] += 1
         wall = time.perf_counter() - t0
         info.update({"edge_wall_s": wall, "edge_steps": state["steps"],
@@ -524,7 +533,18 @@ class EdgeRunner:
                      "edge_up_bytes": state["up"] + sent, "edge_down_bytes": state["down"]})
         return canvas[0, plen:].clone(), info
 
-    def _step(self, sock, model, backend, canvas, f, state):
+    def _replay(self, sock, f, replay, state):
+        i = state["steps"]
+        if i >= len(replay) or replay[i][0] != _sig(f):
+            raise RuntimeError(f"replay: step {i + 1} differs from the recording "
+                               f"({_sig(f)} vs {replay[i][0] if i < len(replay) else None})")
+        _, body, ms = replay[i]
+        time.sleep(self.slow * ms / 1e3)
+        state["edge_ms"] += ms
+        state["sleep_ms"] += (self.slow - 1.0) * ms
+        return send_frame(sock, F_ROWS, body)
+
+    def _step(self, sock, model, backend, canvas, f, state, record=None):
         torch = self.torch
         dev = self.device
         lo, hi = f["chunk_lo"], f["chunk_hi"]
@@ -571,7 +591,16 @@ class EdgeRunner:
             sl = (self.slow - 1.0) * ms
             time.sleep(sl / 1e3)
             state["sleep_ms"] += sl
-        return send_frame(sock, F_ROWS, ROWS.pack(float(ms), int(f["raw"]), r, d), *payload)
+        head = ROWS.pack(float(ms), int(f["raw"]), r, d)
+        if record is not None:
+            record.append((_sig(f), b"".join([head] + [bytes(_as_bytes(x)) for x in payload]), ms))
+        return send_frame(sock, F_ROWS, head, *payload)
+
+
+def _sig(f):
+    """What the cloud asked for in one STEP (to match a replay against its recording)."""
+    return tuple(int(f[k]) for k in ("step", "mode", "chunk_lo", "chunk_hi", "send_from",
+                                     "send_to", "raw"))
 
 
 @contextmanager

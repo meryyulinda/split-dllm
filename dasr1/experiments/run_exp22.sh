@@ -5,6 +5,9 @@
 #   GPU_C=1 GPU_E=2 ...     cloud GPU, edge GPU (default 1 and 2)
 #   SMOKE=1 ...             2 configurations, 1 link, 1-2 users, 2 questions (a few minutes)
 #   SKIP_IDLE_CHECK=1 ...   start at once
+#   EDGE=compute ...        every user computes on the shared edge GPU (first run, tag "lab");
+#                           default: replay (each user replays its own recorded edge steps,
+#                           as a separate edge device; see exp22_edge.py)
 # For every configuration (cloud-only, split after layer 4, split after layer 20) it starts
 # one cloud program (exp22_cloud.py, one model copy for all users), one network emulator
 # per link (src/net_relay.py --duplex: every user gets its own link), and the edge
@@ -20,6 +23,7 @@ LINKS="${LINKS:-paper:100:20 measured:89:112}"     # name:Mbit/s:RTT ms (measure
 USERS="${USERS:-1,2,4,8,12,16}"
 POOL="${POOL:-16}"; MINQ="${MINQ:-6}"
 SLOWDOWN="${SLOWDOWN:-3}"                           # edge 3x slower than an A6000, as in the paper
+EDGE="${EDGE:-replay}"
 WAIT_SECONDS="${WAIT_SECONDS:-300}"
 CLOUD_PORT=6200
 if [ "${SMOKE:-0}" = "1" ]; then
@@ -45,9 +49,14 @@ if [ "${SKIP_IDLE_CHECK:-0}" != "1" ]; then
   done
 fi
 
-nvidia-smi pmon -s um -d 1 -o T > "gpu_pmon_exp22_${TAG}.log" 2>&1 &
+# per-process GPU use every second; restarted if nvidia-smi pmon ever exits
+( while true; do nvidia-smi pmon -s um -d 1 -o T; sleep 1; done ) >> "gpu_pmon_exp22_${TAG}.log" 2>&1 &
 PMON=$!
-cleanup() { kill ${RELAYS[@]+"${RELAYS[@]}"} ${CLOUD:+"$CLOUD"} "$PMON" 2>/dev/null; }
+cleanup() {
+  kill ${RELAYS[@]+"${RELAYS[@]}"} ${CLOUD:+"$CLOUD"} 2>/dev/null
+  local kids; kids=$(pgrep -P "$PMON")      # the running nvidia-smi pmon, then its restart loop
+  kill "$PMON" $kids 2>/dev/null
+}
 trap cleanup EXIT
 RELAYS=()
 
@@ -81,7 +90,7 @@ for item in $CONFIGS; do
   sleep 3
   CUDA_VISIBLE_DEVICES=$GPU_E python experiments/exp22_edge.py --config "$name" --split "$k" \
     --links "$spec" --users "$USERS" --pool "$POOL" --min-q "$MINQ" --slowdown "$SLOWDOWN" \
-    --tag "$TAG" || echo "$(date '+%F %T') edge program for $name failed (re-run this script to resume)"
+    --tag "$TAG" --edge "$EDGE" || echo "$(date '+%F %T') edge program for $name failed (re-run this script to resume)"
   kill ${RELAYS[@]+"${RELAYS[@]}"} "$CLOUD" 2>/dev/null
   wait "$CLOUD" 2>/dev/null
   RELAYS=(); CLOUD=""

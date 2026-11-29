@@ -1,0 +1,128 @@
+nohup: ignoring input
+2026-11-28 20:08:03 GPUs 1,1 idle, starting.
+2026-11-28 20:08:03 === cloud_only (split 0): starting the cloud program on GPU 1
+Exp22 edge | NVIDIA RTX A6000 | cloud_only (split 0) | links ['paper', 'measured'] | users [1, 2, 4, 8, 12, 16] | slowdown 3 | edge compute
+  2026-11-28 20:09:25 paper     users= 1:  16 answers in   52.6 s |  1098.1 answers/h | latency   3.28 s (median   3.17, p90   4.86) | steps  81.3 | acc 0.75
+  2026-11-28 20:10:12 paper     users= 2:  16 answers in   44.1 s |  1404.2 answers/h | latency   5.15 s (median   5.06, p90   7.01) | steps  81.3 | acc 0.75
+  2026-11-28 20:11:17 paper     users= 4:  24 answers in   61.3 s |  1540.1 answers/h | latency   9.44 s (median   9.28, p90  13.72) | steps  82.9 | acc 0.79
+  2026-11-28 20:13:34 paper     users= 8:  48 answers in  134.3 s |  1381.0 answers/h | latency  20.96 s (median  19.32, p90  32.24) | steps  81.3 | acc 0.75
+  2026-11-28 20:17:02 paper     users=12:  72 answers in  205.7 s |  1365.8 answers/h | latency  31.88 s (median  30.51, p90  49.92) | steps  80.8 | acc 0.76
+  2026-11-28 20:21:40 paper     users=16:  96 answers in  275.4 s |  1365.2 answers/h | latency  42.54 s (median  40.26, p90  65.57) | steps  81.3 | acc 0.75
+  2026-11-28 20:22:36 measured  users= 1:  16 answers in   53.3 s |  1082.9 answers/h | latency   3.32 s (median   3.42, p90   4.69) | steps  81.3 | acc 0.75
+  2026-11-28 20:23:23 measured  users= 2:  16 answers in   44.5 s |  1392.0 answers/h | latency   5.20 s (median   5.10, p90   7.02) | steps  81.3 | acc 0.75
+  2026-11-28 20:24:27 measured  users= 4:  24 answers in   60.4 s |  1564.6 answers/h | latency   9.30 s (median   9.05, p90  13.39) | steps  82.9 | acc 0.79
+  2026-11-28 20:26:41 measured  users= 8:  48 answers in  131.9 s |  1407.4 answers/h | latency  20.56 s (median  19.92, p90  31.88) | steps  81.3 | acc 0.75
+  2026-11-28 20:30:07 measured  users=12:  72 answers in  203.7 s |  1380.2 answers/h | latency  31.54 s (median  30.18, p90  49.41) | steps  80.8 | acc 0.76
+  2026-11-28 20:34:46 measured  users=16:  96 answers in  275.6 s |  1363.2 answers/h | latency  42.61 s (median  40.34, p90  66.48) | steps  81.3 | acc 0.75
+
+Exp22 edge cloud_only completed. Output: /mnt/mydisk/mery-splitdllm/split-dllm/dasr1/outputs/exp22_multiuser_lab_replay
+    config     link  users  split  answers  acc  answers_per_hour  answers_per_hour_whole_run  latency_s  latency_median_s  latency_p90_s  steps  up_mb  edge_s  edge_with_slowdown_s  cloud_gen_s  wire_s  same_as_one_user
+cloud_only    paper      1      0       16 0.75           1098.12                     1098.12       3.28              3.17           4.86  81.31    0.0     0.0                   0.0         3.25     0.0               1.0
+cloud_only    paper      2      0       16 0.75           1404.21                     1308.26       5.15              5.06           7.01  81.31    0.0     0.0                   0.0         5.13     0.0               1.0
+cloud_only    paper      4      0       24 0.79           1540.11                     1411.82       9.44              9.28          13.72  82.92    0.0     0.0                   0.0         9.41     0.0               1.0
+cloud_only    paper      8      0       48 0.75           1380.97                     1288.09      20.96             19.32          32.24  81.31    0.0     0.0                   0.0        20.94     0.0               1.0
+cloud_only    paper     12      0       72 0.76           1365.81                     1260.99      31.88             30.51          49.92  80.85    0.0     0.0                   0.0        31.85     0.0               1.0
+cloud_only    paper     16      0       96 0.75           1365.25                     1256.86      42.54             40.26          65.57  81.31    0.0     0.0                   0.0        42.51     0.0               1.0
+cloud_only measured      1      0       16 0.75           1082.85                     1082.85       3.32              3.42           4.69  81.31    0.0     0.0                   0.0         3.21     0.0               1.0
+cloud_only measured      2      0       16 0.75           1392.00                     1297.03       5.20              5.10           7.02  81.31    0.0     0.0                   0.0         5.08     0.0               1.0
+cloud_only measured      4      0       24 0.79           1564.62                     1431.29       9.30              9.05          13.39  82.92    0.0     0.0                   0.0         9.18     0.0               1.0
+cloud_only measured      8      0       48 0.75           1407.41                     1311.77      20.56             19.92          31.88  81.31    0.0     0.0                   0.0        20.45     0.0               1.0
+cloud_only measured     12      0       72 0.76           1380.19                     1273.78      31.54             30.18          49.41  80.85    0.0     0.0                   0.0        31.42     0.0               1.0
+cloud_only measured     16      0       96 0.75           1363.18                     1255.35      42.61             40.34          66.48  81.31    0.0     0.0                   0.0        42.49     0.0               1.0
+2026-11-28 20:34:51 === split4 (split 4): starting the cloud program on GPU 1
+Exp22 edge | NVIDIA RTX A6000 | split4 (split 4) | links ['paper', 'measured'] | users [1, 2, 4, 8, 12, 16] | slowdown 3 | edge replay
+  recording pass: 16 questions, 1301 steps in 162 s
+  2026-11-28 20:40:57 paper     users= 1:  16 answers in  162.0 s |   355.7 answers/h | latency  10.12 s (median  10.63, p90  13.97) | steps  81.3 | acc 0.75
+  2026-11-28 20:42:38 paper     users= 2:  16 answers in   90.3 s |   690.6 answers/h | latency  10.48 s (median  10.60, p90  14.49) | steps  81.3 | acc 0.75
+  2026-11-28 20:44:10 paper     users= 4:  24 answers in   81.0 s |  1187.5 answers/h | latency  12.26 s (median  12.44, p90  15.93) | steps  82.9 | acc 0.79
+  2026-11-28 20:46:26 paper     users= 8:  48 answers in  126.1 s |  1505.0 answers/h | latency  19.23 s (median  19.79, p90  28.23) | steps  81.3 | acc 0.75
+  2026-11-28 20:49:48 paper     users=12:  72 answers in  191.0 s |  1481.6 answers/h | latency  29.34 s (median  28.10, p90  43.98) | steps  80.8 | acc 0.76
+  2026-11-28 20:54:07 paper     users=16:  96 answers in  249.1 s |  1515.3 answers/h | latency  38.29 s (median  35.51, p90  58.26) | steps  81.3 | acc 0.75
+  2026-11-28 20:59:12 measured  users= 1:  16 answers in  288.5 s |   199.8 answers/h | latency  18.02 s (median  17.64, p90  25.50) | steps  81.3 | acc 0.75
+  2026-11-28 21:02:08 measured  users= 2:  16 answers in  158.7 s |   397.9 answers/h | latency  18.23 s (median  17.62, p90  25.85) | steps  81.3 | acc 0.75
+  2026-11-28 21:04:34 measured  users= 4:  24 answers in  129.5 s |   754.4 answers/h | latency  19.36 s (median  19.02, p90  25.24) | steps  82.9 | acc 0.79
+  2026-11-28 21:07:19 measured  users= 8:  48 answers in  148.3 s |  1326.1 answers/h | latency  21.90 s (median  20.52, p90  31.02) | steps  81.3 | acc 0.75
+  2026-11-28 21:10:48 measured  users=12:  72 answers in  192.3 s |  1511.2 answers/h | latency  28.82 s (median  27.81, p90  42.62) | steps  80.8 | acc 0.76
+  2026-11-28 21:15:17 measured  users=16:  96 answers in  252.0 s |  1510.2 answers/h | latency  38.41 s (median  35.85, p90  59.12) | steps  81.3 | acc 0.75
+
+Exp22 edge split4 completed. Output: /mnt/mydisk/mery-splitdllm/split-dllm/dasr1/outputs/exp22_multiuser_lab_replay
+    config     link  users  split  answers  acc  answers_per_hour  answers_per_hour_whole_run  latency_s  latency_median_s  latency_p90_s  steps  up_mb  edge_s  edge_with_slowdown_s  cloud_gen_s  wire_s  same_as_one_user
+cloud_only    paper      1      0       16 0.75           1098.12                     1098.12       3.28              3.17           4.86  81.31   0.00    0.00                  0.00         3.25    0.00               1.0
+cloud_only    paper      2      0       16 0.75           1404.21                     1308.26       5.15              5.06           7.01  81.31   0.00    0.00                  0.00         5.13    0.00               1.0
+cloud_only    paper      4      0       24 0.79           1540.11                     1411.82       9.44              9.28          13.72  82.92   0.00    0.00                  0.00         9.41    0.00               1.0
+cloud_only    paper      8      0       48 0.75           1380.97                     1288.09      20.96             19.32          32.24  81.31   0.00    0.00                  0.00        20.94    0.00               1.0
+cloud_only    paper     12      0       72 0.76           1365.81                     1260.99      31.88             30.51          49.92  80.85   0.00    0.00                  0.00        31.85    0.00               1.0
+cloud_only    paper     16      0       96 0.75           1365.25                     1256.86      42.54             40.26          65.57  81.31   0.00    0.00                  0.00        42.51    0.00               1.0
+cloud_only measured      1      0       16 0.75           1082.85                     1082.85       3.32              3.42           4.69  81.31   0.00    0.00                  0.00         3.21    0.00               1.0
+cloud_only measured      2      0       16 0.75           1392.00                     1297.03       5.20              5.10           7.02  81.31   0.00    0.00                  0.00         5.08    0.00               1.0
+cloud_only measured      4      0       24 0.79           1564.62                     1431.29       9.30              9.05          13.39  82.92   0.00    0.00                  0.00         9.18    0.00               1.0
+cloud_only measured      8      0       48 0.75           1407.41                     1311.77      20.56             19.92          31.88  81.31   0.00    0.00                  0.00        20.45    0.00               1.0
+cloud_only measured     12      0       72 0.76           1380.19                     1273.78      31.54             30.18          49.41  80.85   0.00    0.00                  0.00        31.42    0.00               1.0
+cloud_only measured     16      0       96 0.75           1363.18                     1255.35      42.61             40.34          66.48  81.31   0.00    0.00                  0.00        42.49    0.00               1.0
+    split4    paper      1      4       16 0.75            355.68                      355.68      10.12             10.63          13.97  81.31  37.11    0.66                  1.99        10.10    6.84               1.0
+    split4    paper      2      4       16 0.75            690.59                      638.69      10.48             10.60          14.49  81.31  37.11    0.66                  1.99        10.46    6.82               1.0
+    split4    paper      4      4       24 0.79           1187.46                     1068.78      12.26             12.44          15.93  82.92  37.57    0.69                  2.07        12.24    7.00               1.0
+    split4    paper      8      4       48 0.75           1504.95                     1372.74      19.23             19.79          28.23  81.31  37.11    0.66                  1.99        19.21    6.93               1.0
+    split4    paper     12      4       72 0.76           1481.65                     1358.72      29.34             28.10          43.98  80.85  36.92    0.65                  1.96        29.30    6.96               1.0
+    split4    paper     16      4       96 0.75           1515.30                     1389.33      38.29             35.51          58.26  81.31  37.11    0.66                  1.99        38.26    7.09               1.0
+    split4 measured      1      4       16 0.75            199.76                      199.76      18.02             17.64          25.50  81.31  37.11    0.66                  1.99        17.91   14.70               1.0
+    split4 measured      2      4       16 0.75            397.94                      363.18      18.23             17.62          25.85  81.31  37.11    0.66                  1.99        18.12   14.68               1.0
+    split4 measured      4      4       24 0.79            754.44                      667.88      19.36             19.02          25.24  82.92  37.57    0.69                  2.07        19.25   15.00               1.0
+    split4 measured      8      4       48 0.75           1326.07                     1166.83      21.90             20.52          31.02  81.31  37.11    0.66                  1.99        21.79   14.71               1.0
+    split4 measured     12      4       72 0.76           1511.18                     1350.02      28.82             27.81          42.62  80.85  36.92    0.65                  1.96        28.71   14.70               1.0
+    split4 measured     16      4       96 0.75           1510.20                     1373.32      38.41             35.85          59.12  81.31  37.11    0.66                  1.99        38.29   14.90               1.0
+2026-11-28 21:15:24 === split20 (split 20): starting the cloud program on GPU 1
+Exp22 edge | NVIDIA RTX A6000 | split20 (split 20) | links ['paper', 'measured'] | users [1, 2, 4, 8, 12, 16] | slowdown 3 | edge replay
+  recording pass: 16 questions, 1301 steps in 221 s
+  2026-11-28 21:23:31 paper     users= 1:  16 answers in  218.8 s |   263.4 answers/h | latency  13.67 s (median  14.22, p90  18.91) | steps  81.3 | acc 0.75
+  2026-11-28 21:25:45 paper     users= 2:  16 answers in  119.3 s |   527.0 answers/h | latency  13.76 s (median  14.35, p90  18.92) | steps  81.3 | acc 0.75
+  2026-11-28 21:27:34 paper     users= 4:  24 answers in   95.4 s |  1027.1 answers/h | latency  14.22 s (median  14.53, p90  17.75) | steps  82.9 | acc 0.79
+  2026-11-28 21:29:28 paper     users= 8:  48 answers in   99.7 s |  1993.7 answers/h | latency  14.58 s (median  14.73, p90  20.92) | steps  81.3 | acc 0.75
+  2026-11-28 21:31:29 paper     users=12:  72 answers in  106.5 s |  2824.1 answers/h | latency  15.46 s (median  15.41, p90  22.33) | steps  80.8 | acc 0.76
+  2026-11-28 21:33:40 paper     users=16:  96 answers in  116.4 s |  3368.9 answers/h | latency  17.25 s (median  17.33, p90  25.86) | steps  81.3 | acc 0.75
+  2026-11-28 21:39:47 measured  users= 1:  16 answers in  347.0 s |   166.1 answers/h | latency  21.68 s (median  21.61, p90  30.60) | steps  81.3 | acc 0.75
+  2026-11-28 21:43:17 measured  users= 2:  16 answers in  189.7 s |   334.4 answers/h | latency  21.71 s (median  21.54, p90  30.60) | steps  81.3 | acc 0.75
+  2026-11-28 21:46:08 measured  users= 4:  24 answers in  150.5 s |   653.9 answers/h | latency  22.40 s (median  22.73, p90  28.70) | steps  82.9 | acc 0.79
+  2026-11-28 21:49:00 measured  users= 8:  48 answers in  150.6 s |  1325.3 answers/h | latency  21.96 s (median  21.60, p90  33.06) | steps  81.3 | acc 0.75
+  2026-11-28 21:51:55 measured  users=12:  72 answers in  154.5 s |  1947.6 answers/h | latency  22.46 s (median  22.08, p90  32.75) | steps  80.8 | acc 0.76
+  2026-11-28 21:54:56 measured  users=16:  96 answers in  161.0 s |  2472.7 answers/h | latency  23.55 s (median  23.80, p90  34.61) | steps  81.3 | acc 0.75
+
+Exp22 edge split20 completed. Output: /mnt/mydisk/mery-splitdllm/split-dllm/dasr1/outputs/exp22_multiuser_lab_replay
+    config     link  users  split  answers  acc  answers_per_hour  answers_per_hour_whole_run  latency_s  latency_median_s  latency_p90_s  steps  up_mb  edge_s  edge_with_slowdown_s  cloud_gen_s  wire_s  same_as_one_user
+cloud_only    paper      1      0       16 0.75           1098.12                     1098.12       3.28              3.17           4.86  81.31   0.00    0.00                  0.00         3.25    0.00               1.0
+cloud_only    paper      2      0       16 0.75           1404.21                     1308.26       5.15              5.06           7.01  81.31   0.00    0.00                  0.00         5.13    0.00               1.0
+cloud_only    paper      4      0       24 0.79           1540.11                     1411.82       9.44              9.28          13.72  82.92   0.00    0.00                  0.00         9.41    0.00               1.0
+cloud_only    paper      8      0       48 0.75           1380.97                     1288.09      20.96             19.32          32.24  81.31   0.00    0.00                  0.00        20.94    0.00               1.0
+cloud_only    paper     12      0       72 0.76           1365.81                     1260.99      31.88             30.51          49.92  80.85   0.00    0.00                  0.00        31.85    0.00               1.0
+cloud_only    paper     16      0       96 0.75           1365.25                     1256.86      42.54             40.26          65.57  81.31   0.00    0.00                  0.00        42.51    0.00               1.0
+cloud_only measured      1      0       16 0.75           1082.85                     1082.85       3.32              3.42           4.69  81.31   0.00    0.00                  0.00         3.21    0.00               1.0
+cloud_only measured      2      0       16 0.75           1392.00                     1297.03       5.20              5.10           7.02  81.31   0.00    0.00                  0.00         5.08    0.00               1.0
+cloud_only measured      4      0       24 0.79           1564.62                     1431.29       9.30              9.05          13.39  82.92   0.00    0.00                  0.00         9.18    0.00               1.0
+cloud_only measured      8      0       48 0.75           1407.41                     1311.77      20.56             19.92          31.88  81.31   0.00    0.00                  0.00        20.45    0.00               1.0
+cloud_only measured     12      0       72 0.76           1380.19                     1273.78      31.54             30.18          49.41  80.85   0.00    0.00                  0.00        31.42    0.00               1.0
+cloud_only measured     16      0       96 0.75           1363.18                     1255.35      42.61             40.34          66.48  81.31   0.00    0.00                  0.00        42.49    0.00               1.0
+    split4    paper      1      4       16 0.75            355.68                      355.68      10.12             10.63          13.97  81.31  37.11    0.66                  1.99        10.10    6.84               1.0
+    split4    paper      2      4       16 0.75            690.59                      638.69      10.48             10.60          14.49  81.31  37.11    0.66                  1.99        10.46    6.82               1.0
+    split4    paper      4      4       24 0.79           1187.46                     1068.78      12.26             12.44          15.93  82.92  37.57    0.69                  2.07        12.24    7.00               1.0
+    split4    paper      8      4       48 0.75           1504.95                     1372.74      19.23             19.79          28.23  81.31  37.11    0.66                  1.99        19.21    6.93               1.0
+    split4    paper     12      4       72 0.76           1481.65                     1358.72      29.34             28.10          43.98  80.85  36.92    0.65                  1.96        29.30    6.96               1.0
+    split4    paper     16      4       96 0.75           1515.30                     1389.33      38.29             35.51          58.26  81.31  37.11    0.66                  1.99        38.26    7.09               1.0
+    split4 measured      1      4       16 0.75            199.76                      199.76      18.02             17.64          25.50  81.31  37.11    0.66                  1.99        17.91   14.70               1.0
+    split4 measured      2      4       16 0.75            397.94                      363.18      18.23             17.62          25.85  81.31  37.11    0.66                  1.99        18.12   14.68               1.0
+    split4 measured      4      4       24 0.79            754.44                      667.88      19.36             19.02          25.24  82.92  37.57    0.69                  2.07        19.25   15.00               1.0
+    split4 measured      8      4       48 0.75           1326.07                     1166.83      21.90             20.52          31.02  81.31  37.11    0.66                  1.99        21.79   14.71               1.0
+    split4 measured     12      4       72 0.76           1511.18                     1350.02      28.82             27.81          42.62  80.85  36.92    0.65                  1.96        28.71   14.70               1.0
+    split4 measured     16      4       96 0.75           1510.20                     1373.32      38.41             35.85          59.12  81.31  37.11    0.66                  1.99        38.29   14.90               1.0
+   split20    paper      1     20       16 0.75            263.37                      263.37      13.67             14.22          18.91  81.31  37.11    2.50                  7.51        13.65   12.36               1.0
+   split20    paper      2     20       16 0.75            526.97                      483.21      13.76             14.35          18.92  81.31  37.11    2.50                  7.51        13.73   12.35               1.0
+   split20    paper      4     20       24 0.79           1027.09                      906.56      14.22             14.53          17.75  82.92  37.57    2.58                  7.73        14.20   12.65               1.0
+   split20    paper      8     20       48 0.75           1993.70                     1737.74      14.58             14.73          20.92  81.31  37.11    2.50                  7.51        14.53   12.44               1.0
+   split20    paper     12     20       72 0.76           2824.08                     2444.14      15.46             15.41          22.33  80.85  36.92    2.48                  7.44        15.44   12.42               1.0
+   split20    paper     16     20       96 0.75           3368.88                     2979.03      17.25             17.33          25.86  81.31  37.11    2.50                  7.51        17.23   12.55               1.0
+   split20 measured      1     20       16 0.75            166.06                      166.06      21.68             21.61          30.60  81.31  37.11    2.50                  7.51        21.56   20.23               1.0
+   split20 measured      2     20       16 0.75            334.44                      303.76      21.71             21.54          30.60  81.31  37.11    2.50                  7.51        21.60   20.21               1.0
+   split20 measured      4     20       24 0.79            653.89                      574.78      22.40             22.73          28.70  82.92  37.57    2.58                  7.73        22.28   20.70               1.0
+   split20 measured      8     20       48 0.75           1325.29                     1149.42      21.96             21.60          33.06  81.31  37.11    2.50                  7.51        21.84   20.21               1.0
+   split20 measured     12     20       72 0.76           1947.59                     1680.82      22.46             22.08          32.75  80.85  36.92    2.48                  7.44        22.35   20.18               1.0
+   split20 measured     16     20       96 0.75           2472.69                     2152.45      23.55             23.80          34.61  81.31  37.11    2.50                  7.51        23.44   20.45               1.0
+2026-11-28 21:55:03 Exp22 completed. Output: outputs/exp22_multiuser_lab_replay/

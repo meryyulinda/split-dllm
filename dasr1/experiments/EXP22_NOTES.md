@@ -15,16 +15,23 @@ one cloud GPU, so the cloud can work for one user while another user's step is o
   - `paper`: 100 Mbit/s, 20 ms round trip (the paper's standard setting).
   - `measured`: 89 Mbit/s, 112 ms: the Korea-to-lab path of Exp21, fitted to its 39 answers
     (network time = steps x round trip + bytes / throughput; median error 6%).
-- Edge (`exp22_edge.py`, GPU 2): N users as threads, each with its own connection and CUDA
-  stream, sharing one copy of the edge layers; edge steps slowed 3x (`--slowdown 3`), as in the
-  paper.
+- Edge (`exp22_edge.py`, GPU 2): N users as threads, each with its own connection.
+  - First run (tag `lab`, `EDGE=compute`): all users computed on ONE shared edge GPU (slowed 3x).
+    With the split after layer 20 that shared GPU became the bottleneck (2.42 s of edge GPU per
+    answer: at most ~1,500 answers per hour), which real users with their own devices would not
+    have. Cloud-only and split 4 were not limited by it.
+  - Second run (default, `EDGE=replay`): the edge first answers each of the 16 questions alone,
+    computing for real and recording every step (the cloud's request, the rows sent, the edge
+    time). In the timed runs each user replays its recording: per step it waits 3x the recorded
+    edge time (an edge GPU of its own, 3x slower than an A6000) and sends the recorded rows. The
+    cloud computes everything for real and every step is checked against the recording.
 - Configurations: cloud-only, split after layer 4, split after layer 20.
 - Users: 1, 2, 4, 8, 12, 16, all starting together. Each user answers max(16 / N, 6) questions,
   user u starting at question u * 16 / N, and asks again as soon as it holds an answer.
 
 ## Run
 ```
-nohup bash experiments/run_exp22.sh > exp22.log 2>&1 &          # waits for idle GPUs 1, 2; ~2 h
+TAG=lab_replay nohup bash experiments/run_exp22.sh > exp22_replay.log 2>&1 &   # waits for idle GPUs 1, 2; ~2 h
 SMOKE=1 SKIP_IDLE_CHECK=1 bash experiments/run_exp22.sh > exp22_smoke.log 2>&1   # a few minutes
 ```
 Re-running the same command resumes (finished configuration/link/users are skipped).
