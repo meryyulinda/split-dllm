@@ -110,7 +110,11 @@ def load_cases():
         from exp10_common import default_score
         from exp10a_official_feature_cache_quality import make_cases
         return make_cases()[:N], default_score
-    raise ValueError(f"EXP17_DATASET must be 'gsm8k' or 'authored', not {DATASET!r}")
+    if DATASET == "hotpotqa":
+        from src.hotpotqa import hotpot_score, load_hotpotqa
+        path = Path(setting("HOTPOTQA_DATA", ROOT / "data" / "hotpotqa" / "dev_distractor_first100.jsonl"))
+        return load_hotpotqa(path, n=N), hotpot_score
+    raise ValueError(f"EXP17_DATASET must be 'gsm8k', 'authored' or 'hotpotqa', not {DATASET!r}")
 
 
 def build_backend():

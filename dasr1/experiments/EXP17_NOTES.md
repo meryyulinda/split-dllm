@@ -56,3 +56,13 @@ Outputs: `outputs/exp17_offloading_{dllm_cache,fastdllm}_dream_gsm8k_t256/`
 ## Limits
 - One cloud GPU serving one user at a time. Capacity with batching is not measured.
 - The edge is an A6000; its latency is scaled by 3 in the equation, its energy is not.
+
+## HotpotQA (long prompts)
+Same sweep on the first 10 HotpotQA questions (distractor setting, ~1,530-token prompts,
+128 new tokens), to see the cloud work saved where caching already removes most of the cloud's
+work (Exp23: 83% of the FLOPs with dLLM-Cache).
+```
+nohup bash experiments/run_exp17_hotpotqa.sh > exp17_hotpotqa.log 2>&1 &   # waits for idle GPUs 1, 2; ~1-2 h
+```
+Needs data/hotpotqa/dev_distractor_first100.jsonl (made by run_exp23.sh).
+Outputs: outputs/exp17_offloading_{dllm_cache,fastdllm}_dream_hotpotqa_t128/.

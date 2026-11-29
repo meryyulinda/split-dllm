@@ -1,0 +1,5 @@
+backend,task,config,seeds,identical_across_seeds
+dllm_cache,gsm8k,adaptive,"42,43,44",1.0
+dllm_cache,gsm8k,dllm_cache,"42,43,44",1.0
+dllm_cache,gsm8k,dllm_cache_int8,"42,43,44",1.0
+dllm_cache,gsm8k,uncached,"42,43,44",1.0

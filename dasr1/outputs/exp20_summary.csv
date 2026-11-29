@@ -1,0 +1,17 @@
+backend,task,config,paper_name,seed,n,acc,lost,gained,mcnemar_p,mean_steps,identical_to_reference
+dllm_cache,gsm8k,uncached,No cache (reference),42,100,0.86,0,0,1.0,256.0,1.0
+dllm_cache,gsm8k,dllm_cache,DASR + dLLM-Cache (bf16),42,100,0.84,3,1,0.625,256.0,0.25
+dllm_cache,gsm8k,dllm_cache_int8,DASR + dLLM-Cache (INT8),42,100,0.82,5,1,0.21875,256.0,0.2
+dllm_cache,gsm8k,adaptive,"DASR + dLLM-Cache, adaptive refresh (bf16)",42,100,0.86,2,2,1.0,256.0,0.22
+dllm_cache,humaneval,uncached,No cache (reference),42,164,0.5853658536585366,0,0,1.0,256.0,1.0
+dllm_cache,humaneval,dllm_cache,DASR + dLLM-Cache (bf16),42,164,0.5914634146341463,7,8,1.0,256.0,0.38414634146341464
+dllm_cache,humaneval,dllm_cache_int8,DASR + dLLM-Cache (INT8),42,164,0.573170731707317,7,5,0.7744140625,256.0,0.34146341463414637
+dllm_cache,humaneval,adaptive,"DASR + dLLM-Cache, adaptive refresh (bf16)",42,164,0.6219512195121951,3,9,0.14599609375,256.0,0.3902439024390244
+fastdllm,gsm8k,one_token_per_step,"No cache, one token per step (reference)",42,100,0.85,0,0,1.0,256.0,1.0
+fastdllm,gsm8k,fastdllm,DASR + Fast-dLLM (bf16),42,100,0.84,5,4,1.0,70.48,0.03
+fastdllm,gsm8k,fastdllm_int8,DASR + Fast-dLLM (INT8),42,100,0.85,4,4,1.0,69.92,0.03
+fastdllm,gsm8k,fastdllm_gamma0.7,"DASR + Fast-dLLM (bf16), gamma = 0.7",42,100,0.82,6,3,0.5078125,49.55,0.0
+fastdllm,humaneval,one_token_per_step,"No cache, one token per step (reference)",42,164,0.5914634146341463,0,0,1.0,256.0,1.0
+fastdllm,humaneval,fastdllm,DASR + Fast-dLLM (bf16),42,164,0.5670731707317073,18,14,0.5966148958541453,52.23780487804878,0.06707317073170732
+fastdllm,humaneval,fastdllm_int8,DASR + Fast-dLLM (INT8),42,164,0.5609756097560976,18,13,0.47312965989112854,52.21951219512195,0.06707317073170732
+fastdllm,humaneval,fastdllm_gamma0.7,"DASR + Fast-dLLM (bf16), gamma = 0.7",42,164,0.4695121951219512,30,10,0.0022214337732293643,38.140243902439025,0.04878048780487805

@@ -34,11 +34,18 @@ With bf16 rows the answers must equal the single-process runs on the same GPU ty
 Wire format (little endian):
   frame  = <BI type, body length> + body
   BEGIN  JSON (prompt ids and the generation settings)            edge  -> cloud
-  STEP   <IBBBIIIIIIBI> step, mode, refresh_gen, refresh_prompt, chunk_lo, chunk_hi,
-         send_from, send_to, rp_lo, rp_hi, raw, n_commits + positions (uint16) +
-         token ids (uint32)                                        cloud -> edge
-  ROWS   <fBII3x> edge_ms, raw, rows, d (16 B) + bf16 rows | INT8 deltas + fp16 scales
+  STEP   <IBBBIIIIIIBIf> step, mode, refresh_gen, refresh_prompt, chunk_lo, chunk_hi,
+         send_from, send_to, rp_lo, rp_hi, raw, n_commits, cloud_ms + positions (uint16)
+         + token ids (uint32)                                      cloud -> edge
+         raw: the INT8-delta codec must send a bf16 anchor; cloud_ms: the cloud's time
+         for the previous step (layers + sampler), from which the edge estimates the
+         link (DASR framework, dasr/controller.py)
+  ROWS   <fBIIB2x> edge_ms, codec, rows, d, gamma_low (16 B) + payload      edge -> cloud
+         codec 1 bf16 rows | 0 INT8 deltas + fp16 scales | 2 INT8 + fp16 scale per row |
+         3 INT4 (two per byte, low nibble first) + fp16 scale per 128 values;
+         gamma_low: the edge asks Fast-dLLM's sampler for the lower threshold
   DONE   JSON (last commits and the cloud's per-answer statistics)  cloud -> edge
+  PING   any body, echoed by the cloud (round-trip time)           both ways
   BYE    empty                                                     edge  -> cloud
 
 Several edges at once (Exp22): one cloud model serves every connection in its own thread
@@ -60,11 +67,14 @@ from pathlib import Path
 
 import numpy as np
 
-F_BEGIN, F_STEP, F_ROWS, F_DONE, F_BYE = 1, 2, 3, 4, 5
+F_BEGIN, F_STEP, F_ROWS, F_DONE, F_BYE, F_PING = 1, 2, 3, 4, 5, 6
 HDR = struct.Struct("<BI")
-STEP = struct.Struct("<IBBBIIIIIIBI")
-ROWS = struct.Struct("<fBII3x")    # 16 bytes: keeps the payload 2-byte aligned
+STEP = struct.Struct("<IBBBIIIIIIBIf")
+ROWS = struct.Struct("<fBIIB2x")   # 16 bytes: keeps the payload 2-byte aligned
 MODE_FULL, MODE_FULL_STORE, MODE_BLOCK = 0, 1, 2
+CODEC_DELTA, CODEC_BF16, CODEC_INT8, CODEC_INT4 = 0, 1, 2, 3
+CODEC_ID = {"bf16": CODEC_BF16, "int8_delta": CODEC_DELTA, "int8": CODEC_INT8, "int4": CODEC_INT4}
+ENCODINGS = {"bf16", "int8_delta", "int8", "int4", "auto"}   # "auto": the edge decides
 
 
 # --------------------------------------------------------------------------- framing
@@ -128,14 +138,15 @@ def pack_step(f, pos, tok):
     pos = np.asarray(pos, dtype="<u2")
     tok = np.asarray(tok, dtype="<u4")
     head = STEP.pack(f["step"], f["mode"], f["g"], f["p"], f["chunk_lo"], f["chunk_hi"],
-                     f["send_from"], f["send_to"], f["rp_lo"], f["rp_hi"], f["raw"], len(pos))
+                     f["send_from"], f["send_to"], f["rp_lo"], f["rp_hi"], f["raw"], len(pos),
+                     float(f.get("cloud_ms", 0.0)))
     return head, pos, tok
 
 
 def unpack_step(body):
     v = STEP.unpack_from(body, 0)
     keys = ("step", "mode", "g", "p", "chunk_lo", "chunk_hi", "send_from", "send_to",
-            "rp_lo", "rp_hi", "raw", "n")
+            "rp_lo", "rp_hi", "raw", "n", "cloud_ms")
     f = dict(zip(keys, v))
     n, off = f["n"], STEP.size
     pos = np.frombuffer(body, dtype="<u2", count=n, offset=off).astype(np.int64)
@@ -239,8 +250,8 @@ class RemoteLink:
         import torch
         self.kv = "n_total" in kw
         self.encoding = kw.get("encoding", "bf16")
-        if self.encoding not in {"bf16", "int8_delta"}:
-            raise ValueError(f"remote link supports bf16 and int8_delta, not {self.encoding}")
+        if self.encoding not in ENCODINGS:
+            raise ValueError(f"remote link supports {sorted(ENCODINGS)}, not {self.encoding}")
         self.anchor_interval = int(kw.get("anchor_interval", 32))
         if self.kv:
             self.n_total = int(kw["n_total"])
@@ -257,6 +268,8 @@ class RemoteLink:
         self.step, self.last_anchor = 0, 0
         self.offset, self.kind = 0, "full"
         self.stats, self.ev = [], []
+        self.gamma_low = 0            # latest lower-threshold request of the edge
+        self.t_rows = None            # end of the previous step's ROWS (cloud_ms)
         self.active = True
         self.torch = torch
 
@@ -319,7 +332,7 @@ class RemoteLink:
                     (MODE_FULL_STORE if self.cache == "dual" else MODE_FULL))
             send_from, send_to = lo, lo + m
             g = p = 0
-            raw = (self.step == 1 or self.encoding == "bf16"
+            raw = (self.step == 1 or self.encoding != "int8_delta"
                    or self.step - self.last_anchor >= self.anchor_interval)
             rp = (lo, lo + m) if mode == MODE_BLOCK else (0, 0)
             n = self.n_total
@@ -333,14 +346,16 @@ class RemoteLink:
                 g = p = 1
             prompt_now = self.rows == "all" or first or bool(p)
             send_from, send_to = (0 if prompt_now else self.split), n
-            raw = (first or (self.rows == "cache_aware" and prompt_now) or self.encoding == "bf16"
+            raw = (first or (self.rows == "cache_aware" and prompt_now)
+                   or self.encoding != "int8_delta"
                    or self.step - self.last_anchor >= self.anchor_interval)
             rp = (0, 0)
-        if raw and self.encoding != "bf16":
+        if raw and self.encoding == "int8_delta":
             self.last_anchor = self.step
         # tokens committed since the last step (the edge's copy of the sequence)
         _sync(self.device)
         t0 = time.perf_counter()
+        cloud_ms = (t0 - self.t_rows) * 1e3 if self.t_rows is not None else 0.0
         if self.record is None:  # first step: the edge built the same canvas itself
             if lo != 0 or m != n:
                 raise RuntimeError("the first step must cover the whole sequence")
@@ -351,14 +366,15 @@ class RemoteLink:
         self.record[:, lo:lo + m] = ids
         f = {"step": self.step, "mode": mode, "g": g, "p": p, "chunk_lo": lo, "chunk_hi": lo + m,
              "send_from": send_from, "send_to": send_to, "rp_lo": rp[0], "rp_hi": rp[1],
-             "raw": int(bool(raw))}
+             "raw": int(bool(raw)), "cloud_ms": cloud_ms}
         down = send_frame(self.sock, F_STEP, *pack_step(f, (idx + lo).cpu().numpy(),
                                                         vals.cpu().numpy()))
         ftype, body, up = recv_frame(self.sock)
         if ftype != F_ROWS:
             raise RuntimeError(f"expected ROWS, got frame type {ftype}")
-        edge_ms, raw_r, r, d = ROWS.unpack_from(body, 0)
-        rows = self._decode(body, ROWS.size, bool(raw_r), r, d, send_from, send_to)
+        edge_ms, codec, r, d, gamma_low = ROWS.unpack_from(body, 0)
+        self.gamma_low = int(gamma_low)
+        rows = self._decode(body, ROWS.size, int(codec), r, d, send_from, send_to)
         if self.mirror is None:
             if send_from != 0 or send_to != n:
                 raise RuntimeError("the first step must send every row")
@@ -367,20 +383,25 @@ class RemoteLink:
             self.mirror[:, send_from:send_to] = rows
         hidden = self.mirror[:, lo:lo + m].clone()
         _sync(self.device)
-        wire_ms = (time.perf_counter() - t0) * 1e3
+        self.t_rows = time.perf_counter()
+        wire_ms = (self.t_rows - t0) * 1e3
         ev["cloud_start"] = self._event()
         self.ev.append(ev)
         self.stats.append({"step": self.step, "kind": self.kind if self.kv else "full",
-                           "rows_sent": int(r), "raw": bool(raw), "refresh_gen": g,
+                           "rows_sent": int(r), "raw": bool(raw), "codec": int(codec),
+                           "gamma_low": int(gamma_low), "refresh_gen": g,
                            "refresh_prompt": p, "up_bytes": int(up), "down_bytes": int(down),
                            "edge_ms": float(edge_ms), "wire_ms": wire_ms})
         return hidden
 
-    def _decode(self, body, off, raw, r, d, lo, hi):
+    def _decode(self, body, off, codec, r, d, lo, hi):
         torch = self.torch
-        if raw:
+        if codec == CODEC_BF16:
             rows = torch.frombuffer(body, dtype=torch.bfloat16, count=r * d, offset=off)
             return rows.view(1, r, d).to(self.device)
+        if codec in (CODEC_INT8, CODEC_INT4):
+            from dasr.codecs import decode_plain
+            return decode_plain(body, off, codec == CODEC_INT4, r, d, self.device)
         q = torch.frombuffer(body, dtype=torch.int8, count=r * d, offset=off).view(1, r, d)
         s = torch.frombuffer(body, dtype=torch.float16, count=r, offset=off + r * d).view(1, r, 1)
         base = self.mirror[:, lo:hi]
@@ -483,14 +504,17 @@ class EdgeRunner:
             torch.cuda.set_device(self.device)
         self.slow = float(slowdown)
 
-    def session(self, sock, cfg, prompt_ids, mask_id, record=None, replay=None):
+    def session(self, sock, cfg, prompt_ids, mask_id, record=None, replay=None, controller=None):
         """Send BEGIN, answer STEP requests until DONE. Returns (answer ids, info).
 
         record  a list: every step's request, ROWS body and edge time are appended to it
         replay  such a list from an earlier session of the same prompt (Exp22): instead of
                 computing, the edge waits slowdown x the recorded edge time and sends the
                 recorded rows, as an edge device of its own would; the cloud's requests
-                must match the recording step by step."""
+                must match the recording step by step.
+        controller  with cfg["encoding"] == "auto": chooses the codec (and the lower-gamma
+                flag) at every step from the link it measures (dasr.controller); otherwise
+                cfg["encoding"] is used throughout (bf16, int8_delta, int8, int4)."""
         torch = self.torch
         backend = cfg["backend"]
         plen = len(prompt_ids)
@@ -499,11 +523,12 @@ class EdgeRunner:
         canvas[0, :plen] = torch.tensor(prompt_ids, dtype=torch.long)
         body = json.dumps({**cfg, "prompt_ids": list(map(int, prompt_ids))}).encode()
         t0 = time.perf_counter()
-        sent = send_frame(sock, F_BEGIN, body)
+        sent_begin = send_frame(sock, F_BEGIN, body)
         model = self.models.get(backend) if cfg.get("split", 0) > 0 else None
         flags = [1, 1]
         state = {"ref": None, "pkv": None, "edge_ms": 0.0, "steps": 0, "up": 0,
-                 "down": 0, "sleep_ms": 0.0}
+                 "down": 0, "sleep_ms": 0.0, "encoding": cfg.get("encoding", "bf16"),
+                 "ctl": controller, "t_sent": None, "codecs": {}}
         ctx = (edge_cache_session(model, self.api, plen, int(cfg.get("prompt_tail_rows", 0)),
                                   float(cfg.get("transfer_ratio", 0.25)), flags)
                if (model is not None and backend == "dllm_cache" and cfg.get("policy"))
@@ -520,17 +545,23 @@ class EdgeRunner:
                 if ftype != F_STEP:
                     raise RuntimeError(f"edge: unexpected frame type {ftype}")
                 f, pos, tok = unpack_step(body)
+                if controller is not None and state["t_sent"] is not None:
+                    controller.observe(state["last_up"], (time.perf_counter() - state["t_sent"]) * 1e3,
+                                       f["cloud_ms"], state["last_edge_ms"])
                 canvas[0, torch.from_numpy(pos)] = torch.from_numpy(tok)
                 flags[0], flags[1] = f["g"], f["p"]
                 if replay is not None:
-                    state["up"] += self._replay(sock, f, replay, state)
+                    sent = self._replay(sock, f, replay, state)
                 else:
-                    state["up"] += self._step(sock, model, backend, canvas, f, state, record)
+                    sent = self._step(sock, model, backend, canvas, f, state, record)
+                state["up"] += sent
+                state["t_sent"], state["last_up"] = time.perf_counter(), sent
                 state["steps"] += 1
         wall = time.perf_counter() - t0
         info.update({"edge_wall_s": wall, "edge_steps": state["steps"],
                      "edge_compute_ms": state["edge_ms"], "edge_sleep_ms": state["sleep_ms"],
-                     "edge_up_bytes": state["up"] + sent, "edge_down_bytes": state["down"]})
+                     "edge_up_bytes": state["up"] + sent_begin, "edge_down_bytes": state["down"],
+                     "edge_codec_steps": dict(state["codecs"])})
         return canvas[0, plen:].clone(), info
 
     def _replay(self, sock, f, replay, state):
@@ -542,6 +573,7 @@ class EdgeRunner:
         time.sleep(self.slow * ms / 1e3)
         state["edge_ms"] += ms
         state["sleep_ms"] += (self.slow - 1.0) * ms
+        state["last_edge_ms"] = self.slow * ms
         return send_frame(sock, F_ROWS, body)
 
     def _step(self, sock, model, backend, canvas, f, state, record=None):
@@ -569,12 +601,26 @@ class EdgeRunner:
         rows = h[:, f["send_from"] - lo:f["send_to"] - lo]
         r, d = int(rows.shape[1]), int(rows.shape[2])
         a, b = f["send_from"], f["send_to"]
-        if state["ref"] is None:
-            state["ref"] = torch.zeros(1, canvas.shape[1], d, dtype=torch.bfloat16, device=dev)
-        if f["raw"]:
+        enc, glow = state["encoding"], 0
+        if enc == "auto":
+            ctl = state["ctl"]
+            enc = ctl.choose(r, d) if ctl is not None else "bf16"
+            glow = ctl.gamma_flag() if ctl is not None else 0
+        state["codecs"][enc] = state["codecs"].get(enc, 0) + 1
+        if enc in ("int8", "int4"):
+            from dasr.codecs import encode_plain
+            payload = encode_plain(rows, enc == "int4")
+            codec = CODEC_INT4 if enc == "int4" else CODEC_INT8
+        elif enc == "bf16" or f["raw"]:
+            if state["ref"] is None:
+                state["ref"] = torch.zeros(1, canvas.shape[1], d, dtype=torch.bfloat16, device=dev)
             state["ref"][:, a:b] = rows
             payload = [rows.contiguous().view(torch.int16).cpu().numpy()]
+            codec = CODEC_BF16
         else:
+            if state["ref"] is None:
+                state["ref"] = torch.zeros(1, canvas.shape[1], d, dtype=torch.bfloat16, device=dev)
+            codec = CODEC_DELTA
             ref = state["ref"][:, a:b].float()
             delta = rows.float() - ref
             scale = delta.abs().amax(dim=-1, keepdim=True).clamp_min(1e-12) / 127.0
@@ -587,11 +633,12 @@ class EdgeRunner:
         _sync(dev)
         ms = e0.elapsed_time(e1)
         state["edge_ms"] += ms
+        state["last_edge_ms"] = self.slow * ms
         if self.slow > 1.0:
             sl = (self.slow - 1.0) * ms
             time.sleep(sl / 1e3)
             state["sleep_ms"] += sl
-        head = ROWS.pack(float(ms), int(f["raw"]), r, d)
+        head = ROWS.pack(float(ms), codec, r, d, int(glow))
         if record is not None:
             record.append((_sig(f), b"".join([head] + [bytes(_as_bytes(x)) for x in payload]), ms))
         return send_frame(sock, F_ROWS, head, *payload)
