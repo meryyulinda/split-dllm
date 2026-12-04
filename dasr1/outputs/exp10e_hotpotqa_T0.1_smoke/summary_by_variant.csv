@@ -1,0 +1,5 @@
+variant,alg,prompt_tail_rows,policy,runs,exact_final,exact_trajectory,first_token_equal,baseline_ok,cache_ok,regressions,improvements,diverged_at_pos0,median_first_divergent_step,mean_gen_refresh_frac,mean_prompt_refresh_frac,mean_row_work_frac,baseline_no_answer,cache_no_answer,baseline_acc,cache_acc,mcnemar_p
+A0_origin_official,origin,0,"fixed(Kp=100,Kr=7,rho=0.25)",2,1,1,1,1,1,0,0,1,50.0,0.1484375,0.015625,0.0455225592760264,2,2,0.5,0.5,1.0
+A1_origin_tailfix,origin,1,"fixed(Kp=100,Kr=7,rho=0.25)",2,1,1,2,1,1,0,0,0,54.0,0.1484375,0.015625,0.04575613395787029,2,2,0.5,0.5,1.0
+B0_entropy_official,entropy,0,"fixed(Kp=100,Kr=7,rho=0.25)",2,1,1,2,1,1,0,0,0,3.0,0.1484375,0.015625,0.0455225592760264,2,2,0.5,0.5,1.0
+B1_entropy_tailfix,entropy,1,"fixed(Kp=100,Kr=7,rho=0.25)",2,0,0,2,1,1,0,0,0,3.0,0.1484375,0.015625,0.04575613395787029,2,2,0.5,0.5,1.0

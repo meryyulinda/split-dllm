@@ -1,0 +1,9 @@
+variant,task,runs,exact_final,exact_trajectory,first_token_equal,baseline_ok,cache_ok,regressions,improvements,diverged_at_pos0,median_first_divergent_step,mean_gen_refresh_frac,mean_prompt_refresh_frac,mean_row_work_frac,baseline_no_answer,cache_no_answer,baseline_acc,cache_acc,mcnemar_p
+A0_origin_official,comparison,1,1,1,1,1,1,0,0,0,,0.1484375,0.015625,0.04696352691218134,1,1,1.0,1.0,1.0
+A1_origin_tailfix,comparison,1,1,1,1,1,1,0,0,0,,0.1484375,0.015625,0.04720835915368277,1,1,1.0,1.0,1.0
+B0_entropy_official,comparison,1,1,1,1,1,1,0,0,0,,0.1484375,0.015625,0.04696352691218134,1,1,1.0,1.0,1.0
+B1_entropy_tailfix,comparison,1,0,0,1,1,1,0,0,0,3.0,0.1484375,0.015625,0.04720835915368277,1,1,1.0,1.0,1.0
+A0_origin_official,bridge,1,0,0,0,0,0,0,0,1,50.0,0.1484375,0.015625,0.04408159163987146,1,1,0.0,0.0,1.0
+A1_origin_tailfix,bridge,1,0,0,1,0,0,0,0,0,54.0,0.1484375,0.015625,0.04430390876205781,1,1,0.0,0.0,1.0
+B0_entropy_official,bridge,1,0,0,1,0,0,0,0,0,3.0,0.1484375,0.015625,0.04408159163987146,1,1,0.0,0.0,1.0
+B1_entropy_tailfix,bridge,1,0,0,1,0,0,0,0,0,3.0,0.1484375,0.015625,0.04430390876205781,1,1,0.0,0.0,1.0

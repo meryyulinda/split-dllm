@@ -1,0 +1,114 @@
+model,variant,case_id,gold,extracted,ok,n_tokens,nfe,wall_s,text,forwards,rows_sent,rows_exact_dup,rows_near_dup,up_bytes,down_bytes,same_as_ref,same_as_exact_ref
+llada2,ref,gsm8k_0000,18.0,3.0,False,64,,15.88,"Let's break this down step by step:
+
+1. **Eggs laid per day**:  
+   Janet’s ducks lay **16 eggs per day**.
+
+2. **Eggs eaten for breakfast**:  
+   She eats **3 eggs** for breakfast every morning.
+
+3. **",,,,,,,True,False
+llada2,ref,gsm8k_0001,3.0,2.0,False,64,,11.35,"Let's break this down step by step:
+
+1. The robe requires **2 bolts of blue fiber**.
+2. It also requires **half that much white fiber** as blue fiber.
+
+   - ""Half that much"" refers to half of 2 bolts.
+   - Half of 2",,,,,,,True,False
+llada2,window,gsm8k_0000,18.0,3.0,False,64,53.0,14.92,"Let's break this down step by step:
+
+1. **Eggs laid per day**:  
+   Janet’s ducks lay **16 eggs per day**.
+
+2. **Eggs eaten for breakfast**:  
+   She eats **3 eggs** for breakfast every morning.
+
+3. **",,,,,,,True,False
+llada2,window,gsm8k_0001,3.0,2.0,False,64,42.0,11.61,"Let's break this down step by step:
+
+1. The robe requires **2 bolts of blue fiber**.
+2. It also requires **half that much white fiber** as blue fiber.
+
+   - ""Half that much"" refers to half of 2 bolts.
+   - Half of 2",,,,,,,True,False
+llada2,cached,gsm8k_0000,18.0,3.0,False,64,54.0,7.89,"Let's break this down step by step:
+
+1. **Eggs laid per day**:  
+   Janet’s ducks lay **16 eggs per day**.
+
+2. **Eggs eaten for breakfast**:  
+   She eats **3 eggs** every morning.
+
+3. **Eggs",,,,,,,False,True
+llada2,cached,gsm8k_0001,3.0,1.0,False,64,44.0,6.96,"Let's break this down step by step:
+
+1. The robe requires **2 bolts of blue fiber**.
+2. It also requires **half that much white fiber** as blue fiber.
+
+So, half of 2 bolts is:
+
+2 ÷ 2 = 1 bolt of white fiber",,,,,,,False,True
+llada2,window_split,gsm8k_0000,18.0,3.0,False,64,53.0,16.53,"Let's break this down step by step:
+
+1. **Eggs laid per day**:  
+   Janet’s ducks lay **16 eggs per day**.
+
+2. **Eggs eaten for breakfast**:  
+   She eats **3 eggs** for breakfast every morning.
+
+3. **",53.0,8544.0,360.0,3237.0,34997072.0,424.0,True,False
+llada2,window_split,gsm8k_0001,3.0,2.0,False,64,42.0,11.3,"Let's break this down step by step:
+
+1. The robe requires **2 bolts of blue fiber**.
+2. It also requires **half that much white fiber** as blue fiber.
+
+   - ""Half that much"" refers to half of 2 bolts.
+   - Half of 2",42.0,4768.0,149.0,1437.0,19530400.0,336.0,True,False
+llada2,split_bf16,gsm8k_0000,18.0,3.0,False,64,54.0,7.74,"Let's break this down step by step:
+
+1. **Eggs laid per day**:  
+   Janet’s ducks lay **16 eggs per day**.
+
+2. **Eggs eaten for breakfast**:  
+   She eats **3 eggs** every morning.
+
+3. **Eggs",54.0,1856.0,0.0,4.0,7603040.0,432.0,False,True
+llada2,split_bf16,gsm8k_0001,3.0,1.0,False,64,44.0,6.85,"Let's break this down step by step:
+
+1. The robe requires **2 bolts of blue fiber**.
+2. It also requires **half that much white fiber** as blue fiber.
+
+So, half of 2 bolts is:
+
+2 ÷ 2 = 1 bolt of white fiber",44.0,1472.0,0.0,2.0,6030016.0,352.0,False,True
+llada2,split_int8_abs,gsm8k_0000,18.0,3.0,False,64,52.0,7.41,"Let's break this down step by step:
+
+1. **Eggs laid per day**:  
+   Janet’s ducks lay **16 eggs per day**.
+
+2. **Eggs eaten for breakfast**:  
+   She eats **3 eggs** every morning.
+
+3. **Eggs",52.0,1792.0,0.0,1.0,3674432.0,416.0,False,True
+llada2,split_int8_abs,gsm8k_0001,3.0,1.0,False,64,39.0,6.25,"Let's break this down step by step:
+
+1. The robe requires **2 bolts of blue fiber**.
+2. It also requires **half as much white fiber** as blue fiber.
+   - Half of 2 bolts is:  
+     $ \frac{2}{2} = 1",39.0,1312.0,0.0,0.0,2690224.0,312.0,False,False
+llada2,split_int4_group,gsm8k_0000,18.0,3.0,False,64,54.0,9.03,"Let's break this down step by step:
+
+1. **Total eggs laid per day**:  
+   Janet’s ducks lay **16 eggs per day**.
+
+2. **Eggs Janet eats for breakfast**:  
+   She eats **3 eggs every morning** for breakfast.
+
+3.",54.0,1856.0,0.0,1.0,1960800.0,432.0,False,False
+llada2,split_int4_group,gsm8k_0001,3.0,1.0,False,64,38.0,6.41,"Let's break this down step by step:
+
+1. The robe takes **2 bolts of blue fiber**.
+2. It also takes **half that much white fiber** as blue fiber.
+
+So, calculate the amount of white fiber:
+- Half of 2 bolts = 1 bolt of white",38.0,1280.0,0.0,0.0,1352288.0,304.0,False,False

@@ -1,0 +1,25 @@
+{
+  "model": "inclusionAI/LLaDA2.0-mini",
+  "revision": "dad945cac317da394b390f82c7b40691d8a881ed",
+  "n_layers": 20,
+  "hidden": 2048,
+  "split": 4,
+  "new_tokens": 64,
+  "block": 32,
+  "threshold": 0.95,
+  "seed": 42,
+  "codecs": [
+    "bf16",
+    "int8_abs",
+    "int4_group"
+  ],
+  "sampler": "released",
+  "n": 2,
+  "smoke": true,
+  "torch": "2.5.1+cu124",
+  "transformers": "4.57.1",
+  "python": "3.10.22",
+  "gpus": [
+    "NVIDIA RTX A6000"
+  ]
+}

@@ -1,0 +1,5 @@
+case_id,task,alg,seed,prompt_tokens,gold_answer,baseline_ok,baseline_extracted,baseline_text,baseline_eos,pos0_commit_step,pos0_commit_prob,pos0_commit_margin
+hotpot_0000,comparison,origin,42,1284,yes,True,Yes,Yes,127,50,0.6308047771453857,0.29315927624702454
+hotpot_0000,comparison,entropy,42,1284,yes,True,Yes,Yes,127,2,0.8822556138038635,0.8222173452377319
+hotpot_0001,bridge,origin,42,1427,Chief of Protocol,False,Shirley Temple Black,Shirley Temple Black,123,50,0.9901835322380066,0.9896358847618103
+hotpot_0001,bridge,entropy,42,1427,Chief of Protocol,False,No,No,127,2,0.1751892864704132,0.047018080949783325
