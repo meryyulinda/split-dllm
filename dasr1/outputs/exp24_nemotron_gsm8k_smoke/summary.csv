@@ -1,0 +1,5 @@
+variant,answers,accuracy,same_as_ref,same_as_exact_ref,forwards_per_answer,rows_per_answer,up_MB_per_answer,exact_dup_share,near_dup_share,dasr_rows_per_answer,no_cache_rows_per_answer,no_cache_bf16_MB_per_answer
+ref,2,0.0,2,2,,,,,,,,
+split_bf16,2,0.0,2,2,46.0,1517.5,12.432096,0.0,0.0,1517.5,5729.5,46.9368
+split_int8_abs,2,0.5,0,0,46.5,1533.5,6.285027,0.0,0.0,1533.5,5737.5,47.002344
+split_int4_group,2,0.0,0,0,39.5,1309.5,2.766296,0.0,0.0,1309.5,4996.0,40.927864

@@ -1,0 +1,26 @@
+{
+  "model": "nvidia/Nemotron-Labs-Diffusion-8B",
+  "revision": "16c67f0560b912e93e0cabb6e0c4f5c3086d95fc",
+  "n_layers": 34,
+  "hidden": 4096,
+  "split": 7,
+  "new_tokens": 256,
+  "block": 32,
+  "threshold": 0.9,
+  "seed": 42,
+  "codecs": [
+    "bf16",
+    "int8_abs",
+    "int4_group"
+  ],
+  "sampler": "greedy",
+  "n": 10,
+  "smoke": false,
+  "torch": "2.5.1+cu124",
+  "transformers": "5.0.0",
+  "python": "3.10.22",
+  "gpus": [
+    "NVIDIA RTX A6000",
+    "NVIDIA RTX A6000"
+  ]
+}

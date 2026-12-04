@@ -1,0 +1,7 @@
+# Exp24: nvidia/Nemotron-Labs-Diffusion-8B (revision 16c67f0560b912e93e0cabb6e0c4f5c3086d95fc)
+# torch comes from the base environment (>= 2.5); see envs/setup_blockcausal_envs.sh
+transformers==5.0.0
+huggingface_hub
+accelerate
+pandas
+numpy

@@ -1,0 +1,65 @@
+model,variant,case_id,gold,extracted,ok,n_tokens,nfe,wall_s,text,forwards,rows_sent,rows_exact_dup,rows_near_dup,up_bytes,down_bytes,same_as_ref,same_as_exact_ref
+nemotron,ref,gsm8k_0000,18.0,16.0,False,64,46,11.1,"Janet’s ducks lay 16 eggs per day.
+
+She eats 3 for breakfast.
+
+She bakes muffins for her friends using 4 eggs.
+
+So total eggs used or not sold: 3 + 4 = 7 eggs.
+
+Eggs remaining for sale: 16 - ",,,,,,,True,True
+nemotron,ref,gsm8k_0001,3.0,2.0,False,64,44,10.06,"The robe requires 2 bolts of blue fiber.
+
+It also requires ""half that much white fiber.""  
+""Half that much"" refers to half of the blue fiber amount.  
+So, white fiber = ½ × 2 bolts = 1 bolt.
+
+Total bolts = blue + white = 2 +",,,,,,,True,True
+nemotron,split_bf16,gsm8k_0000,18.0,16.0,False,64,46,11.78,"Janet’s ducks lay 16 eggs per day.
+
+She eats 3 for breakfast.
+
+She bakes muffins for her friends using 4 eggs.
+
+So total eggs used or not sold: 3 + 4 = 7 eggs.
+
+Eggs remaining for sale: 16 - ",47.0,1570.0,0.0,0.0,12862192.0,376.0,True,True
+nemotron,split_bf16,gsm8k_0001,3.0,2.0,False,64,44,10.66,"The robe requires 2 bolts of blue fiber.
+
+It also requires ""half that much white fiber.""  
+""Half that much"" refers to half of the blue fiber amount.  
+So, white fiber = ½ × 2 bolts = 1 bolt.
+
+Total bolts = blue + white = 2 +",45.0,1465.0,0.0,0.0,12002000.0,360.0,True,True
+nemotron,split_int8_abs,gsm8k_0000,18.0,-7.0,False,64,45,11.7,"Janet’s ducks lay 16 eggs per day.
+
+She eats 3 for breakfast.
+
+She bakes muffins for her friends using 4 eggs.
+
+So total eggs used = 3 + 4 = 7 eggs.
+
+Eggs remaining to sell = 16 - 7 = ",46.0,1538.0,0.0,0.0,6303460.0,368.0,False,False
+nemotron,split_int8_abs,gsm8k_0001,3.0,3.0,True,47,46,10.96,"The robe requires 2 bolts of blue fiber.
+
+It also requires half that much white fiber.
+
+Half of 2 bolts is 1 bolt.
+
+So, total bolts = 2 + 1 = 3.
+
+#### 3",47.0,1529.0,0.0,0.0,6266594.0,376.0,False,False
+nemotron,split_int4_group,gsm8k_0000,18.0,4.0,False,64,40,10.05,"First, let's understand the problem step by step:
+
+1. Janet's ducks lay 16 eggs per day.
+2. She eats 3 eggs for breakfast every morning.
+3. She bakes muffins for her friends every day with 4 eggs.
+4. She sells the remainder at the farmers",41.0,1378.0,0.0,0.0,2910992.0,328.0,False,False
+nemotron,split_int4_group,gsm8k_0001,3.0,2.0,False,64,37,9.55,"The problem states:
+
+> A robe takes 2 bolts of blue fiber and half that much white fiber. How many bolts in total does it take?
+
+Let's break it down step by step:
+
+1. **Blue fiber**: 2 bolts
+2. **White fiber**: ""Half that much"" means half of the",38.0,1241.0,0.0,0.0,2621600.0,304.0,False,False
