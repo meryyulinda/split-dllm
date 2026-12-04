@@ -144,10 +144,11 @@ class BoundaryProbe(KVBlockLink):
             diff = (rows.float() - prev.float()).abs().amax(dim=-1)
             rel = diff / rows.float().abs().amax(dim=-1).clamp_min(1e-6)
             near = (rel <= 1e-3) & seen
-            self.last[lo:hi] = rows
-            self.seen[lo:hi] = True
+            # count before the update below: prev and seen are views of the buffers it overwrites
             probe = {"pos_lo": lo, "pos_hi": hi, "rows_seen_before": int(seen.sum()),
                      "rows_exact_dup": int(same.sum()), "rows_near_dup": int(near.sum())}
+            self.last[lo:hi] = rows
+            self.seen[lo:hi] = True
         out = super()._on_boundary(module, args, kwargs)
         if probe is not None:
             self.stats[-1].update(probe)

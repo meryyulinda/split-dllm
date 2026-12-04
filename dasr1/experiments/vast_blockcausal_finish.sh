@@ -2,6 +2,7 @@
 # Watcher on the lab server (from dasr1/): waits until run_vast_blockcausal.sh on the rented
 # machine prints "ALL RUNS FINISHED", copies outputs and logs back into this dasr1/, and
 # destroys the Vast instance. After MAX_HOURS it copies what exists and destroys it anyway.
+# One watcher per instance; logs go to vast_logs/<instance id>/.
 #   PORT=<ssh port> ADDR=<ip> ID=<instance id> nohup bash experiments/vast_blockcausal_finish.sh > vast_finish.log 2>&1 &
 set -uo pipefail
 : "${PORT:?set PORT}" "${ADDR:?set ADDR}" "${ID:?set ID}"
@@ -23,7 +24,7 @@ while true; do
 done
 
 ok=1
-mkdir -p outputs vast_logs
+mkdir -p outputs "vast_logs/$ID"
 copy() {  # $1 = remote pattern under dasr1/, $2 = local folder; skips patterns with no match
   "${SSH[@]}" "ls -d $REMOTE/$1" > /dev/null 2>&1 || { log "nothing to copy for $1"; return; }
   scp -i "$KEY" -P "$PORT" -o BatchMode=yes -r "root@$ADDR:$REMOTE/$1" "$2" || { log "copy failed: $1"; ok=0; }
@@ -31,7 +32,7 @@ copy() {  # $1 = remote pattern under dasr1/, $2 = local folder; skips patterns 
 copy 'outputs/exp24_*' outputs/
 copy 'outputs/exp25_*' outputs/
 copy 'outputs/exp10e_*' outputs/
-copy '*.log' vast_logs/
+copy '*.log' "vast_logs/$ID/"
 ls -d outputs/exp24_* outputs/exp25_* outputs/exp10e_* 2>/dev/null
 if [ "$ok" = "1" ]; then
   "$VASTAI" destroy instance "$ID" && log "instance $ID destroyed"

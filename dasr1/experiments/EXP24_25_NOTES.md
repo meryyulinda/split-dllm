@@ -79,4 +79,9 @@ the GPUs have enough free memory (other jobs may keep running: these runs do not
 time), runs a smoke test (2 answers, 64 tokens; stops if the bf16 split changes a token),
 then 10 GSM8K answers of 256 tokens (`N=100` for more).
 
+If the GPUs stay busy: `NEED_CLOUD=` / `NEED_EDGE=` (MiB) lower the free-memory thresholds
+(defaults: Nemotron 19000/6000, LLaDA2.0-mini 34000/8000; weights alone are about 16 and 31 GiB),
+and `GPUS=<one id>` runs edge and cloud layers on one GPU, which gives the same rows, bytes and
+answers (only timing would differ, and timing is not measured here).
+
 Outputs: `outputs/exp24_nemotron_gsm8k[_smoke]/`, `outputs/exp25_llada2_gsm8k[_smoke]/`.

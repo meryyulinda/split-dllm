@@ -2,8 +2,10 @@
 # Shared runner of Exp24 (MODEL=nemotron) and Exp25 (MODEL=llada2); call it through
 # run_exp24.sh / run_exp25.sh. Steps:
 #   1) download the model at its pinned revision if missing (no GPU needed),
-#   2) wait until both GPUs have enough free memory (checked every 5 min; these runs
-#      measure rows, bytes and answers, not time, so other jobs on the GPUs are fine),
+#   2) wait until the GPUs have enough free memory (checked every 5 min; these runs
+#      measure rows, bytes and answers, not time, so other jobs on the GPUs are fine);
+#      NEED_CLOUD / NEED_EDGE (MiB) override the thresholds; GPUS=<one id> puts the
+#      edge and cloud layers on the same GPU (rows, bytes and answers are unchanged),
 #   3) smoke test: 2 answers of 64 tokens; stops here if the bf16 split changes a token,
 #   4) full run: N answers (default 10) of 256 tokens.
 # Outputs: outputs/exp24_nemotron_gsm8k[_smoke]/ or outputs/exp25_llada2_gsm8k[_smoke]/
@@ -14,13 +16,19 @@ cd "$(dirname "$0")/.."
 export CUDA_DEVICE_ORDER=PCI_BUS_ID
 GPUS="${GPUS:-1,2}"                       # first = cloud, second = edge (as in run_exp23.sh)
 export CUDA_VISIBLE_DEVICES="$GPUS"
-export CLOUD=cuda:0 EDGE=cuda:1
+if [[ "$GPUS" == *,* ]]; then
+  export CLOUD=cuda:0 EDGE=cuda:1
+else                                      # one GPU: edge and cloud layers on the same GPU
+  export CLOUD=cuda:0 EDGE=cuda:0
+fi
 WAIT_SECONDS="${WAIT_SECONDS:-300}"
 case "$MODEL" in
+  # weights in bf16: Nemotron about 16 GiB, LLaDA2.0-mini about 31 GiB; the unsplit runs hold them all
+  # on the cloud GPU, plus well under 1 GiB of activations and cache at these lengths
   nemotron) PY="${PY:-$HOME/venvs/dasr-nemotron/bin/python}"; REPO=nvidia/Nemotron-Labs-Diffusion-8B
-            REV=16c67f0560b912e93e0cabb6e0c4f5c3086d95fc; NEED_CLOUD=24000; NEED_EDGE=8000; TAG=exp24 ;;
+            REV=16c67f0560b912e93e0cabb6e0c4f5c3086d95fc; NEED_CLOUD="${NEED_CLOUD:-19000}"; NEED_EDGE="${NEED_EDGE:-6000}"; TAG=exp24 ;;
   llada2)   PY="${PY:-$HOME/venvs/dasr-llada2/bin/python}";   REPO=inclusionAI/LLaDA2.0-mini
-            REV=dad945cac317da394b390f82c7b40691d8a881ed; NEED_CLOUD=40000; NEED_EDGE=10000; TAG=exp25 ;;
+            REV=dad945cac317da394b390f82c7b40691d8a881ed; NEED_CLOUD="${NEED_CLOUD:-34000}"; NEED_EDGE="${NEED_EDGE:-8000}"; TAG=exp25 ;;
   *) echo "MODEL must be nemotron or llada2"; exit 1 ;;
 esac
 [ -x "$PY" ] || { echo "missing $PY; run: bash envs/setup_blockcausal_envs.sh"; exit 1; }
@@ -30,6 +38,7 @@ echo "$(date '+%F %T') $TAG: $REPO @ $REV"
 
 if [ "${SKIP_WAIT:-0}" != "1" ]; then
   cloud_gpu=${GPUS%%,*}; edge_gpu=${GPUS##*,}
+  [ "$cloud_gpu" = "$edge_gpu" ] && NEED_EDGE=0   # one GPU: the cloud threshold covers the whole model
   while true; do
     fc=$(nvidia-smi -i "$cloud_gpu" --query-gpu=memory.free --format=csv,noheader,nounits | tr -d ' ')
     fe=$(nvidia-smi -i "$edge_gpu" --query-gpu=memory.free --format=csv,noheader,nounits | tr -d ' ')
