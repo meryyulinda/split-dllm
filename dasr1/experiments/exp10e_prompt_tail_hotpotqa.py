@@ -21,7 +21,10 @@ Every cached run is compared with the uncached run of the same sampler and seed
 (exact_final in runs.csv / summary_by_variant.csv), first token equal, accuracy.
 
 Output: outputs/exp10e_hotpotqa_T0.1/ (same files as Exp10B; see exp10_common.run_grid).
+SMOKE=1 runs the first 2 questions only, into outputs/exp10e_hotpotqa_T0.1_smoke/, so the
+full run starts from scratch in its own folder.
 """
+import os
 import sys
 from pathlib import Path
 
@@ -39,7 +42,8 @@ VARIANTS = [
     {"name": "B1_entropy_tailfix", "alg": "entropy", "prompt_tail_rows": 1, "policy": DEMO},
 ]
 DATA = ROOT / "data" / "hotpotqa" / "dev_distractor_first100.jsonl"   # prepared by run_exp23.sh
-N = int(getattr(cfg, "EXP10E_N", 30))
+SMOKE = os.environ.get("SMOKE", "0") == "1"
+N = 2 if SMOKE else int(getattr(cfg, "EXP10E_N", 30))
 TEMPERATURE = float(getattr(cfg, "EXP10E_TEMPERATURE", 0.1))
 TOP_P = getattr(cfg, "EXP10E_TOP_P", 0.9)
 SEEDS = [int(x) for x in getattr(cfg, "EXP10E_SEEDS", [42])]
@@ -47,9 +51,9 @@ SEEDS = [int(x) for x in getattr(cfg, "EXP10E_SEEDS", [42])]
 
 def main():
     run_grid(
-        experiment="Exp10E prompt-tail correction on HotpotQA",
+        experiment="Exp10E prompt-tail correction on HotpotQA" + (" (smoke)" if SMOKE else ""),
         variants=VARIANTS,
-        out_dir=ROOT / "outputs" / f"exp10e_hotpotqa_T{TEMPERATURE:g}",
+        out_dir=ROOT / "outputs" / f"exp10e_hotpotqa_T{TEMPERATURE:g}{'_smoke' if SMOKE else ''}",
         seeds=SEEDS,
         new_tokens=int(getattr(cfg, "EXP10E_NEW_TOKENS", 128)),
         steps=int(getattr(cfg, "EXP10E_STEPS", 128)),

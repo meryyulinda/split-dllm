@@ -4,6 +4,7 @@
 # Measures answers, not time, so other jobs on the GPU are fine; it waits only for free memory.
 #   nohup bash experiments/run_exp10e.sh > exp10e.log 2>&1 &
 #   GPU=1 ... (default 2); NEED_MIB=... (default 22000); re-running resumes finished questions.
+#   SMOKE=1: smoke test on the first 2 questions only, into outputs/exp10e_hotpotqa_T0.1_smoke/
 # Output: outputs/exp10e_hotpotqa_T0.1/
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -21,4 +22,4 @@ while true; do
   sleep "$WAIT_SECONDS"
 done
 python experiments/exp10e_prompt_tail_hotpotqa.py
-echo "$(date '+%F %T') exp10e done"
+echo "$(date '+%F %T') exp10e done${SMOKE:+ (SMOKE=$SMOKE)}"

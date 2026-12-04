@@ -8,6 +8,7 @@
 #      edge and cloud layers on the same GPU (rows, bytes and answers are unchanged),
 #   3) smoke test: 2 answers of 64 tokens; stops here if the bf16 split changes a token,
 #   4) full run: N answers (default 10) of 256 tokens.
+#   SMOKE_ONLY=1 stops after step 3; SKIP_SMOKE=1 skips step 3 (once the smoke test has passed).
 # Outputs: outputs/exp24_nemotron_gsm8k[_smoke]/ or outputs/exp25_llada2_gsm8k[_smoke]/
 #   meta.json, runs.csv, steps.csv, summary.csv (+ routing.csv for LLaDA2.0-mini)
 set -euo pipefail
@@ -51,8 +52,11 @@ if [ "${SKIP_WAIT:-0}" != "1" ]; then
   done
 fi
 
-echo; echo "=== smoke test ($(date '+%F %T'))"
-SMOKE=1 MODEL="$MODEL" "$PY" experiments/exp24_25_blockcausal_rows.py
+if [ "${SKIP_SMOKE:-0}" != "1" ]; then
+  echo; echo "=== smoke test ($(date '+%F %T'))"
+  SMOKE=1 MODEL="$MODEL" "$PY" experiments/exp24_25_blockcausal_rows.py
+  if [ "${SMOKE_ONLY:-0}" = "1" ]; then echo "$(date '+%F %T') $TAG smoke test done (SMOKE_ONLY=1)"; exit 0; fi
+fi
 echo; echo "=== full run ($(date '+%F %T'))"
 SMOKE=0 MODEL="$MODEL" "$PY" experiments/exp24_25_blockcausal_rows.py
 echo "$(date '+%F %T') $TAG done"
