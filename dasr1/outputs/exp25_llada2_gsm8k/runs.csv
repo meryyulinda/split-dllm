@@ -1,0 +1,1639 @@
+model,variant,case_id,gold,extracted,ok,n_tokens,nfe,wall_s,text,forwards,rows_sent,rows_exact_dup,rows_near_dup,up_bytes,down_bytes,same_as_ref,same_as_exact_ref
+llada2,ref,gsm8k_0000,18.0,18.0,True,214,,38.12,"Let's break this down step by step:
+
+1. **Eggs laid per day**:  
+   Janet’s ducks lay **16 eggs per day**.
+
+2. **Eggs eaten for breakfast**:  
+   She eats **3 eggs** for breakfast every morning.
+
+3. **Eggs used for muffins**:  
+   She bakes muffins for her friends every day using **4 eggs**.
+
+4. **Total eggs used per day**:  
+   3 (breakfast) + 4 (muffins) = **7 eggs**
+
+5. **Eggs sold at the farmers' market**:  
+   Total eggs laid - Eggs used  
+   = 16 - 7 = **9 eggs**
+
+6. **Selling price per egg**:  
+   She sells **$2 per egg**
+
+7. **Total earnings per day**:  
+   9 eggs × $2 per egg = **$18**
+
+####$18",,,,,,,True,False
+llada2,ref,gsm8k_0001,3.0,3.0,True,134,,22.92,"Let's break this down step by step:
+
+1. The robe requires **2 bolts of blue fiber**.
+2. It also requires **half that much white fiber** as blue fiber.
+
+   - ""Half that much"" refers to half of 2 bolts.
+   - Half of 2 is 1.
+   - So, it takes **1 bolt of white fiber**.
+
+3. Now, to find the bolts of fiber in total:
+   - Blue fiber: 2 bolts
+   - White: 1 bolt
+   - Total = 2 + 1 = **3 bolts**
+
+####",,,,,,,True,False
+llada2,ref,gsm8k_0002,70000.0,130000.0,False,256,,35.09,"Let's break this down step by step:
+
+1. **Initial cost of the house**:
+   Josh bought the house for $80,000.
+
+2. **Cost of repairs**:
+   He spent $50,000 on repairs.
+
+3. **Total investment**:
+   Total cost = Purchase price + Repairs
+   Total = $80,000 + $50,000 = $130,000
+
+4. **Increase in value**:
+   The repairs increased the value of the house by 150%.  
+   That means the **new value** of the house is:
+   New value = Original value + 150% of original value  
+   New value = $80,000 + (1.5 × $80,000)  
+   New value = $80,000 + $120,000 = $200,000
+
+5. **Profit**:
+   Profit = Final selling price - Total investment
+   Profit = $200,000 - $130,000 =",,,,,,,True,False
+llada2,ref,gsm8k_0003,540.0,540.0,True,130,,20.67,"Let's break this down step by step:
+
+1. James runs 3 sprints each time.
+2. Each sprint is 60 meters long.
+3. He does this routine 3 times a week.
+
+First, calculate how many meters he runs in one session:
+- 3 sprints × 60 meters per sprint = 180 meters per session.
+
+Next, calculate how many meters he runs in a week:
+- 180 meters per session × 3 sessions per week = 540 meters per week.
+
+#### 540",,,,,,,True,False
+llada2,ref,gsm8k_0004,20.0,20.0,True,201,,35.83,"Let's solve this step by step:
+
+1. **Feed per chicken per day**:  
+   Wendi feeds each chicken 3 cups of feed per day.
+
+2. **Number of chickens**:  
+   Wendi has 20 chickens.
+
+3. **Total feed needed per day**:  
+   Total feed = Feed per chicken × Number of chickens  
+   Total feed = 3 cups/chicken × 20 chickens = 60 cups
+
+4. **Feed already given**:
+   - Morning: 15 cups
+   - Afternoon: 25 cups  
+   Total feed given so far = 15 + 25 = 40 cups
+
+5. **Feed needed for the final meal**:  
+   Final meal = Total daily feed − Feed already given  
+   Final meal = 60 cups − 40 cups = 20 cups
+
+#### 20",,,,,,,True,False
+llada2,ref,gsm8k_0005,64.0,64.0,True,256,,39.53,"Let's break this down step by step:
+
+1. **Understand the pricing pattern:**
+   - One glass costs $5.
+   - Every **second** glass costs only **60% of $5**.
+
+2. **Calculate the price of every second glass:**
+   - 60% of $5 = 0.60 × 5 = $3.
+
+3. **Kylar wants 16 glasses.**
+   - So, every pair of glasses will cost:
+     - One full glass at $5
+     - One discounted glass at $3
+   - Total for a pair = $5 + $3 = $8
+
+4. **How many such pairs are in 16 glasses?**
+   - 16 ÷ 2 = 8 pairs
+
+5. **Total cost:**
+   - 8 pairs × $8 per pair = $64
+
+Alternatively, we can verify:
+- 8 glasses at full price: 8 × $5 = $40
+- 8 glasses at discounted price: 8 × $3 = $24
+- Total = $40 + $24 = $64
+
+",,,,,,,True,False
+llada2,ref,gsm8k_0006,260.0,260.0,True,196,,24.31,"Let's solve the problem step by step.
+
+Step 1: Determine how many sheep Seattle has.
+We are told that Seattle has 20 sheep.
+
+Step 2: Find how many sheep Charleston has.
+Charleston has 4 times as many sheep as Seattle.
+So, Charleston's sheep = 4 × Seattle's sheep = 4 × 20 = 80 sheep.
+
+Step 3: Find how many sheep Toulouse has.
+Toulouse has twice as many sheep as Charleston.
+So, Toulouse's sheep = 2 × Charleston's sheep = 2 × 80 = 160 sheep.
+
+Step 4: Add up the number of sheep from all three cities.
+Total sheep = Toulouse + Charleston + Seattle
+Total = 160 + 80 + 20 = 260
+
+#### 260",,,,,,,True,False
+llada2,ref,gsm8k_0007,160.0,100.0,False,256,,47.72,"Let's break this down step by step:
+
+1. **Total file size**: 200 GB  
+2. **Download speed**: 2 GB/minute  
+3. **First phase**: Carla downloads 40% of the file before restarting  
+   - 40% of 200 GB = 0.40 × 200 = 80 GB  
+   - Time to download 80 GB at 2 GB/min:  
+     $ \frac{80}{2} = 40 $ minutes  
+4. **Restart occurs**: Windows forces a restart, which takes 20 minutes  
+5. **After restart**: She must restart the entire download from the beginning  
+   - Time to download full 200 GB at 2 GB/min:  
+     $ \frac{200}{2} = 100 $ minutes  
+
+Now, total time:
+- First 80 GB: 40 minutes  
+- Restart delay: 20 minutes  
+- Full download: 100 minutes  
+
+Add them up:
+40 + 20 + 100 =",,,,,,,True,False
+llada2,ref,gsm8k_0008,45.0,30.0,False,256,,55.53,"Let's break this down step by step to determine how far John is from home at the end of the 4 hours.
+
+---
+
+**Step 1: Outbound journey**
+
+John drives away from home for:
+- 3 hours
+- At 60 mph
+
+Distance covered (away from home):
+$$
+\text{Distance} = \text{Speed} \times \text{Time} = 60 \text{ mph} \times 3 \text{ hours} = 180 \text{ miles}
+$$
+
+So, he is **180 miles away** from home.
+
+---
+
+**Step 2: Return journey**
+
+He turns around and tries to get home. The total return trip time is 4 hours.
+
+Let’s break the return trip into parts:
+
+**a) First 2 hours in standstill traffic**
+- Speed = 0 mph
+- Distance covered = $0 \times 2 = 0$ miles
+
+So, he still remains 180 miles from home.
+
+**b) Next 0.5 hours at 30 mph**
+- Speed = 30",,,,,,,True,False
+llada2,ref,gsm8k_0009,460.0,460.0,True,225,,32.42,"Let's break down Eliza's earnings step by step.
+
+**Step 1: Identify regular and overtime hours**
+
+Eliza worked 45 hours in total.
+
+- Regular hours: first 40 hours
+- Overtime hours: 45 - 40 = 5 hours
+
+**Step 2: Calculate regular earnings**
+
+Her regular hourly rate is $10.
+
+Regular earnings = 40 hours × $10/hour  
+$400
+
+**Step 3: Calculate overtime rate**
+
+Overtime rate = 1.2 × regular rate  
+= 1.2 × $10 = $12 per hour
+
+**Step 4: Calculate overtime earnings**
+
+Overtime earnings = 5 hours × $12/hour  
+= $60
+
+**Step 5: Calculate total earnings**
+
+Total earnings = Regular earnings + Overtime earnings  
+= $400 + $60 = $460
+
+####",,,,,,,True,False
+llada2,window,gsm8k_0000,18.0,18.0,True,214,119.0,35.43,"Let's break this down step by step:
+
+1. **Eggs laid per day**:  
+   Janet’s ducks lay **16 eggs per day**.
+
+2. **Eggs eaten for breakfast**:  
+   She eats **3 eggs** for breakfast every morning.
+
+3. **Eggs used for muffins**:  
+   She bakes muffins for her friends every day using **4 eggs**.
+
+4. **Total eggs used per day**:  
+   3 (breakfast) + 4 (muffins) = **7 eggs**
+
+5. **Eggs sold at the farmers' market**:  
+   Total eggs laid - Eggs used  
+   = 16 - 7 = **9 eggs**
+
+6. **Selling price per egg**:  
+   She sells **$2 per egg**
+
+7. **Total earnings per day**:  
+   9 eggs × $2 per egg = **$18**
+
+####$18",,,,,,,True,False
+llada2,window,gsm8k_0001,3.0,3.0,True,134,79.0,21.92,"Let's break this down step by step:
+
+1. The robe requires **2 bolts of blue fiber**.
+2. It also requires **half that much white fiber** as blue fiber.
+
+   - ""Half that much"" refers to half of 2 bolts.
+   - Half of 2 is 1.
+   - So, it takes **1 bolt of white fiber**.
+
+3. Now, to find the bolts of fiber in total:
+   - Blue fiber: 2 bolts
+   - White: 1 bolt
+   - Total = 2 + 1 = **3 bolts**
+
+####",,,,,,,True,False
+llada2,window,gsm8k_0002,70000.0,130000.0,False,256,117.0,36.3,"Let's break this down step by step:
+
+1. **Initial cost of the house**:
+   Josh bought the house for $80,000.
+
+2. **Cost of repairs**:
+   He spent $50,000 on repairs.
+
+3. **Total investment**:
+   Total cost = Purchase price + Repairs
+   Total = $80,000 + $50,000 = $130,000
+
+4. **Increase in value**:
+   The repairs increased the value of the house by 150%.  
+   That means the **new value** of the house is:
+   New value = Original value + 150% of original value  
+   New value = $80,000 + (1.5 × $80,000)  
+   New value = $80,000 + $120,000 = $200,000
+
+5. **Profit**:
+   Profit = Final selling price - Total investment
+   Profit = $200,000 - $130,000 =",,,,,,,True,False
+llada2,window,gsm8k_0003,540.0,540.0,True,130,76.0,20.83,"Let's break this down step by step:
+
+1. James runs 3 sprints each time.
+2. Each sprint is 60 meters long.
+3. He does this routine 3 times a week.
+
+First, calculate how many meters he runs in one session:
+- 3 sprints × 60 meters per sprint = 180 meters per session.
+
+Next, calculate how many meters he runs in a week:
+- 180 meters per session × 3 sessions per week = 540 meters per week.
+
+#### 540",,,,,,,True,False
+llada2,window,gsm8k_0004,20.0,20.0,True,201,111.0,34.48,"Let's solve this step by step:
+
+1. **Feed per chicken per day**:  
+   Wendi feeds each chicken 3 cups of feed per day.
+
+2. **Number of chickens**:  
+   Wendi has 20 chickens.
+
+3. **Total feed needed per day**:  
+   Total feed = Feed per chicken × Number of chickens  
+   Total feed = 3 cups/chicken × 20 chickens = 60 cups
+
+4. **Feed already given**:
+   - Morning: 15 cups
+   - Afternoon: 25 cups  
+   Total feed given so far = 15 + 25 = 40 cups
+
+5. **Feed needed for the final meal**:  
+   Final meal = Total daily feed − Feed already given  
+   Final meal = 60 cups − 40 cups = 20 cups
+
+#### 20",,,,,,,True,False
+llada2,window,gsm8k_0005,64.0,64.0,True,256,129.0,43.88,"Let's break this down step by step:
+
+1. **Understand the pricing pattern:**
+   - One glass costs $5.
+   - Every **second** glass costs only **60% of $5**.
+
+2. **Calculate the price of every second glass:**
+   - 60% of $5 = 0.60 × 5 = $3.
+
+3. **Kylar wants 16 glasses.**
+   - So, every pair of glasses will cost:
+     - One full glass at $5
+     - One discounted glass at $3
+   - Total for a pair = $5 + $3 = $8
+
+4. **How many such pairs are in 16 glasses?**
+   - 16 ÷ 2 = 8 pairs
+
+5. **Total cost:**
+   - 8 pairs × $8 per pair = $64
+
+Alternatively, we can verify:
+- 8 glasses at full price: 8 × $5 = $40
+- 8 glasses at discounted price: 8 × $3 = $24
+- Total = $40 + $24 = $64
+
+",,,,,,,True,False
+llada2,window,gsm8k_0006,260.0,260.0,True,196,75.0,25.66,"Let's solve the problem step by step.
+
+Step 1: Determine how many sheep Seattle has.
+We are told that Seattle has 20 sheep.
+
+Step 2: Find how many sheep Charleston has.
+Charleston has 4 times as many sheep as Seattle.
+So, Charleston's sheep = 4 × Seattle's sheep = 4 × 20 = 80 sheep.
+
+Step 3: Find how many sheep Toulouse has.
+Toulouse has twice as many sheep as Charleston.
+So, Toulouse's sheep = 2 × Charleston's sheep = 2 × 80 = 160 sheep.
+
+Step 4: Add up the number of sheep from all three cities.
+Total sheep = Toulouse + Charleston + Seattle
+Total = 160 + 80 + 20 = 260
+
+#### 260",,,,,,,True,False
+llada2,window,gsm8k_0007,160.0,100.0,False,256,150.0,46.38,"Let's break this down step by step:
+
+1. **Total file size**: 200 GB  
+2. **Download speed**: 2 GB/minute  
+3. **First phase**: Carla downloads 40% of the file before restarting  
+   - 40% of 200 GB = 0.40 × 200 = 80 GB  
+   - Time to download 80 GB at 2 GB/min:  
+     $ \frac{80}{2} = 40 $ minutes  
+4. **Restart occurs**: Windows forces a restart, which takes 20 minutes  
+5. **After restart**: She must restart the entire download from the beginning  
+   - Time to download full 200 GB at 2 GB/min:  
+     $ \frac{200}{2} = 100 $ minutes  
+
+Now, total time:
+- First 80 GB: 40 minutes  
+- Restart delay: 20 minutes  
+- Full download: 100 minutes  
+
+Add them up:
+40 + 20 + 100 =",,,,,,,True,False
+llada2,window,gsm8k_0008,45.0,30.0,False,256,168.0,53.12,"Let's break this down step by step to determine how far John is from home at the end of the 4 hours.
+
+---
+
+**Step 1: Outbound journey**
+
+John drives away from home for:
+- 3 hours
+- At 60 mph
+
+Distance covered (away from home):
+$$
+\text{Distance} = \text{Speed} \times \text{Time} = 60 \text{ mph} \times 3 \text{ hours} = 180 \text{ miles}
+$$
+
+So, he is **180 miles away** from home.
+
+---
+
+**Step 2: Return journey**
+
+He turns around and tries to get home. The total return trip time is 4 hours.
+
+Let’s break the return trip into parts:
+
+**a) First 2 hours in standstill traffic**
+- Speed = 0 mph
+- Distance covered = $0 \times 2 = 0$ miles
+
+So, he still remains 180 miles from home.
+
+**b) Next 0.5 hours at 30 mph**
+- Speed = 30",,,,,,,True,False
+llada2,window,gsm8k_0009,460.0,460.0,True,225,108.0,32.27,"Let's break down Eliza's earnings step by step.
+
+**Step 1: Identify regular and overtime hours**
+
+Eliza worked 45 hours in total.
+
+- Regular hours: first 40 hours
+- Overtime hours: 45 - 40 = 5 hours
+
+**Step 2: Calculate regular earnings**
+
+Her regular hourly rate is $10.
+
+Regular earnings = 40 hours × $10/hour  
+$400
+
+**Step 3: Calculate overtime rate**
+
+Overtime rate = 1.2 × regular rate  
+= 1.2 × $10 = $12 per hour
+
+**Step 4: Calculate overtime earnings**
+
+Overtime earnings = 5 hours × $12/hour  
+= $60
+
+**Step 5: Calculate total earnings**
+
+Total earnings = Regular earnings + Overtime earnings  
+= $400 + $60 = $460
+
+####",,,,,,,True,False
+llada2,cached,gsm8k_0000,18.0,18.0,True,212,111.0,16.05,"Let's break this down step by step:
+
+1. **Eggs laid per day**:  
+   Janet’s ducks lay **16 eggs per day**.
+
+2. **Eggs eaten for breakfast**:  
+   She eats **3 eggs** every morning.
+
+3. **Eggs used for muffins**:  
+   She bakes muffins with **4 eggs** every day.
+
+4. **Total eggs used per day**:  
+   3 (breakfast) + 4 (muffins) = **7 eggs**
+
+5. **Eggs remaining for selling at the farmers' market**:  
+   16 (total laid) - 7 (used) = **9 eggs**
+
+6. **Price per egg**:  
+   She sells each egg for **$2**.
+
+7. **Daily earnings at the farmers' market**:  
+   9 eggs × $2 per egg = **$18**
+
+#### 18",,,,,,,False,True
+llada2,cached,gsm8k_0001,3.0,3.0,True,103,66.0,10.78,"Let's break this down step by step:
+
+1. The robe requires **2 bolts of blue fiber**.
+2. It also requires **half that much white fiber** as blue fiber.
+
+So, half of 2 bolts is:
+
+2 ÷ 2 = 1 bolt of white fiber.
+
+Now, total bolts = blue fiber + white fiber  
+= 2 (blue) + 1 (white) = 3 bolts.
+
+#### 3",,,,,,,False,True
+llada2,cached,gsm8k_0002,70000.0,120000.0,False,256,143.0,20.54,"Let's break this down step by step:
+
+1. **Initial cost of the house**: $80,000  
+2. **Cost of repairs**: $50,000  
+3. **Total investment**: $80,000 + $50,000 = $130,000
+
+Now, the value of the house increased by **150%** due to repairs.
+
+Wait — this phrase is critical: ""This increased the value of the house by 150%.""
+
+But we need to be careful: Does it mean the value increased by 150% **of the original value**, or is the new value 150% of the original?
+
+Let’s analyze both interpretations.
+
+---
+
+### Interpretation 1: ""Value increased by 150%"" means the value grew by 150% of the original value.
+
+- Original value: $80,000  
+- Increase = 150% of $80,000 = 1.5 × 80,000 = $120,000",,,,,,,False,True
+llada2,cached,gsm8k_0003,540.0,540.0,True,130,74.0,9.91,"Let's break this down step by step:
+
+1. James runs 3 sprints each time.
+2. Each sprint is 60 meters long.
+3. He does this routine 3 times a week.
+
+First, calculate how many meters he runs in one session:
+- 3 sprints × 60 meters per sprint = 180 meters per session.
+
+Next, calculate how many meters he runs in a week:
+- 3 sessions per week × 180 meters per session = 540 meters per week.
+
+#### 540",,,,,,,False,True
+llada2,cached,gsm8k_0004,20.0,20.0,True,214,116.0,17.17,"Let's solve this step by step:
+
+1. **Feed per chicken per day**:  
+   Wendi feeds each chicken 3 cups of feed per day.
+
+2. **Number of chickens**:  
+   Wendi has 20 chickens.
+
+3. **Total daily feed needed**:  
+   Total feed = feed per chicken × number of chickens  
+   = 3 cups/chicken × 20 chickens  
+   = 60 cups
+
+4. **Feed already given**:
+   - Morning: 15 cups
+   - Afternoon: 25 cups  
+   Total so far = 15 + 25 = 40 cups
+
+5. **Feed remaining for the final meal**:  
+   Remaining = Total daily feed – Feed already given  
+   = 60 – 40 = 20 cups
+
+So, Wendi needs to give 20 cups of feed in the final meal.
+
+#### 20",,,,,,,False,True
+llada2,cached,gsm8k_0005,64.0,64.0,True,246,162.0,22.83,"Let's break this down step by step:
+
+1. **Understand the pricing pattern:**
+   - One glass costs $5.
+   - Every **second** glass costs only 60% of $5.
+
+2. **Calculate the discounted price for every second glass:**
+   - 60% of $5 = 0.60 × 5 = $3.00
+
+3. **Determine how many glasses Kylar wants to buy:** 16 glasses.
+
+4. **Identify how many are full and how many are discounted:**
+   - Since every second glass is discounted, the glasses come in pairs: full price + discounted price.
+   - In 16 glasses, there are 8 such pairs.
+   - In each pair:
+     - 1 glass at full price ($5)
+     - 1 glass at discounted price ($3)
+
+5. **Calculate cost per pair:**
+   - $5 + $3 = $8 per pair
+
+6. **Total cost for 8 pairs:**
+   - 8 × $8 = $64
+
+####$64",,,,,,,False,True
+llada2,cached,gsm8k_0006,260.0,260.0,True,204,75.0,10.95,"Let's solve the problem step by step.
+
+Step 1: Determine how many sheep Seattle has.
+We are told that Seattle has 20 sheep.
+
+Step 2: Determine how many sheep Charleston has.
+Charleston has 4 times as many sheep as Seattle.
+So, Charleston's sheep = 4 × Seattle's sheep  
+= 4 × 20 = 80 sheep.
+
+Step 3: Determine how many sheep Toulouse has.
+Toulouse has twice as many sheep as Charleston.
+So, Toulouse's sheep = 2 × Charleston's sheep  
+= 2 × 80 = 160 sheep.
+
+Step 4: Add up the total number of sheep for all three towns.
+Total sheep = Toulouse + Charleston + Seattle  
+= 160 + 80 + 20 = 260 sheep.
+
+####  
+260",,,,,,,False,True
+llada2,cached,gsm8k_0007,160.0,20.0,False,256,156.0,24.44,"Let's break this down step by step:
+
+1. **Total file size**: 200 GB
+2. **Download speed**: 2 GB/minute
+3. **First phase**: 40% of the way through the download before interruption
+   - 40% of 200 GB = 0.40 × 200 = 80 GB
+   - Time to download 80 GB at 2 GB/min:  
+     $ \frac{80}{2} = 40 $ minutes
+
+4. **Interruption**: Windows restarts, taking 20 minutes (no download)
+
+5. **After restart**: Carla must restart the download from the beginning, so she has to download the full 200 GB again.
+
+6. **Time to download full 200 GB again**:  
+   $ \frac{200}{2} = 100 $ minutes
+
+7. **Total time**:
+   - First download: 40 minutes
+   - Restarting: 20 minutes
+   - Second download: 100 minutes
+   - Total = 40 + 20",,,,,,,False,True
+llada2,cached,gsm8k_0008,45.0,3.0,False,256,162.0,22.43,"Let's break this down step by step to determine how far John is from home at the end of the 4 hours.
+
+---
+
+**Step 1: Outbound trip**
+
+John drives **away** from home for:
+- Time: 3 hours
+- Speed: 60 mph
+
+Distance covered **away from home**:
+$$
+\text{Distance} = \text{Speed} \times \text{Time} = 60 \, \text{mph} \times 3 \, \text{hours} = 180 \, \text{miles}
+$$
+
+So, he is **180 miles away** from home when he turns around.
+
+---
+
+**Step 2: Return trip**
+
+Now he starts driving **back home**, but the journey takes several hours.
+
+Total time for return: 4 hours.
+
+Breakdown of return trip:
+
+1. **First 2 hours in standstill traffic**  
+   - Speed: 0 mph (no movement)
+   - Distance covered: $ 0 \times 2 = 0 $ miles
+
+2. **Next 0.5 hour driving at 3",,,,,,,False,True
+llada2,cached,gsm8k_0009,460.0,5.0,False,256,88.0,13.23,"Let's break down Eliza's earnings step by step.
+
+**Step 1: Calculate regular pay for the first 40 hours**
+
+Eliza's regular hourly rate is $10.  
+She works 40 hours at this rate.
+
+$$
+\text{Regular pay} = 40 \text{ hours} \times \$10/\text{hour} = \$400
+$$
+
+**Step 2: Determine overtime hours**
+
+She worked 45 hours in total:
+
+$$
+\text{Overtime hours} = 45 - 40 = 5 \text{ hours}
+$$
+
+**Step 3: Calculate overtime pay rate**
+
+Overtime pay is 1.2 times the regular rate:
+
+$$
+\text{Overtime rate} = 1.2 \times \$10 = \$12/\text{hour}
+$$
+
+**Step 4: Calculate overtime earnings**
+
+$$
+\text{Overtime pay} = 5 \text{ hours} \times \$12/\text{hour} = \$60
+$$
+
+**Step 5: Total earnings for the week**",,,,,,,False,True
+llada2,window_split,gsm8k_0000,18.0,18.0,True,214,119.0,37.06,"Let's break this down step by step:
+
+1. **Eggs laid per day**:  
+   Janet’s ducks lay **16 eggs per day**.
+
+2. **Eggs eaten for breakfast**:  
+   She eats **3 eggs** for breakfast every morning.
+
+3. **Eggs used for muffins**:  
+   She bakes muffins for her friends every day using **4 eggs**.
+
+4. **Total eggs used per day**:  
+   3 (breakfast) + 4 (muffins) = **7 eggs**
+
+5. **Eggs sold at the farmers' market**:  
+   Total eggs laid - Eggs used  
+   = 16 - 7 = **9 eggs**
+
+6. **Selling price per egg**:  
+   She sells **$2 per egg**
+
+7. **Total earnings per day**:  
+   9 eggs × $2 per egg = **$18**
+
+####$18",119.0,26816.0,951.0,11108.0,109840240.0,952.0,True,False
+llada2,window_split,gsm8k_0001,3.0,3.0,True,134,79.0,23.62,"Let's break this down step by step:
+
+1. The robe requires **2 bolts of blue fiber**.
+2. It also requires **half that much white fiber** as blue fiber.
+
+   - ""Half that much"" refers to half of 2 bolts.
+   - Half of 2 is 1.
+   - So, it takes **1 bolt of white fiber**.
+
+3. Now, to find the bolts of fiber in total:
+   - Blue fiber: 2 bolts
+   - White: 1 bolt
+   - Total = 2 + 1 = **3 bolts**
+
+####",79.0,11296.0,379.0,3738.0,46269680.0,632.0,True,False
+llada2,window_split,gsm8k_0002,70000.0,130000.0,False,256,117.0,35.12,"Let's break this down step by step:
+
+1. **Initial cost of the house**:
+   Josh bought the house for $80,000.
+
+2. **Cost of repairs**:
+   He spent $50,000 on repairs.
+
+3. **Total investment**:
+   Total cost = Purchase price + Repairs
+   Total = $80,000 + $50,000 = $130,000
+
+4. **Increase in value**:
+   The repairs increased the value of the house by 150%.  
+   That means the **new value** of the house is:
+   New value = Original value + 150% of original value  
+   New value = $80,000 + (1.5 × $80,000)  
+   New value = $80,000 + $120,000 = $200,000
+
+5. **Profit**:
+   Profit = Final selling price - Total investment
+   Profit = $200,000 - $130,000 =",117.0,25888.0,644.0,10033.0,106039120.0,936.0,True,False
+llada2,window_split,gsm8k_0003,540.0,540.0,True,130,76.0,20.49,"Let's break this down step by step:
+
+1. James runs 3 sprints each time.
+2. Each sprint is 60 meters long.
+3. He does this routine 3 times a week.
+
+First, calculate how many meters he runs in one session:
+- 3 sprints × 60 meters per sprint = 180 meters per session.
+
+Next, calculate how many meters he runs in a week:
+- 180 meters per session × 3 sessions per week = 540 meters per week.
+
+#### 540",76.0,12288.0,373.0,4799.0,50332864.0,608.0,True,False
+llada2,window_split,gsm8k_0004,20.0,20.0,True,201,111.0,33.82,"Let's solve this step by step:
+
+1. **Feed per chicken per day**:  
+   Wendi feeds each chicken 3 cups of feed per day.
+
+2. **Number of chickens**:  
+   Wendi has 20 chickens.
+
+3. **Total feed needed per day**:  
+   Total feed = Feed per chicken × Number of chickens  
+   Total feed = 3 cups/chicken × 20 chickens = 60 cups
+
+4. **Feed already given**:
+   - Morning: 15 cups
+   - Afternoon: 25 cups  
+   Total feed given so far = 15 + 25 = 40 cups
+
+5. **Feed needed for the final meal**:  
+   Final meal = Total daily feed − Feed already given  
+   Final meal = 60 cups − 40 cups = 20 cups
+
+#### 20",111.0,28512.0,1762.0,11024.0,116786928.0,888.0,True,False
+llada2,window_split,gsm8k_0005,64.0,64.0,True,256,129.0,39.84,"Let's break this down step by step:
+
+1. **Understand the pricing pattern:**
+   - One glass costs $5.
+   - Every **second** glass costs only **60% of $5**.
+
+2. **Calculate the price of every second glass:**
+   - 60% of $5 = 0.60 × 5 = $3.
+
+3. **Kylar wants 16 glasses.**
+   - So, every pair of glasses will cost:
+     - One full glass at $5
+     - One discounted glass at $3
+   - Total for a pair = $5 + $3 = $8
+
+4. **How many such pairs are in 16 glasses?**
+   - 16 ÷ 2 = 8 pairs
+
+5. **Total cost:**
+   - 8 pairs × $8 per pair = $64
+
+Alternatively, we can verify:
+- 8 glasses at full price: 8 × $5 = $40
+- 8 glasses at discounted price: 8 × $3 = $24
+- Total = $40 + $24 = $64
+
+",129.0,28800.0,1669.0,13521.0,117966864.0,1032.0,True,False
+llada2,window_split,gsm8k_0006,260.0,260.0,True,196,75.0,22.49,"Let's solve the problem step by step.
+
+Step 1: Determine how many sheep Seattle has.
+We are told that Seattle has 20 sheep.
+
+Step 2: Find how many sheep Charleston has.
+Charleston has 4 times as many sheep as Seattle.
+So, Charleston's sheep = 4 × Seattle's sheep = 4 × 20 = 80 sheep.
+
+Step 3: Find how many sheep Toulouse has.
+Toulouse has twice as many sheep as Charleston.
+So, Toulouse's sheep = 2 × Charleston's sheep = 2 × 80 = 160 sheep.
+
+Step 4: Add up the number of sheep from all three cities.
+Total sheep = Toulouse + Charleston + Seattle
+Total = 160 + 80 + 20 = 260
+
+#### 260",75.0,15072.0,348.0,5833.0,61736112.0,600.0,True,False
+llada2,window_split,gsm8k_0007,160.0,100.0,False,256,150.0,46.46,"Let's break this down step by step:
+
+1. **Total file size**: 200 GB  
+2. **Download speed**: 2 GB/minute  
+3. **First phase**: Carla downloads 40% of the file before restarting  
+   - 40% of 200 GB = 0.40 × 200 = 80 GB  
+   - Time to download 80 GB at 2 GB/min:  
+     $ \frac{80}{2} = 40 $ minutes  
+4. **Restart occurs**: Windows forces a restart, which takes 20 minutes  
+5. **After restart**: She must restart the entire download from the beginning  
+   - Time to download full 200 GB at 2 GB/min:  
+     $ \frac{200}{2} = 100 $ minutes  
+
+Now, total time:
+- First 80 GB: 40 minutes  
+- Restart delay: 20 minutes  
+- Full download: 100 minutes  
+
+Add them up:
+40 + 20 + 100 =",150.0,38208.0,839.0,15058.0,156502368.0,1200.0,True,False
+llada2,window_split,gsm8k_0008,45.0,30.0,False,256,168.0,56.83,"Let's break this down step by step to determine how far John is from home at the end of the 4 hours.
+
+---
+
+**Step 1: Outbound journey**
+
+John drives away from home for:
+- 3 hours
+- At 60 mph
+
+Distance covered (away from home):
+$$
+\text{Distance} = \text{Speed} \times \text{Time} = 60 \text{ mph} \times 3 \text{ hours} = 180 \text{ miles}
+$$
+
+So, he is **180 miles away** from home.
+
+---
+
+**Step 2: Return journey**
+
+He turns around and tries to get home. The total return trip time is 4 hours.
+
+Let’s break the return trip into parts:
+
+**a) First 2 hours in standstill traffic**
+- Speed = 0 mph
+- Distance covered = $0 \times 2 = 0$ miles
+
+So, he still remains 180 miles from home.
+
+**b) Next 0.5 hours at 30 mph**
+- Speed = 30",168.0,48032.0,3462.0,20389.0,196741760.0,1344.0,True,False
+llada2,window_split,gsm8k_0009,460.0,460.0,True,225,108.0,32.23,"Let's break down Eliza's earnings step by step.
+
+**Step 1: Identify regular and overtime hours**
+
+Eliza worked 45 hours in total.
+
+- Regular hours: first 40 hours
+- Overtime hours: 45 - 40 = 5 hours
+
+**Step 2: Calculate regular earnings**
+
+Her regular hourly rate is $10.
+
+Regular earnings = 40 hours × $10/hour  
+$400
+
+**Step 3: Calculate overtime rate**
+
+Overtime rate = 1.2 × regular rate  
+= 1.2 × $10 = $12 per hour
+
+**Step 4: Calculate overtime earnings**
+
+Overtime earnings = 5 hours × $12/hour  
+= $60
+
+**Step 5: Calculate total earnings**
+
+Total earnings = Regular earnings + Overtime earnings  
+= $400 + $60 = $460
+
+####",108.0,21664.0,443.0,9222.0,88737472.0,864.0,True,False
+llada2,split_bf16,gsm8k_0000,18.0,18.0,True,212,111.0,16.47,"Let's break this down step by step:
+
+1. **Eggs laid per day**:  
+   Janet’s ducks lay **16 eggs per day**.
+
+2. **Eggs eaten for breakfast**:  
+   She eats **3 eggs** every morning.
+
+3. **Eggs used for muffins**:  
+   She bakes muffins with **4 eggs** every day.
+
+4. **Total eggs used per day**:  
+   3 (breakfast) + 4 (muffins) = **7 eggs**
+
+5. **Eggs remaining for selling at the farmers' market**:  
+   16 (total laid) - 7 (used) = **9 eggs**
+
+6. **Price per egg**:  
+   She sells each egg for **$2**.
+
+7. **Daily earnings at the farmers' market**:  
+   9 eggs × $2 per egg = **$18**
+
+#### 18",111.0,3808.0,0.0,5.0,15599344.0,888.0,False,True
+llada2,split_bf16,gsm8k_0001,3.0,3.0,True,103,66.0,9.72,"Let's break this down step by step:
+
+1. The robe requires **2 bolts of blue fiber**.
+2. It also requires **half that much white fiber** as blue fiber.
+
+So, half of 2 bolts is:
+
+2 ÷ 2 = 1 bolt of white fiber.
+
+Now, total bolts = blue fiber + white fiber  
+= 2 (blue) + 1 (white) = 3 bolts.
+
+#### 3",66.0,2240.0,0.0,2.0,9176096.0,528.0,False,True
+llada2,split_bf16,gsm8k_0002,70000.0,120000.0,False,256,143.0,20.84,"Let's break this down step by step:
+
+1. **Initial cost of the house**: $80,000  
+2. **Cost of repairs**: $50,000  
+3. **Total investment**: $80,000 + $50,000 = $130,000
+
+Now, the value of the house increased by **150%** due to repairs.
+
+Wait — this phrase is critical: ""This increased the value of the house by 150%.""
+
+But we need to be careful: Does it mean the value increased by 150% **of the original value**, or is the new value 150% of the original?
+
+Let’s analyze both interpretations.
+
+---
+
+### Interpretation 1: ""Value increased by 150%"" means the value grew by 150% of the original value.
+
+- Original value: $80,000  
+- Increase = 150% of $80,000 = 1.5 × 80,000 = $120,000",143.0,4864.0,0.0,0.0,19925232.0,1144.0,False,True
+llada2,split_bf16,gsm8k_0003,540.0,540.0,True,130,74.0,9.64,"Let's break this down step by step:
+
+1. James runs 3 sprints each time.
+2. Each sprint is 60 meters long.
+3. He does this routine 3 times a week.
+
+First, calculate how many meters he runs in one session:
+- 3 sprints × 60 meters per sprint = 180 meters per session.
+
+Next, calculate how many meters he runs in a week:
+- 3 sessions per week × 180 meters per session = 540 meters per week.
+
+#### 540",74.0,2528.0,0.0,0.0,10355872.0,592.0,False,True
+llada2,split_bf16,gsm8k_0004,20.0,20.0,True,214,116.0,17.28,"Let's solve this step by step:
+
+1. **Feed per chicken per day**:  
+   Wendi feeds each chicken 3 cups of feed per day.
+
+2. **Number of chickens**:  
+   Wendi has 20 chickens.
+
+3. **Total daily feed needed**:  
+   Total feed = feed per chicken × number of chickens  
+   = 3 cups/chicken × 20 chickens  
+   = 60 cups
+
+4. **Feed already given**:
+   - Morning: 15 cups
+   - Afternoon: 25 cups  
+   Total so far = 15 + 25 = 40 cups
+
+5. **Feed remaining for the final meal**:  
+   Remaining = Total daily feed – Feed already given  
+   = 60 – 40 = 20 cups
+
+So, Wendi needs to give 20 cups of feed in the final meal.
+
+#### 20",116.0,4032.0,0.0,6.0,16516928.0,928.0,False,True
+llada2,split_bf16,gsm8k_0005,64.0,64.0,True,246,162.0,22.84,"Let's break this down step by step:
+
+1. **Understand the pricing pattern:**
+   - One glass costs $5.
+   - Every **second** glass costs only 60% of $5.
+
+2. **Calculate the discounted price for every second glass:**
+   - 60% of $5 = 0.60 × 5 = $3.00
+
+3. **Determine how many glasses Kylar wants to buy:** 16 glasses.
+
+4. **Identify how many are full and how many are discounted:**
+   - Since every second glass is discounted, the glasses come in pairs: full price + discounted price.
+   - In 16 glasses, there are 8 such pairs.
+   - In each pair:
+     - 1 glass at full price ($5)
+     - 1 glass at discounted price ($3)
+
+5. **Calculate cost per pair:**
+   - $5 + $3 = $8 per pair
+
+6. **Total cost for 8 pairs:**
+   - 8 × $8 = $64
+
+####$64",162.0,5472.0,0.0,11.0,22415904.0,1296.0,False,True
+llada2,split_bf16,gsm8k_0006,260.0,260.0,True,204,75.0,10.98,"Let's solve the problem step by step.
+
+Step 1: Determine how many sheep Seattle has.
+We are told that Seattle has 20 sheep.
+
+Step 2: Determine how many sheep Charleston has.
+Charleston has 4 times as many sheep as Seattle.
+So, Charleston's sheep = 4 × Seattle's sheep  
+= 4 × 20 = 80 sheep.
+
+Step 3: Determine how many sheep Toulouse has.
+Toulouse has twice as many sheep as Charleston.
+So, Toulouse's sheep = 2 × Charleston's sheep  
+= 2 × 80 = 160 sheep.
+
+Step 4: Add up the total number of sheep for all three towns.
+Total sheep = Toulouse + Charleston + Seattle  
+= 160 + 80 + 20 = 260 sheep.
+
+####  
+260",75.0,2624.0,0.0,0.0,10749104.0,600.0,False,True
+llada2,split_bf16,gsm8k_0007,160.0,20.0,False,256,156.0,22.45,"Let's break this down step by step:
+
+1. **Total file size**: 200 GB
+2. **Download speed**: 2 GB/minute
+3. **First phase**: 40% of the way through the download before interruption
+   - 40% of 200 GB = 0.40 × 200 = 80 GB
+   - Time to download 80 GB at 2 GB/min:  
+     $ \frac{80}{2} = 40 $ minutes
+
+4. **Interruption**: Windows restarts, taking 20 minutes (no download)
+
+5. **After restart**: Carla must restart the download from the beginning, so she has to download the full 200 GB again.
+
+6. **Time to download full 200 GB again**:  
+   $ \frac{200}{2} = 100 $ minutes
+
+7. **Total time**:
+   - First download: 40 minutes
+   - Restarting: 20 minutes
+   - Second download: 100 minutes
+   - Total = 40 + 20",156.0,5312.0,0.0,2.0,21760448.0,1248.0,False,True
+llada2,split_bf16,gsm8k_0008,45.0,3.0,False,256,162.0,23.33,"Let's break this down step by step to determine how far John is from home at the end of the 4 hours.
+
+---
+
+**Step 1: Outbound trip**
+
+John drives **away** from home for:
+- Time: 3 hours
+- Speed: 60 mph
+
+Distance covered **away from home**:
+$$
+\text{Distance} = \text{Speed} \times \text{Time} = 60 \, \text{mph} \times 3 \, \text{hours} = 180 \, \text{miles}
+$$
+
+So, he is **180 miles away** from home when he turns around.
+
+---
+
+**Step 2: Return trip**
+
+Now he starts driving **back home**, but the journey takes several hours.
+
+Total time for return: 4 hours.
+
+Breakdown of return trip:
+
+1. **First 2 hours in standstill traffic**  
+   - Speed: 0 mph (no movement)
+   - Distance covered: $ 0 \times 2 = 0 $ miles
+
+2. **Next 0.5 hour driving at 3",162.0,5536.0,0.0,4.0,22678048.0,1296.0,False,True
+llada2,split_bf16,gsm8k_0009,460.0,5.0,False,256,88.0,13.73,"Let's break down Eliza's earnings step by step.
+
+**Step 1: Calculate regular pay for the first 40 hours**
+
+Eliza's regular hourly rate is $10.  
+She works 40 hours at this rate.
+
+$$
+\text{Regular pay} = 40 \text{ hours} \times \$10/\text{hour} = \$400
+$$
+
+**Step 2: Determine overtime hours**
+
+She worked 45 hours in total:
+
+$$
+\text{Overtime hours} = 45 - 40 = 5 \text{ hours}
+$$
+
+**Step 3: Calculate overtime pay rate**
+
+Overtime pay is 1.2 times the regular rate:
+
+$$
+\text{Overtime rate} = 1.2 \times \$10 = \$12/\text{hour}
+$$
+
+**Step 4: Calculate overtime earnings**
+
+$$
+\text{Overtime pay} = 5 \text{ hours} \times \$12/\text{hour} = \$60
+$$
+
+**Step 5: Total earnings for the week**",88.0,3104.0,0.0,0.0,12715392.0,704.0,False,True
+llada2,split_int8_abs,gsm8k_0000,18.0,18.0,True,208,120.0,17.27,"Let's break this down step by step:
+
+1. **Eggs laid per day**:  
+   Janet’s ducks lay **16 eggs per day**.
+
+2. **Eggs eaten for breakfast**:  
+   She eats **3 eggs** every morning.
+
+3. **Eggs used for muffins**:  
+   She bakes muffins for her friends every day using **4 eggs**.
+
+4. **Total eggs used per day**:  
+   3 (breakfast) + 4 (muffins) = **7 eggs**
+
+5. **Eggs available for selling**:  
+   Total eggs laid - eggs used  
+   = 16 - 7 = **9 eggs**
+
+6. **Selling price**:  
+   She sells each egg for **$2**.
+
+7. **Money earned per day**:  
+   9 eggs × $2 per egg = **$18**
+
+####$18",120.0,4096.0,0.0,3.0,8398720.0,960.0,False,False
+llada2,split_int8_abs,gsm8k_0001,3.0,3.0,True,135,73.0,11.71,"Let's break this down step by step:
+
+1. The robe requires **2 bolts of blue fiber**.
+2. It also requires **half as much white fiber** as blue fiber.
+   - Half of 2 bolts is:  
+     $ \frac{2}{2} = 1 $ $ bolt.
+   - So, it takes **1 bolt of white fiber**.
+
+3. Now, add up the bolts:
+   - Blue fiber: 2 bolts
+   - White fiber: 1 bolt
+   - Total: $ 2 + 1 = 3 $ bolts.
+
+#### 3",73.0,2496.0,0.0,0.0,5117968.0,584.0,False,False
+llada2,split_int8_abs,gsm8k_0002,70000.0,20.0,False,256,132.0,19.26,"Let's break this down step by step:
+
+1. **Initial cost of the house**: $80,000  
+2. **Cost of repairs**: $50,000  
+3. **Total investment by Josh**: $80,000 + $50,000 = $130,000
+
+Now, the repairs increased the value of the house by **150%**.
+
+That means the **new value** of the house is:
+
+> Original value + 150% of original value  
+> = $80,000 + (150% × $80,000)  
+> = $80,000 + (1.5 × $80,000)  
+> = $80,000 + $120,000  
+> = $200,000
+
+So, Josh can sell the house for **$200,000**.
+
+Now, to find the **profit**, subtract:
+
+> Profit = Selling price - Total investment  
+> = $20",132.0,4512.0,0.0,7.0,9251712.0,1056.0,False,False
+llada2,split_int8_abs,gsm8k_0003,540.0,540.0,True,140,79.0,11.09,"Let's break this down step by step:
+
+1. James runs 3 sprints each time.
+2. Each sprint is 60 meters long.
+3. He does this routine 3 times a week.
+
+First, calculate how many meters he runs in one session:
+- 3 sprints × 60 meters per sprint = 180 meters per session.
+
+Next, calculate the total for the week:
+- 3 sessions per week × 180 meters per session = 540 meters per week.
+
+So, the total meters James runs in a week is:
+
+####540",79.0,2688.0,0.0,3.0,5511664.0,632.0,False,False
+llada2,split_int8_abs,gsm8k_0004,20.0,20.0,True,245,99.0,14.29,"Let's solve this step by step:
+
+1. **Feed per chicken per day**:  
+   Wendi feeds each chicken 3 cups of feed per day.
+
+2. **Number of chickens**:  
+   Wendi has 20 chickens.
+
+3. **Total feed needed per day**:  
+   Multiply the feed per chicken by the number of chickens:  
+   $ 3 \text{ cups/chicken} \times 20 \text{ chickens} = 60 \text{ cups per day} $
+
+4. **Feed given so far**:  
+   - Morning: 15 cups  
+   - Afternoon: 25 cups  
+   Total so far:  
+   $ 15 + 25 = 40 \text{ cups} $
+
+5. **Feed needed for the final meal**:  
+   Total daily requirement minus feed already given:  
+   $ 60 - 40 = 20 \text{ cups} $
+
+So, Wendi needs to give 20 cups of feed in the final meal.
+
+####
+20",99.0,3520.0,0.0,1.0,7217584.0,792.0,False,False
+llada2,split_int8_abs,gsm8k_0005,64.0,64.0,True,235,140.0,19.96,"Let's break this down step by step:
+
+1. **Price per glass**: $5  
+2. **Every second glass costs 60% of $5**  
+   - 60% of $5 = 0.60 × 5 = $3  
+   - So, every **second** glass costs $3.
+
+3. Kylar wants to buy **16 glasses**.
+
+4. The pattern is:  
+   - 1st glass: $5  
+   - 2nd glass: $3  
+   - 3rd glass: $5  
+   - 4th glass: $3  
+   - ... and so on.
+
+   So, for every **pair** of glasses, the cost is:  
+   $5 + $3 = $8
+
+5. Number of pairs in 16 glasses:  
+   16 ÷ 2 = 8 pairs
+
+6. Total cost = 8 pairs × $8 per pair = $64
+
+####  
+#### 64",140.0,4768.0,0.0,6.0,9776640.0,1120.0,False,False
+llada2,split_int8_abs,gsm8k_0006,260.0,260.0,True,202,76.0,11.59,"Let's solve the problem step by step.
+
+We are given:
+- Seattle has 20 sheep.
+- Charleston has 4 times as many sheep as Seattle.
+- Toulouse has twice as many sheep as Charleston.
+
+Step 1: Find the number of sheep in Charleston.
+Charleston has 4 times as many sheep as Seattle.
+Seattle has 20 sheep, so:
+Charleston = 4 × 20 = 80 sheep.
+
+Step 2: Find the number of sheep in Toulouse.
+Toulouse has twice as many sheep as Charleston.
+Toulouse = 2 × 80 = 160 sheep.
+
+Step 3: Add up the sheep from all three towns.
+Total sheep = Toulouse + Charleston + Seattle
+Total = 160 + 80 + 20 = 260.
+
+#### 260",76.0,2656.0,0.0,4.0,5446016.0,608.0,False,False
+llada2,split_int8_abs,gsm8k_0007,160.0,20.0,False,256,156.0,22.44,"Let's break this down step by step:
+
+1. **Total file size**: 200 GB
+
+2. **Normal download speed**: 2 GB/minute
+
+3. **Amount downloaded before the system update**:  
+   40% of 200 GB =  
+   $ 0.40 \times 200 = 80 $ GB
+
+4. **Time to download first 80 GB**:  
+   $ \frac{80 \text{ GB}}{2 \text{ GB/min}} = 40 $ minutes
+
+5. **Then, a system update occurs**, which takes **20 minutes** — during this time, no download happens.
+
+6. **After update, Carla restarts the download from the beginning**, so she has to download the full 200 GB again.
+
+7. **Time to download full 200 GB at 2 GB/minute**:  
+   $ \frac{200}{2} = 100 $ minutes
+
+8. **Total time calculation**:
+   - First part: 40 minutes
+   - Update downtime: 20 minutes
+  ",156.0,5312.0,0.0,3.0,10892096.0,1248.0,False,False
+llada2,split_int8_abs,gsm8k_0008,45.0,15.0,False,256,179.0,25.08,"Let's break down John's journey step by step to determine how far he is from home at the end of 4 hours.
+
+---
+
+**Step 1: First leg of the trip (away from home)**
+
+- John drives for **3 hours** at **60 mph**.
+- Distance = speed × time  
+  = 3 hours × 60 mph = **180 miles**
+
+So, he is now **180 miles away from home**.
+
+---
+
+**Step 2: Return trip begins**
+
+He turns around and tries to return home.
+
+**Step 3: First 2 hours in standstill traffic**
+
+- He spends **2 hours** at **0 mph** (standstill).
+- Distance covered = 0 × 2 = **0 miles**
+
+Still, he is **180 miles from home**, but hasn't moved closer yet.
+
+---
+
+**Step 4: Next 30 minutes at 30 mph**
+
+- Time = 0.5 hour
+- Speed = 30 mph
+- Distance = 30 × 0.5 = **15 miles**",179.0,6080.0,0.0,5.0,12466864.0,1432.0,False,False
+llada2,split_int8_abs,gsm8k_0009,460.0,4.0,False,256,101.0,14.8,"Let's break down Eliza's earnings step by step.
+
+**Step 1: Calculate regular pay for first 40 hours**
+
+Eliza's regular hourly rate is $10 per hour.  
+She worked 40 hours at this rate:
+
+$$
+40 \text{ hours} \times \$10/\text{hour} = \$400
+$$
+
+**Step 2: Determine overtime hours**
+
+She worked a total of 45 hours, so the overtime hours are:
+
+$$
+45 - 40 = 5 \text{ hours of overtime}
+$$
+
+**Step 3: Calculate overtime rate**
+
+Overtime pay is 1.2 times the regular rate:
+
+$$
+1.2 \times \$10 = \$12 \text{ per hour}
+$$
+
+**Step 4: Calculate overtime earnings**
+
+$$
+5 \text{ hours} \times \$12/\text{hour} = \$60
+$$
+
+**Step 5: Total earnings**
+
+Add regular pay and overtime pay:
+
+$$
+\$400 + \$60 = \$4",101.0,3520.0,0.0,1.0,7217616.0,808.0,False,False
+llada2,split_int4_group,gsm8k_0000,18.0,18.0,True,220,120.0,17.01,"Let's break this down step by step:
+
+1. **Total eggs laid per day**:  
+   Janet’s ducks lay **16 eggs per day**.
+
+2. **Eggs Janet eats for breakfast**:  
+   She eats **3 eggs every morning** for breakfast.
+
+3. **Eggs used to bake muffins for friends**:  
+   She uses **4 eggs per day** to bake muffins for her friends.
+
+4. **Total eggs used per day**:  
+   3 (breakfast) + 4 (muffins) = **7 eggs**
+
+5. **Eggs remaining to sell at the farmers' market**:  
+   16 (total laid) - 7 (used) = **9 eggs**
+
+6. **Selling price**:  
+   She sells each egg for **$2**.
+
+7. **Daily earnings at the farmers' market**:  
+   9 eggs × $2 per egg = **$18**
+
+#### 18",120.0,4096.0,0.0,2.0,4327296.0,960.0,False,False
+llada2,split_int4_group,gsm8k_0001,3.0,3.0,True,113,68.0,9.98,"Let's break this down step by step:
+
+1. The robe takes **2 bolts of blue fiber**.
+2. It also takes **half that much white fiber** as blue fiber.
+
+So, calculate the amount of white fiber:
+- Half of 2 bolts = 1 bolt of white fiber.
+
+Now, add the blue and white fiber together:
+- Blue: 2 bolts
+- White: 1 bolt
+- Total = 2 + 1 = **3 bolts**
+
+#### 3",68.0,2304.0,0.0,0.0,2434112.0,544.0,False,False
+llada2,split_int4_group,gsm8k_0002,70000.0,200000.0,False,256,134.0,19.04,"Let's break this down step by step:
+
+1. **Initial cost of the house**:  
+   Josh paid **$80,000** for the house.
+
+2. **Cost of repairs**:  
+   He spent **$50,000** on repairs.
+
+3. **Total investment**:  
+   Total cost = cost of house + cost of repairs  
+   = $80,000 + $50,000 = **$130,000**
+
+4. **Effect on house value**:  
+   The repairs increased the value of the house by **150%**.  
+   This means the new value of the house is:  
+   Original value (150% of original) =  
+   $80,000 + (150% of $80,000)  
+   = $80,000 + (1.5 × $80,000)  
+   = $80,000 + $120,000 = **$200,000**
+
+   Alternatively,",134.0,4576.0,0.0,7.0,4834400.0,1072.0,False,False
+llada2,split_int4_group,gsm8k_0003,540.0,540.0,True,145,75.0,10.81,"Let's break this down step by step:
+
+1. James runs 3 sprints per session.
+2. Each sprint is 60 meters long.
+3. He does this 3 times a week.
+
+First, calculate how many meters he runs in one session:
+- 3 sprints × 60 meters per sprint = 180 meters per session.
+
+Next, calculate how many meters he runs in a week:
+- 3 sessions per week × 180 meters per session = 540 meters per week.
+
+So, James runs a total of 540 meters a week.
+
+####540",75.0,2560.0,0.0,1.0,2704560.0,600.0,False,False
+llada2,split_int4_group,gsm8k_0004,20.0,20.0,True,237,140.0,19.86,"Let's solve the problem step by step.
+
+Step 1: Understand what is being asked.
+We need to find how many cups of feed Wendi needs to give in the **final meal** of the day.
+
+Step 2: Determine the total daily feed requirement.
+Each chicken is fed with 3 cups of feed per day.
+Wendi has 20 chickens.
+
+So, total daily feed needed = 20 chickens × 3 cups/chicken = **60 cups**
+
+Step 3: Check how much feed has already been given.
+- Morning feed: 15 cups
+- Afternoon feed: 25 cups
+Total fed so far = 15 + 25 = 40 cups
+
+Step 4: Calculate the remaining feed for the final meal.
+Total needed = 60 cups  
+Already given = 40 cups  
+Remaining (final meal) = 60 - 40 = 20 cups
+
+So, Wendi needs to give 20 cups of feed in the final meal.
+
+####20",140.0,4800.0,0.0,3.0,5071040.0,1120.0,False,False
+llada2,split_int4_group,gsm8k_0005,64.0,64.0,True,237,138.0,19.66,"Let's break this down step by step:
+
+1. **Price of one glass**: $5  
+2. **Every second glass costs 60% of $5**:  
+   $$
+   0.60 \times 5 = 3
+   $$
+   So, every second glass costs $3.
+
+3. **Kylar wants to buy 16 glasses**.
+
+Now, observe the pattern:
+- The glasses come in pairs: one at full price, one at discounted price.
+- So, for every **2 glasses**, Kylar pays:
+  $$
+  5 + 3 = 8 \text{ dollars}
+  $$
+
+4. **Number of such pairs in 16 glasses**:
+   $$
+   16 \div 2 = 8 \text{ pairs}
+   $$
+
+5. **Total cost**:
+   $$
+   8 \text{ pairs} \times 8 \text{ dollars per pair} = 64 \text{ dollars}
+   $$
+
+####
+64",138.0,4704.0,0.0,2.0,4969632.0,1104.0,False,False
+llada2,split_int4_group,gsm8k_0006,260.0,260.0,True,256,77.0,11.26,"Let's solve the problem step by step.
+
+We are given:
+
+- Seattle has 20 sheep.
+- Charleston has 4 times as many sheep as Seattle.
+- Toulouse has twice as many sheep as Charleston.
+
+We need to find the total number of sheep that Toulouse, Charleston, and Seattle have together.
+
+---
+
+**Step 1: Find how many sheep Charleston has.**
+
+Charleston has 4 times as many sheep as Seattle.
+
+Seattle has 20 sheep.
+
+So,
+
+Charleston = 4 × 20 = 80 sheep.
+
+---
+
+**Step 2: Find how many sheep Toulouse has.**
+
+Toulouse has twice as many sheep as Charleston.
+
+Charleston has 80 sheep.
+
+So,
+
+Toulouse = 2 × 80 = 160 sheep.
+
+---
+
+**Step 3: Add up all the sheep.**
+
+Total sheep = Seattle + Charleston + Toulouse  
+= 20 + 80 + 160  
+= 260 sheep.
+
+####
+260",77.0,2752.0,0.0,3.0,2907344.0,616.0,False,False
+llada2,split_int4_group,gsm8k_0007,160.0,40.0,False,256,168.0,25.2,"Let's break this down step by step:
+
+1. **Total file size**: 200 GB
+2. **Normal download speed**: 2 GB/minute
+
+### Step 1: Time to download 40% of the file before the restart
+40% of 200 GB =  
+$ 0.4 \times 200 = 80 $ GB
+
+At a speed of 2 GB/minute, time to download 80 GB =  
+$ \frac{80}{2} = 40 $ minutes
+
+### Step 2: Windows forces a restart after 40% complete
+So after 80 GB is downloaded, the system restarts, which takes **20 minutes**.
+
+### Step 3: After restart, download rest from the beginning
+Now she must restart downloading the **entire 200 GB** from scratch.
+
+Download speed: 2 GB/minute  
+Time to download 200 GB:  
+$ \frac{200}{2} = 100 $ minutes
+
+### Step 4: Total time
+- First part: 40 minutes  
+",168.0,5696.0,0.0,9.0,6017664.0,1344.0,False,False
+llada2,split_int4_group,gsm8k_0008,45.0,1.5,False,256,153.0,22.93,"Let's solve this step by step.
+
+---
+
+**Step 1: Outbound journey**
+
+John drives **away** from home for 3 hours at 60 mph.
+
+Distance = Speed × Time  
+= 3 hours × 60 mph = **180 miles**
+
+So, he is now 180 miles away from home.
+
+---
+
+**Step 2: Return journey**
+
+He turns around and tries to get home. But the return takes 4 hours total.
+
+Let’s break down the return trip:
+
+- **First 2 hours**: Standstill traffic → speed = 0 mph  
+  Distance covered = 2 hours × 0 mph = **0 miles**
+
+- **Next 0.5 hour**: Drives at 30 mph  
+  Distance = 0.5 × 30 mph = **15 miles**
+
+- **Remaining time**: Total return time is 4 hours  
+  Time used so far = 2 + 0.5 = 2.5 hours  
+  Remaining time = 4 - 2.5 = **1.5 hours**  
+ ",153.0,5248.0,0.0,7.0,5544336.0,1224.0,False,False
+llada2,split_int4_group,gsm8k_0009,460.0,460.0,True,247,104.0,15.81,"Let's break down Eliza's earnings step by step.
+
+**Step 1: Identify regular and overtime hours**
+
+- Eliza works a total of 45 hours this week.
+- The first 40 hours are paid at her regular rate.
+- The remaining hours (45 - 40 = 5 hours) are overtime.
+
+So:
+- Regular hours = 40 hours
+- Overtime hours = 5 hours
+
+**Step 2: Regular pay**
+
+- Regular hourly rate = $10
+- Regular earnings = 40 hours × $10/hour = $400
+
+**Step 3: Overtime pay**
+
+- Overtime rate = 1.2 × regular rate = 1.2 × $10 = $12 per hour
+- Overtime earnings = 5 hours × $12/hour = $60
+
+**Step 4: Total earnings**
+
+- Total earnings = Regular earnings + Overtime earnings
+- Total earnings = $400 + $60 = $460
+
+####
+460",104.0,3616.0,0.0,0.0,3820160.0,832.0,False,False

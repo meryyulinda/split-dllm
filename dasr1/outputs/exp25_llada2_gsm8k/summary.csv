@@ -1,0 +1,8 @@
+variant,answers,accuracy,same_as_ref,same_as_exact_ref,forwards_per_answer,rows_per_answer,up_MB_per_answer,exact_dup_share,near_dup_share,dasr_rows_per_answer,no_cache_rows_per_answer,no_cache_bf16_MB_per_answer
+ref,10,0.7,10,0,,,,,,,,
+window,10,0.7,10,0,,,,,,,,
+cached,10,0.6,0,10,,,,,,,,
+window_split,10,0.7,10,0,113.2,25657.6,105.0953408,0.042365614866550265,0.4081636630082315,24570.6,25657.6,105.0953408
+split_bf16,10,0.6,0,10,115.3,3952.0,16.1892368,0.0,0.0007591093117408907,3952.0,26566.4,108.8178192
+split_int8_abs,10,0.6,0,0,115.5,3964.8,8.129688,0.0,0.0008323244552058112,3964.8,27088.0,110.954296
+split_int4_group,10,0.7,0,0,117.7,4035.2,4.263054400000001,0.0,0.0008425852498017447,4035.2,27078.4,110.9150096

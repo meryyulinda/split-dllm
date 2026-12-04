@@ -1,0 +1,61 @@
+case_id,task,alg,seed,prompt_tokens,gold_answer,baseline_ok,baseline_extracted,baseline_text,baseline_eos,pos0_commit_step,pos0_commit_prob,pos0_commit_margin
+hotpot_0000,comparison,origin,42,1284,yes,True,Yes,Yes,127,50,0.6308047771453857,0.29315927624702454
+hotpot_0000,comparison,entropy,42,1284,yes,True,Yes,Yes,127,2,0.8822556138038635,0.8222173452377319
+hotpot_0001,bridge,origin,42,1427,Chief of Protocol,False,Shirley Temple Black,Shirley Temple Black,123,50,0.9901835322380066,0.9896358847618103
+hotpot_0001,bridge,entropy,42,1427,Chief of Protocol,False,No,No,127,2,0.1751892864704132,0.047018080949783325
+hotpot_0002,bridge,origin,42,1633,Animorphs,True,Animorphs,Animorphs,125,50,0.9901267290115356,0.981560468673706
+hotpot_0002,bridge,entropy,42,1633,Animorphs,True,Animorphs,Animorphs,125,2,0.8375157713890076,0.7729334831237793
+hotpot_0003,comparison,origin,42,1110,no,False,Yes,Yes,127,50,0.6537061333656311,0.48842334747314453
+hotpot_0003,comparison,entropy,42,1110,no,True,No,No,127,2,0.6527413129806519,0.3806382715702057
+hotpot_0004,bridge,origin,42,1419,"Greenwich Village, New York City",False,New York City,New York City,125,50,0.9996065497398376,0.999521791934967
+hotpot_0004,bridge,entropy,42,1419,"Greenwich Village, New York City",False,New York City,New York City,125,3,0.9993278980255127,0.9992482662200928
+hotpot_0005,bridge,origin,42,1469,YG Entertainment,True,YG Entertainment,YG Entertainment,126,50,0.7292150259017944,0.7131045460700989
+hotpot_0005,bridge,entropy,42,1469,YG Entertainment,True,YG Entertainment,YG Entertainment,126,2,0.41271406412124634,0.21776174008846283
+hotpot_0006,bridge,origin,42,1967,Eenasul Fateh,True,Eenasul Fateh,Eenasul Fateh,123,50,0.9946300983428955,0.9897269606590271
+hotpot_0006,bridge,entropy,42,1967,Eenasul Fateh,True,Eenasul Fateh,Eenasul Fateh,123,2,0.9920212626457214,0.9906201958656311
+hotpot_0007,bridge,origin,42,3066,"3,677 seated",False,"3,677","3,677",123,50,0.9989320635795593,0.9984881281852722
+hotpot_0007,bridge,entropy,42,3066,"3,677 seated",False,"3,677","3,677",123,2,0.7067652940750122,0.5388938188552856
+hotpot_0008,bridge,origin,42,1429,Terry Richardson,True,Terry Richardson,Terry Richardson,125,50,0.9978790283203125,0.9969691038131714
+hotpot_0008,bridge,entropy,42,1429,Terry Richardson,False,Annie Morton is older.,Annie Morton is older.,122,3,0.9999037981033325,0.9998881220817566
+hotpot_0009,comparison,origin,42,1439,yes,True,Yes,Yes,127,50,0.7742257118225098,0.5524063110351562
+hotpot_0009,comparison,entropy,42,1439,yes,True,Yes,Yes,127,2,0.9713199138641357,0.9611833095550537
+hotpot_0010,bridge,origin,42,1781,Kansas Song,True,Kansas Song,Kansas Song,126,50,0.9965693950653076,0.995602011680603
+hotpot_0010,bridge,entropy,42,1781,Kansas Song,True,Kansas Song,Kansas Song,126,2,0.7358688712120056,0.636279821395874
+hotpot_0011,bridge,origin,42,1356,David Weissman,True,David Weissman,David Weissman,125,50,0.9997503161430359,0.9996414184570312
+hotpot_0011,bridge,entropy,42,1356,David Weissman,True,David Weissman,David Weissman,125,2,0.9894242882728577,0.9851199388504028
+hotpot_0012,bridge,origin,42,1607,1999,True,1999,1999,124,50,0.9993027448654175,0.9991233348846436
+hotpot_0012,bridge,entropy,42,1607,1999,True,1999,1999,124,2,0.9218337535858154,0.8956833481788635
+hotpot_0013,comparison,origin,42,2780,no,False,Yes,Yes,127,50,0.8173619508743286,0.6753257513046265
+hotpot_0013,comparison,entropy,42,2780,no,False,Yes,Yes,127,2,0.9079810380935669,0.8787940144538879
+hotpot_0014,bridge,origin,42,1096,from 1986 to 2013,False,Alex Ferguson,Alex Ferguson,126,50,0.9826432466506958,0.9819003939628601
+hotpot_0014,bridge,entropy,42,1096,from 1986 to 2013,False,1986-2013,1986-2013,119,2,0.6179810166358948,0.4516536593437195
+hotpot_0015,bridge,origin,42,1656,"9,984",False,33,33,126,50,0.1610535979270935,0.05036318302154541
+hotpot_0015,bridge,entropy,42,1656,"9,984",False,"Brown State Fishing Lake is in a country that has a population of 37,000,000 inhabitants.","Brown State Fishing Lake is in a country that has a population of 37,000,000 inhabitants.",102,2,0.5977503061294556,0.5455194711685181
+hotpot_0016,bridge,origin,42,1469,the North Atlantic Conference,True,North Atlantic Conference,North Atlantic Conference,125,50,0.997229278087616,0.9961323738098145
+hotpot_0016,bridge,entropy,42,1469,the North Atlantic Conference,True,North Atlantic Conference,North Atlantic Conference,125,2,0.7979955077171326,0.6199386119842529
+hotpot_0017,comparison,origin,42,1493,yes,True,Yes,Yes,127,50,0.7961899638175964,0.5948816537857056
+hotpot_0017,comparison,entropy,42,1493,yes,True,"Yes, both Giuseppe Verdi and Ambroise Thomas are opera composers.","Yes, both Giuseppe Verdi and Ambroise Thomas are opera composers.",112,2,0.9374129176139832,0.901065468788147
+hotpot_0018,bridge,origin,42,1818,1969 until 1974,False,Richard Nixon,Richard Nixon,126,50,0.9384514093399048,0.9063393473625183
+hotpot_0018,bridge,entropy,42,1818,1969 until 1974,False,Richard Nixon,Richard Nixon,126,3,0.9813852310180664,0.9704830050468445
+hotpot_0019,comparison,origin,42,1069,Robert Erskine Childers DSC,False,Robert Erskine Childers,Robert Erskine Childers,122,50,0.9990215301513672,0.9985024929046631
+hotpot_0019,comparison,entropy,42,1069,Robert Erskine Childers DSC,False,Robert Erskine Childers,Robert Erskine Childers,122,2,0.9320163130760193,0.9169516563415527
+hotpot_0020,bridge,origin,42,1379,Pedro Rodríguez,True,Pedro Rodríguez,Pedro Rodríguez,123,50,0.997094988822937,0.9963868856430054
+hotpot_0020,bridge,entropy,42,1379,Pedro Rodríguez,True,Pedro Rodríguez,Pedro Rodríguez,123,2,0.6035200357437134,0.450926274061203
+hotpot_0021,bridge,origin,42,1647,Sonic,False,Jim Cummings,Jim Cummings,126,50,0.663937509059906,0.3503156304359436
+hotpot_0021,bridge,entropy,42,1647,Sonic,True,Sonic the Hedgehog,Sonic the Hedgehog,123,2,0.4286934435367584,0.16867771744728088
+hotpot_0022,bridge,origin,42,1815,keyboard function keys,False,Keyboard,Keyboard,127,50,0.535306453704834,0.3819385766983032
+hotpot_0022,bridge,entropy,42,1815,keyboard function keys,True,Keyboard function keys,Keyboard function keys,125,2,0.5116233229637146,0.20130807161331177
+hotpot_0023,comparison,origin,42,1149,Badly Drawn Boy,True,Badly Drawn Boy,Badly Drawn Boy,123,50,0.9985502362251282,0.9978411197662354
+hotpot_0023,comparison,entropy,42,1149,Badly Drawn Boy,True,Badly Drawn Boy,Badly Drawn Boy,123,2,0.7283691167831421,0.6818060278892517
+hotpot_0024,bridge,origin,42,1361,World's Best Goalkeeper,False,Goalkeeper,Goalkeeper,126,50,0.5991421341896057,0.39208415150642395
+hotpot_0024,bridge,entropy,42,1361,World's Best Goalkeeper,False,Peter Schmeichel,Peter Schmeichel,124,2,0.7278737425804138,0.6090516448020935
+hotpot_0025,bridge,origin,42,1237,Barton Lee Hazlewood,False,Lee Hazlewood,Lee Hazlewood,124,50,0.9982806444168091,0.9975717067718506
+hotpot_0025,bridge,entropy,42,1237,Barton Lee Hazlewood,False,Lee Hazlewood,Lee Hazlewood,124,2,0.8096891641616821,0.7389392852783203
+hotpot_0026,bridge,origin,42,1979,1838,True,1838,1838,124,50,0.9999430179595947,0.9999263286590576
+hotpot_0026,bridge,entropy,42,1979,1838,True,1838,1838,124,2,0.849791944026947,0.7482987642288208
+hotpot_0027,comparison,origin,42,429,yes,True,Yes,Yes,127,50,0.8331838846206665,0.6691202521324158
+hotpot_0027,comparison,entropy,42,429,yes,True,Yes.,Yes.,126,2,0.9066291451454163,0.8486703038215637
+hotpot_0028,bridge,origin,42,1334,Henry J. Kaiser,True,Henry J. Kaiser,Henry J. Kaiser,124,50,0.9983161687850952,0.9979122281074524
+hotpot_0028,bridge,entropy,42,1334,Henry J. Kaiser,True,Henry J. Kaiser,Henry J. Kaiser,124,2,0.8667201995849609,0.7809032797813416
+hotpot_0029,bridge,origin,42,1312,Arena of Khazan,True,Arena of Khazan,Arena of Khazan,123,50,0.9988250136375427,0.9986667633056641
+hotpot_0029,bridge,entropy,42,1312,Arena of Khazan,True,Arena of Khazan,Arena of Khazan,123,2,0.9102621078491211,0.8946001529693604

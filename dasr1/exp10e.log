@@ -1,3 +1,260 @@
-nohup: ignoring input
-2026-12-04 19:30:00 GPU 2 has 6286 MiB free, need 22000; again in 300 s ...
-2026-12-04 19:35:00 GPU 2 has 6286 MiB free, need 22000; again in 300 s ...
+2026-12-04 20:54:04 GPU 1 has 37761 MiB free, starting.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  7.40it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  7.01it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  6.52it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.07it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  6.99it/s]
+/mnt/mydisk/mery-splitdllm/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`. This was detected when initializing the generation config instance, which means the corresponding file may hold incorrect parameterization and should be fixed.
+  warnings.warn(
+/mnt/mydisk/mery-splitdllm/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+Exp10E prompt-tail correction on HotpotQA | 30 cases | algs ['origin', 'entropy'] | seeds [42] | 128 tokens / 128 steps | T=0.1
+  variant A0_origin_official: alg=origin B=0 fixed(Kp=100,Kr=7,rho=0.25)
+  variant A1_origin_tailfix: alg=origin B=1 fixed(Kp=100,Kr=7,rho=0.25)
+  variant B0_entropy_official: alg=entropy B=0 fixed(Kp=100,Kr=7,rho=0.25)
+  variant B1_entropy_tailfix: alg=entropy B=1 fixed(Kp=100,Kr=7,rho=0.25)
+warmup done
+
+hotpot_0000 | prompt tokens=1284
+  [origin seed=42] BASE ok=True pos0@50 'Yes'
+    A0_origin_official           EXACT              ok=True work=0.05 'Yes'
+    A1_origin_tailfix            EXACT              ok=True work=0.05 'Yes'
+  [entropy seed=42] BASE ok=True pos0@2 'Yes'
+    B0_entropy_official          EXACT              ok=True work=0.05 'Yes'
+    B1_entropy_tailfix           DIFF@3 pos=1       ok=True work=0.05 'Yes.'
+
+hotpot_0001 | prompt tokens=1427
+  [origin seed=42] BASE ok=False pos0@50 'Shirley Temple Black'
+    A0_origin_official           DIFF@50 pos=0      ok=False work=0.04 'No parley'
+    A1_origin_tailfix            DIFF@54 pos=4      ok=False work=0.04 'Shirley Temple'
+  [entropy seed=42] BASE ok=False pos0@2 'No'
+    B0_entropy_official          DIFF@3 pos=1       ok=False work=0.04 'No government position was held by the woman who portrayed C'
+    B1_entropy_tailfix           DIFF@3 pos=1       ok=False work=0.04 'No government position was held by the woman who portrayed C'
+
+hotpot_0002 | prompt tokens=1633
+  [origin seed=42] BASE ok=True pos0@50 'Animorphs'
+    A0_origin_official           EXACT              ok=True work=0.04 'Animorphs'
+    A1_origin_tailfix            EXACT              ok=True work=0.04 'Animorphs'
+  [entropy seed=42] BASE ok=True pos0@2 'Animorphs'
+    B0_entropy_official          EXACT              ok=True work=0.04 'Animorphs'
+    B1_entropy_tailfix           EXACT              ok=True work=0.04 'Animorphs'
+
+hotpot_0003 | prompt tokens=1110
+  [origin seed=42] BASE ok=False pos0@50 'Yes'
+    A0_origin_official           DIFF@50 pos=0      ok=True work=0.05 'No.'
+    A1_origin_tailfix            DIFF@50 pos=0      ok=True work=0.05 'No'
+  [entropy seed=42] BASE ok=True pos0@2 'No'
+    B0_entropy_official          DIFF@5 pos=1       ok=True work=0.05 'No.'
+    B1_entropy_tailfix           DIFF@4 pos=1       ok=True work=0.05 'No'
+
+hotpot_0004 | prompt tokens=1419
+  [origin seed=42] BASE ok=False pos0@50 'New York City'
+    A0_origin_official           EXACT              ok=False work=0.04 'New York City'
+    A1_origin_tailfix            EXACT              ok=False work=0.04 'New York City'
+  [entropy seed=42] BASE ok=False pos0@3 'New York City'
+    B0_entropy_official          DIFF@3 pos=0       ok=False work=0.04 'New York City'
+    B1_entropy_tailfix           EXACT              ok=False work=0.04 'New York City'
+
+hotpot_0005 | prompt tokens=1469
+  [origin seed=42] BASE ok=True pos0@50 'YG Entertainment'
+    A0_origin_official           EXACT              ok=True work=0.04 'YG Entertainment'
+    A1_origin_tailfix            EXACT              ok=True work=0.04 'YG Entertainment'
+  [entropy seed=42] BASE ok=True pos0@2 'YG Entertainment'
+    B0_entropy_official          EXACT              ok=True work=0.04 'YG Entertainment'
+    B1_entropy_tailfix           EXACT              ok=True work=0.04 'YG Entertainment'
+
+hotpot_0006 | prompt tokens=1967
+  [origin seed=42] BASE ok=True pos0@50 'Eenasul Fateh'
+    A0_origin_official           EXACT              ok=True work=0.04 'Eenasul Fateh'
+    A1_origin_tailfix            EXACT              ok=True work=0.04 'Eenasul Fateh'
+  [entropy seed=42] BASE ok=True pos0@2 'Eenasul Fateh'
+    B0_entropy_official          EXACT              ok=True work=0.04 'Eenasul Fateh'
+    B1_entropy_tailfix           EXACT              ok=True work=0.04 'Eenasul Fateh'
+
+hotpot_0007 | prompt tokens=3066
+  [origin seed=42] BASE ok=False pos0@50 '3,677'
+    A0_origin_official           EXACT              ok=False work=0.03 '3,677'
+    A1_origin_tailfix            EXACT              ok=False work=0.03 '3,677'
+  [entropy seed=42] BASE ok=False pos0@2 '3,677'
+    B0_entropy_official          EXACT              ok=False work=0.03 '3,677'
+    B1_entropy_tailfix           EXACT              ok=False work=0.03 '3,677'
+
+hotpot_0008 | prompt tokens=1429
+  [origin seed=42] BASE ok=True pos0@50 'Terry Richardson'
+    A0_origin_official           DIFF@50 pos=0      ok=False work=0.04 'Annie Richardson'
+    A1_origin_tailfix            EXACT              ok=True work=0.04 'Terry Richardson'
+  [entropy seed=42] BASE ok=False pos0@3 'Annie Morton is older.'
+    B0_entropy_official          DIFF@3 pos=0       ok=False work=0.04 'Annie Morton is older.'
+    B1_entropy_tailfix           EXACT              ok=False work=0.04 'Annie Morton is older.'
+
+hotpot_0009 | prompt tokens=1439
+  [origin seed=42] BASE ok=True pos0@50 'Yes'
+    A0_origin_official           EXACT              ok=True work=0.04 'Yes'
+    A1_origin_tailfix            EXACT              ok=True work=0.04 'Yes'
+  [entropy seed=42] BASE ok=True pos0@2 'Yes'
+    B0_entropy_official          DIFF@3 pos=1       ok=True work=0.04 'Yes, Local H and For Against are both from the United States'
+    B1_entropy_tailfix           DIFF@3 pos=1       ok=True work=0.04 'Yes'
+
+hotpot_0010 | prompt tokens=1781
+  [origin seed=42] BASE ok=True pos0@50 'Kansas Song'
+    A0_origin_official           EXACT              ok=True work=0.04 'Kansas Song'
+    A1_origin_tailfix            EXACT              ok=True work=0.04 'Kansas Song'
+  [entropy seed=42] BASE ok=True pos0@2 'Kansas Song'
+    B0_entropy_official          DIFF@4 pos=2       ok=True work=0.04 'Kansas Song (We’re From Kansas)'
+    B1_entropy_tailfix           EXACT              ok=True work=0.04 'Kansas Song'
+
+hotpot_0011 | prompt tokens=1356
+  [origin seed=42] BASE ok=True pos0@50 'David Weissman'
+    A0_origin_official           EXACT              ok=True work=0.05 'David Weissman'
+    A1_origin_tailfix            EXACT              ok=True work=0.05 'David Weissman'
+  [entropy seed=42] BASE ok=True pos0@2 'David Weissman'
+    B0_entropy_official          EXACT              ok=True work=0.05 'David Weissman'
+    B1_entropy_tailfix           EXACT              ok=True work=0.05 'David Weissman'
+
+hotpot_0012 | prompt tokens=1607
+  [origin seed=42] BASE ok=True pos0@50 '1999'
+    A0_origin_official           EXACT              ok=True work=0.04 '1999'
+    A1_origin_tailfix            EXACT              ok=True work=0.04 '1999'
+  [entropy seed=42] BASE ok=True pos0@2 '1999'
+    B0_entropy_official          EXACT              ok=True work=0.04 '1999'
+    B1_entropy_tailfix           EXACT              ok=True work=0.04 '1999'
+
+hotpot_0013 | prompt tokens=2780
+  [origin seed=42] BASE ok=False pos0@50 'Yes'
+    A0_origin_official           EXACT              ok=False work=0.03 'Yes'
+    A1_origin_tailfix            EXACT              ok=False work=0.03 'Yes'
+  [entropy seed=42] BASE ok=False pos0@2 'Yes'
+    B0_entropy_official          DIFF@3 pos=1       ok=False work=0.03 'Yes, both Random House Tower and 888 7th Avenue are used for'
+    B1_entropy_tailfix           DIFF@3 pos=1       ok=False work=0.03 'Yes, Random House Tower and 888 7th Avenue are both used for'
+
+hotpot_0014 | prompt tokens=1096
+  [origin seed=42] BASE ok=False pos0@50 'Alex Ferguson'
+    A0_origin_official           DIFF@14 pos=2      ok=False work=0.05 '1 Alex Ferguson'
+    A1_origin_tailfix            DIFF@14 pos=2      ok=False work=0.05 'Sir Alex Ferguson'
+  [entropy seed=42] BASE ok=False pos0@2 '1986-2013'
+    B0_entropy_official          EXACT              ok=False work=0.05 '1986-2013'
+    B1_entropy_tailfix           EXACT              ok=False work=0.05 '1986-2013'
+
+hotpot_0015 | prompt tokens=1656
+  [origin seed=42] BASE ok=False pos0@50 '33'
+    A0_origin_official           DIFF@50 pos=0      ok=False work=0.04 'Brown County'
+    A1_origin_tailfix            DIFF@50 pos=0      ok=False work=0.04 'United States'
+  [entropy seed=42] BASE ok=False pos0@2 'Brown State Fishing Lake is in a country that has a population of 37,0'
+    B0_entropy_official          DIFF@10 pos=9      ok=False work=0.04 'Brown State Fishing Lake is in a country that has a populati'
+    B1_entropy_tailfix           DIFF@10 pos=8      ok=False work=0.04 'Brown State Fishing Lake is in a country with a population o'
+
+hotpot_0016 | prompt tokens=1469
+  [origin seed=42] BASE ok=True pos0@50 'North Atlantic Conference'
+    A0_origin_official           EXACT              ok=True work=0.04 'North Atlantic Conference'
+    A1_origin_tailfix            EXACT              ok=True work=0.04 'North Atlantic Conference'
+  [entropy seed=42] BASE ok=True pos0@2 'North Atlantic Conference'
+    B0_entropy_official          EXACT              ok=True work=0.04 'North Atlantic Conference'
+    B1_entropy_tailfix           EXACT              ok=True work=0.04 'North Atlantic Conference'
+
+hotpot_0017 | prompt tokens=1493
+  [origin seed=42] BASE ok=True pos0@50 'Yes'
+    A0_origin_official           EXACT              ok=True work=0.04 'Yes'
+    A1_origin_tailfix            EXACT              ok=True work=0.04 'Yes'
+  [entropy seed=42] BASE ok=True pos0@2 'Yes, both Giuseppe Verdi and Ambroise Thomas are opera composers.'
+    B0_entropy_official          EXACT              ok=True work=0.04 'Yes, both Giuseppe Verdi and Ambroise Thomas are opera compo'
+    B1_entropy_tailfix           DIFF@3 pos=1       ok=True work=0.04 'Yes'
+
+hotpot_0018 | prompt tokens=1818
+  [origin seed=42] BASE ok=False pos0@50 'Richard Nixon'
+    A0_origin_official           DIFF@50 pos=0      ok=False work=0.04 '1'
+    A1_origin_tailfix            EXACT              ok=False work=0.04 'Richard Nixon'
+  [entropy seed=42] BASE ok=False pos0@3 'Richard Nixon'
+    B0_entropy_official          DIFF@3 pos=0       ok=False work=0.04 'Richard Nixon'
+    B1_entropy_tailfix           EXACT              ok=False work=0.04 'Richard Nixon'
+
+hotpot_0019 | prompt tokens=1069
+  [origin seed=42] BASE ok=False pos0@50 'Robert Erskine Childers'
+    A0_origin_official           EXACT              ok=False work=0.05 'Robert Erskine Childers'
+    A1_origin_tailfix            EXACT              ok=False work=0.05 'Robert Erskine Childers'
+  [entropy seed=42] BASE ok=False pos0@2 'Robert Erskine Childers'
+    B0_entropy_official          EXACT              ok=False work=0.05 'Robert Erskine Childers'
+    B1_entropy_tailfix           EXACT              ok=False work=0.05 'Robert Erskine Childers'
+
+hotpot_0020 | prompt tokens=1379
+  [origin seed=42] BASE ok=True pos0@50 'Pedro Rodríguez'
+    A0_origin_official           EXACT              ok=True work=0.04 'Pedro Rodríguez'
+    A1_origin_tailfix            EXACT              ok=True work=0.05 'Pedro Rodríguez'
+  [entropy seed=42] BASE ok=True pos0@2 'Pedro Rodríguez'
+    B0_entropy_official          EXACT              ok=True work=0.04 'Pedro Rodríguez'
+    B1_entropy_tailfix           EXACT              ok=True work=0.05 'Pedro Rodríguez'
+
+hotpot_0021 | prompt tokens=1647
+  [origin seed=42] BASE ok=False pos0@50 'Jim Cummings'
+    A0_origin_official           DIFF@50 pos=0      ok=True work=0.04 'Sonic'
+    A1_origin_tailfix            EXACT              ok=False work=0.04 'Jim Cummings'
+  [entropy seed=42] BASE ok=True pos0@2 'Sonic the Hedgehog'
+    B0_entropy_official          EXACT              ok=True work=0.04 'Sonic the Hedgehog'
+    B1_entropy_tailfix           EXACT              ok=True work=0.04 'Sonic the Hedgehog'
+
+hotpot_0022 | prompt tokens=1815
+  [origin seed=42] BASE ok=False pos0@50 'Keyboard'
+    A0_origin_official           EXACT              ok=False work=0.04 'Keyboard'
+    A1_origin_tailfix            EXACT              ok=False work=0.04 'Keyboard'
+  [entropy seed=42] BASE ok=True pos0@2 'Keyboard function keys'
+    B0_entropy_official          EXACT              ok=True work=0.04 'Keyboard function keys'
+    B1_entropy_tailfix           DIFF@3 pos=1       ok=False work=0.04 'Keyboard'
+
+hotpot_0023 | prompt tokens=1149
+  [origin seed=42] BASE ok=True pos0@50 'Badly Drawn Boy'
+    A0_origin_official           EXACT              ok=True work=0.05 'Badly Drawn Boy'
+    A1_origin_tailfix            EXACT              ok=True work=0.05 'Badly Drawn Boy'
+  [entropy seed=42] BASE ok=True pos0@2 'Badly Drawn Boy'
+    B0_entropy_official          EXACT              ok=True work=0.05 'Badly Drawn Boy'
+    B1_entropy_tailfix           EXACT              ok=True work=0.05 'Badly Drawn Boy'
+
+hotpot_0024 | prompt tokens=1361
+  [origin seed=42] BASE ok=False pos0@50 'Goalkeeper'
+    A0_origin_official           DIFF@50 pos=0      ok=False work=0.05 'Peter'
+    A1_origin_tailfix            EXACT              ok=False work=0.05 'Goalkeeper'
+  [entropy seed=42] BASE ok=False pos0@2 'Peter Schmeichel'
+    B0_entropy_official          EXACT              ok=False work=0.05 'Peter Schmeichel'
+    B1_entropy_tailfix           EXACT              ok=False work=0.05 'Peter Schmeichel'
+
+hotpot_0025 | prompt tokens=1237
+  [origin seed=42] BASE ok=False pos0@50 'Lee Hazlewood'
+    A0_origin_official           EXACT              ok=False work=0.05 'Lee Hazlewood'
+    A1_origin_tailfix            EXACT              ok=False work=0.05 'Lee Hazlewood'
+  [entropy seed=42] BASE ok=False pos0@2 'Lee Hazlewood'
+    B0_entropy_official          EXACT              ok=False work=0.05 'Lee Hazlewood'
+    B1_entropy_tailfix           EXACT              ok=False work=0.05 'Lee Hazlewood'
+
+hotpot_0026 | prompt tokens=1979
+  [origin seed=42] BASE ok=True pos0@50 '1838'
+    A0_origin_official           EXACT              ok=True work=0.04 '1838'
+    A1_origin_tailfix            EXACT              ok=True work=0.04 '1838'
+  [entropy seed=42] BASE ok=True pos0@2 '1838'
+    B0_entropy_official          EXACT              ok=True work=0.04 '1838'
+    B1_entropy_tailfix           EXACT              ok=True work=0.04 '1838'
+
+hotpot_0027 | prompt tokens=429
+  [origin seed=42] BASE ok=True pos0@50 'Yes'
+    A0_origin_official           DIFF@90 pos=1      ok=True work=0.10 'Yes.'
+    A1_origin_tailfix            EXACT              ok=True work=0.10 'Yes'
+  [entropy seed=42] BASE ok=True pos0@2 'Yes.'
+    B0_entropy_official          EXACT              ok=True work=0.10 'Yes.'
+    B1_entropy_tailfix           EXACT              ok=True work=0.10 'Yes.'
+
+hotpot_0028 | prompt tokens=1334
+  [origin seed=42] BASE ok=True pos0@50 'Henry J. Kaiser'
+    A0_origin_official           EXACT              ok=True work=0.05 'Henry J. Kaiser'
+    A1_origin_tailfix            EXACT              ok=True work=0.05 'Henry J. Kaiser'
+  [entropy seed=42] BASE ok=True pos0@2 'Henry J. Kaiser'
+    B0_entropy_official          EXACT              ok=True work=0.05 'Henry J. Kaiser'
+    B1_entropy_tailfix           EXACT              ok=True work=0.05 'Henry J. Kaiser'
+
+hotpot_0029 | prompt tokens=1312
+  [origin seed=42] BASE ok=True pos0@50 'Arena of Khazan'
+    A0_origin_official           EXACT              ok=True work=0.05 'Arena of Khazan'
+    A1_origin_tailfix            EXACT              ok=True work=0.05 'Arena of Khazan'
+  [entropy seed=42] BASE ok=True pos0@2 'Arena of Khazan'
+    B0_entropy_official          EXACT              ok=True work=0.05 'Arena of Khazan'
+    B1_entropy_tailfix           EXACT              ok=True work=0.05 'Arena of Khazan'
+
+Exp10E prompt-tail correction on HotpotQA completed. Output: /mnt/mydisk/mery-splitdllm/split-dllm/dasr1/outputs/exp10e_hotpotqa_T0.1
+            variant  runs  exact_final  baseline_ok  cache_ok  regressions  improvements  mcnemar_p  mean_row_work_frac
+ A0_origin_official    30           21           17        18            1             2        1.0            0.044735
+  A1_origin_tailfix    30           26           17        18            0             1        1.0            0.044962
+B0_entropy_official    30           25           19        19            0             0        1.0            0.044735
+ B1_entropy_tailfix    30           24           19        18            1             0        1.0            0.044962
+2026-12-04 21:59:38 exp10e done

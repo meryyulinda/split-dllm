@@ -1,0 +1,110 @@
+{
+  "experiment": "Exp10E prompt-tail correction on HotpotQA",
+  "model": "Dream-org/Dream-v0-Instruct-7B",
+  "official_repo": "/mnt/mydisk/mery-splitdllm/dLLM-cache-official",
+  "variants": [
+    {
+      "name": "A0_origin_official",
+      "alg": "origin",
+      "prompt_tail_rows": 0,
+      "policy": [
+        "fixed",
+        100,
+        7,
+        0.25
+      ],
+      "policy_label": "fixed(Kp=100,Kr=7,rho=0.25)"
+    },
+    {
+      "name": "A1_origin_tailfix",
+      "alg": "origin",
+      "prompt_tail_rows": 1,
+      "policy": [
+        "fixed",
+        100,
+        7,
+        0.25
+      ],
+      "policy_label": "fixed(Kp=100,Kr=7,rho=0.25)"
+    },
+    {
+      "name": "B0_entropy_official",
+      "alg": "entropy",
+      "prompt_tail_rows": 0,
+      "policy": [
+        "fixed",
+        100,
+        7,
+        0.25
+      ],
+      "policy_label": "fixed(Kp=100,Kr=7,rho=0.25)"
+    },
+    {
+      "name": "B1_entropy_tailfix",
+      "alg": "entropy",
+      "prompt_tail_rows": 1,
+      "policy": [
+        "fixed",
+        100,
+        7,
+        0.25
+      ],
+      "policy_label": "fixed(Kp=100,Kr=7,rho=0.25)"
+    }
+  ],
+  "cases": [
+    "hotpot_0000",
+    "hotpot_0001",
+    "hotpot_0002",
+    "hotpot_0003",
+    "hotpot_0004",
+    "hotpot_0005",
+    "hotpot_0006",
+    "hotpot_0007",
+    "hotpot_0008",
+    "hotpot_0009",
+    "hotpot_0010",
+    "hotpot_0011",
+    "hotpot_0012",
+    "hotpot_0013",
+    "hotpot_0014",
+    "hotpot_0015",
+    "hotpot_0016",
+    "hotpot_0017",
+    "hotpot_0018",
+    "hotpot_0019",
+    "hotpot_0020",
+    "hotpot_0021",
+    "hotpot_0022",
+    "hotpot_0023",
+    "hotpot_0024",
+    "hotpot_0025",
+    "hotpot_0026",
+    "hotpot_0027",
+    "hotpot_0028",
+    "hotpot_0029"
+  ],
+  "seeds": [
+    42
+  ],
+  "seeds_used_per_alg": {
+    "origin": [
+      42
+    ],
+    "entropy": [
+      42
+    ]
+  },
+  "new_tokens": 128,
+  "steps": 128,
+  "temperature": 0.1,
+  "top_p": 0.9,
+  "top_k": null,
+  "alg_temp": 0.0,
+  "timing": false,
+  "torch": "2.5.1+cu124",
+  "transformers": "4.46.2",
+  "python": "3.10.22",
+  "cuda_device": "NVIDIA RTX A6000",
+  "notes": "quality is advisory (gold substring / last number / 3-item format); review runs.csv manually. row_work_frac is a row-count proxy, not FLOPs. Single GPU, no edge-cloud transfer."
+}
