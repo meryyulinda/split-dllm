@@ -1,0 +1,55 @@
+variant,case_id,task,prompt_tokens,cache,decode,threshold,encoding,gold_answer,text,extracted,ok,same_as_ref,same_as_cache_ref,n_steps,tokens_per_step,block_start_steps,edge_ms,encode_ms,cloud_ms,sample_ms,up_mb,full_mb,down_kb,mean_rows_sent,block_start_mb,rows_reused,wall_s,edge_peak_gib,cloud_peak_gib,edge_energy_j,cloud_energy_j,ref_ok,cache_ref_ok
+F0_nocache_fixed,gsm8k_0000,math,89,none,fixed,,bf16,18,"<think>
+Got it, let's try to figure out this problem step by step. First, let's make sure I understand the question correctly. Janet's ducks lay 16 eggs per day. She eats 3 for breakfast, bakes 4 for muffins, and sells the rest at the farmers",4.0,False,True,False,64,1.0,64,333.6410264968872,0.10201599984429777,2161.84867477417,183.27644872665405,80.217088,80.216064,0.896,153.0,80.217088,0,2.6917157657444477,2.837902545928955,12.68618392944336,331.777999997139,786.5369999408722,False,False
+F1_nocache_thr0.9,gsm8k_0000,math,89,none,threshold,0.9,bf16,18,"<think>
+Got it, let's try to figure out this problem step by step. First, let's make sure I understand the question correctly. Janet's ducks lay 16 eggs per day. She eats 3 for breakfast, bakes 4 for muffins, and sells the rest at the farmers",4.0,False,True,False,35,1.8285714285714285,35,170.15532636642456,0.05734399985522032,1183.539134979248,97.54505634307861,43.86872,43.86816,0.664,153.0,43.86872,0,1.4589028526097536,2.837902545928955,12.68618392944336,154.35599994659424,415.2829999923706,False,False
+K1_dual_fixed,gsm8k_0000,math,89,dual,fixed,,bf16,18,"<think>
+Got it, let's try to figure out this problem step by step. First, let's make sure I understand the problem correctly. Janet's ducks lay 16 eggs per day. She eats 3 for breakfast, bakes 4 for muffins, and then sells the rest. We",4.0,False,False,False,64,1.0,2,286.259135723114,0.10300799971446395,1835.47536277771,159.71913623809814,18.760704,80.216064,0.896,35.78125,2.506784,0,2.2913410868495703,2.8550539016723633,12.765605449676514,204.67200005054474,570.2530000209808,False,False
+K2_dual_thr0.9,gsm8k_0000,math,89,dual,threshold,0.9,bf16,18,"<think>
+Got it, let's try to figure out this problem step by step. First, let's make sure I understand the problem correctly. Janet's ducks lay 16 eggs per day. She eats 3 for breakfast, bakes 4 for muffins, and then sells the rest. We",4.0,False,False,True,36,1.7777777777777777,2,170.28713512420654,0.05919999978505075,1055.167137145996,91.34880018234253,11.420224,45.121536,0.672,38.72222222222222,2.506784,0,1.3236529976129532,2.8550539016723633,12.766551494598389,115.7739999294281,318.17400002479553,False,False
+K2_dual_thr0.8,gsm8k_0000,math,89,dual,threshold,0.8,bf16,18,"<think>
+Got it, let's try to figure out this problem step by step. First, let's make sure I understand the problem correctly. Janet's ducks lay 16 eggs per day. She eats 3 for breakfast, bakes 4 for muffins, and then sells the rest. We",4.0,False,False,True,27,2.3703703703703702,2,160.2395520210266,0.04870399984065443,775.022367477417,68.18035316467285,9.060784,33.841152,0.6,40.96296296296296,2.506784,0,1.0085767284035683,2.8550539016723633,12.765605449676514,155.33300006389618,266.2979999780655,False,False
+K2_dual_thr0.7,gsm8k_0000,math,89,dual,threshold,0.7,bf16,18,"<think>
+Got it, let's try to figure out this problem step by step. First, let's make sure I understand the problem correctly. Janet's ducks lay 16 eggs per day. She eats 3 for breakfast, bakes 4 for muffins, and then sells the rest. We",4.0,False,False,True,21,3.0476190476190474,2,137.93942403793335,0.03663999994751066,601.4369621276855,51.99820828437805,7.487824,26.320896,0.552,43.523809523809526,2.506784,0,0.7954333703964949,2.8550539016723633,12.766551494598389,146.11299991607666,213.12800002098083,False,False
+K3_dual_thr0.9_int8,gsm8k_0000,math,89,dual,threshold,0.9,int8_delta,18,"<think>
+Got it, let's try to solve this problem step by step. First, let's make sure I understand the problem correctly. Janet has ducks that lay 16 eggs per day. She eats 3 for breakfast, bakes 4 for muffins, and then sells the rest. We",4.0,False,False,False,36,1.7777777777777777,2,282.4838399887085,38.59199913404882,1096.2788162231445,90.95971202850342,6.470578,45.121536,0.672,38.72222222222222,1.880402,0,1.5189142115414143,2.8562231063842773,12.766551494598389,298.0369999408722,342.09099996089935,False,False
+K4_dual_thr0.9_int8abs,gsm8k_0000,math,89,dual,threshold,0.9,int8_abs,18,"<think>
+Got it, let's try to figure out this problem step by step. First, let's make sure I understand the problem correctly. Janet's ducks lay 16 eggs per day. She eats 3 for breakfast, bakes 4 for muffins, and then sells the rest. We",4.0,False,False,True,35,1.8285714285714285,2,222.30783939361572,1.374719988554716,1057.3923511505127,88.99295973777771,5.582036,43.86816,0.664,38.91428571428571,1.25402,0,1.3774333950132132,2.8550539016723633,12.765605449676514,266.5,328.682000041008,False,False
+K5_dual_thr0.9_int4,gsm8k_0000,math,89,dual,threshold,0.9,int4_group,18,"<think>
+Got it, let's try to solve this problem step by step. First, let's make sure I understand the problem correctly. Janet's ducks lay 16 eggs per day. She eats 3 for breakfast, bakes muffins with 4, then sells the rest. We need to",4.0,False,False,False,34,1.8823529411764706,2,262.77555418014526,1.2290560267865658,969.4406108856201,84.48601627349854,2.809504,42.614784,0.656,39.11764705882353,0.646304,0,1.324623765423894,2.8550539016723633,12.765605449676514,251.78400003910065,308.72899997234344,False,False
+F0_nocache_fixed,gsm8k_0001,math,50,none,fixed,,bf16,3,"<think>
+Got it, let's try to figure out this problem. The question says a robe takes 2 bolts of blue fiber and half that much white fiber. We need to find the total bolts. 
+
+First, let's break down the information. Blue fiber is 2 bolts. White fiber is half",2.0,False,True,False,64,1.0,64,364.52349042892456,0.10137599986046553,1779.1595878601074,170.0814723968506,59.769856,59.768832,0.896,114.0,59.769856,0,2.325274169445038,2.8344531059265137,12.674061298370361,468.81700003147125,661.6349999904633,False,False
+F1_nocache_thr0.9,gsm8k_0001,math,50,none,threshold,0.9,bf16,3,"<think>
+Got it, let's try to figure out this problem. The question says a robe takes 2 bolts of blue fiber and half that much white fiber. We need to find the total bolts. 
+
+First, let's break down the information. Blue fiber is 2 bolts. White fiber is half",2.0,False,True,False,27,2.3703703703703702,27,163.69376039505005,0.04492799984291196,756.5483856201172,71.04745578765869,25.215408,25.214976,0.6,114.0,25.215408,0,0.9973569195717573,2.8344531059265137,12.674061298370361,207.3090000152588,283.4670000076294,False,False
+K1_dual_fixed,gsm8k_0001,math,50,dual,fixed,,bf16,3,"<think>
+Got it, let's try to solve this problem. The question says: A robe takes 2 bolts of blue fiber and half that much white fiber. How many bolts in total does it take? 
+
+First, let's break down the information. Blue fiber is 2 bolts. White fiber is",2.0,False,False,False,64,1.0,2,427.7571496963501,0.11039999965578318,1815.81986618042,159.4320957660675,18.121728,59.768832,0.896,34.5625,1.867808,0,2.413216346874833,2.846630096435547,12.722767353057861,466.1930000782013,577.5240000486374,False,False
+K2_dual_thr0.9,gsm8k_0001,math,50,dual,threshold,0.9,bf16,3,"<think>
+Got it, let's try to solve this problem. The question says: A robe takes 2 bolts of blue fiber and half that much white fiber. How many bolts in total does it take? 
+
+First, let's break down the information. Blue fiber is 2 bolts. White fiber is",2.0,False,False,True,30,2.1333333333333333,2,190.87676811218262,0.05119999987073243,854.1895351409912,75.05996823310852,9.208288,28.01664,0.624,37.46666666666667,1.867808,0,1.1258322708308697,2.846630096435547,12.722767353057861,207.22699999809265,261.21999990940094,False,False
+K2_dual_thr0.8,gsm8k_0001,math,50,dual,threshold,0.8,bf16,3,"<think>
+Got it, let's try to solve this problem. The question says: A robe takes 2 bolts of blue fiber and half that much white fiber. How many bolts in total does it take? 
+
+First, let's break down the information. Blue fiber is 2 bolts. White fiber is",2.0,False,False,True,24,2.6666666666666665,2,148.6612811088562,0.04281599982641637,675.8555526733398,59.336575984954834,7.635328,22.413312,0.576,38.833333333333336,1.867808,0,0.8888355903327465,2.846630096435547,12.722767353057861,171.23599994182587,218.22399997711182,False,False
+K2_dual_thr0.7,gsm8k_0001,math,50,dual,threshold,0.7,bf16,3,"<think>
+Got it, let's try to solve this problem. The question says: A robe takes 2 bolts of blue fiber and half that much white fiber. How many bolts in total does it take? 
+
+First, let's break down the information. Blue fiber is 2 bolts. White fiber is",2.0,False,False,True,18,3.5555555555555554,2,116.04915046691895,0.02940799994394183,507.7826862335205,45.17974352836609,6.062368,16.809984,0.528,41.111111111111114,1.867808,0,0.6751731634140015,2.846630096435547,12.722767353057861,128.2740000486374,169.24900007247925,False,False
+K3_dual_thr0.9_int8,gsm8k_0001,math,50,dual,threshold,0.9,int8_delta,3,"<think>
+Got it, let's try to solve this problem. The question says: A robe takes 2 bolts of blue fiber and half that much white fiber. How many bolts in total does it take? 
+
+First, let's break down the information. Blue fiber is 2 bolts. White fiber is",2.0,False,False,True,30,2.1333333333333333,2,184.56374406814575,1.6352000003680587,839.7666835784912,73.91203212738037,5.073348,28.01664,0.624,37.46666666666667,1.401092,0,1.1080158464610577,2.847501277923584,12.722767353057861,204.15299999713898,267.57099997997284,False,False
+K4_dual_thr0.9_int8abs,gsm8k_0001,math,50,dual,threshold,0.9,int8_abs,3,"<think>
+Got it, let's try to figure out this problem. The question says a robe takes 2 bolts of blue fiber and half that much white fiber. We need to find the total bolts. First, let's break down the numbers. 
+
+Blue fiber is 2 bolts. White fiber is half",2.0,False,False,False,29,2.206896551724138,2,188.18911981582642,1.1204480156302452,812.5720615386963,71.49616003036499,4.47548,27.082752,0.616,37.6551724137931,0.934376,0,1.0828918237239122,2.846630096435547,12.722767353057861,220.19900000095367,264.5700000524521,False,False
+K5_dual_thr0.9_int4,gsm8k_0001,math,50,dual,threshold,0.9,int4_group,3,"<think>
+Got it, let's try to solve this problem. The question says: A robe takes 2 bolts of blue fiber and half that much white fiber. How many bolts in total does it take? 
+
+First, let's break down the information. Blue fiber is 2 bolts. White fiber is",2.0,False,False,True,30,2.1333333333333333,2,216.34671831130981,1.064992018043995,843.6556797027588,73.53200030326843,2.374368,28.01664,0.624,37.46666666666667,0.481568,0,1.1412366647273302,2.846630096435547,12.722767353057861,244.1949999332428,281.0219999551773,False,False
