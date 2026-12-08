@@ -28,7 +28,9 @@ cloud layers read only the rows decoded from the received bytes. Row reuse is no
 supported on the real link.
 
 This module provides
-  load_fastdllm_model(arch, name, repo)   Fast-dLLM's modified Dream / LLaDA model
+  load_fastdllm_model(arch, name, repo)   Fast-dLLM's modified Dream / LLaDA model, or
+                                          iLLaDA with our DualCache forward (arch "illada",
+                                          src/illada_support.py; same calls as LLaDA)
   KVBlockLink                              split link for variable-length forwards
   kv_generate(...)                         DualCache / no-cache x fixed / threshold
                                            decoding, Dream logit shift handled as in
@@ -76,6 +78,9 @@ def import_fastdllm(arch, repo):
 
 def load_fastdllm_model(arch, model_name, repo, device="cuda"):
     from transformers import AutoTokenizer
+    if arch == "illada":  # Fast-dLLM has no iLLaDA model: its DualCache forward, ported
+        from src.illada_support import load_illada_fastdllm
+        return load_illada_fastdllm(model_name, device)
     pkg = import_fastdllm(arch, repo)
     if arch == "dream":
         model = pkg.DreamModel.from_pretrained(model_name, torch_dtype=torch.bfloat16,
@@ -87,7 +92,7 @@ def load_fastdllm_model(arch, model_name, repo, device="cuda"):
         model = pkg.LLaDAModelLM.from_pretrained(model_name, torch_dtype=torch.bfloat16,
                                                  config=config)
     else:
-        raise ValueError(f"arch must be 'dream' or 'llada', not {arch!r}")
+        raise ValueError(f"arch must be 'dream', 'llada' or 'illada', not {arch!r}")
     tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
     return model.to(device).eval(), tokenizer
 
@@ -95,6 +100,9 @@ def load_fastdllm_model(arch, model_name, repo, device="cuda"):
 def mask_token_id(arch, tokenizer):
     if arch == "llada":
         return LLADA_MASK_ID
+    if arch == "illada":
+        from src.illada_support import ILLADA_MASK_ID
+        return ILLADA_MASK_ID
     if tokenizer.mask_token_id is None:
         raise RuntimeError("Dream tokenizer has no mask_token_id")
     return int(tokenizer.mask_token_id)
@@ -349,7 +357,7 @@ def _top_p_logits(logits, top_p):
 
 def propose(arch, logits, temperature, top_p):
     """(confidence, token) per position, as Fast-dLLM's samplers compute them."""
-    if arch == "llada":  # Gumbel-max in float64, confidence = softmax prob of the choice
+    if arch in {"llada", "illada"}:  # Gumbel-max in float64, confidence = softmax prob of the choice
         if temperature > 0:
             lg = logits.to(torch.float64)
             noise = torch.rand_like(lg)

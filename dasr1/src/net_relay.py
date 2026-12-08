@@ -23,8 +23,9 @@ Usage (started by src.net_wire.start_relay; can also be run by hand):
 The chosen listen port is printed as "PORT <n>" on stdout.
 
 Several users (Exp22, --duplex): the relay accepts any number of connections and gives
-each its own two-way link: edge -> cloud at --mbps, cloud -> edge at --down-mbps
-(default: the same), each direction with its own bottleneck and --delay-ms. Every
+each its own two-way link: edge -> cloud at --mbps (or --trace), cloud -> edge at
+--down-mbps (default: the same) or --down-trace, each direction with its own bottleneck
+and --delay-ms. Every
 user has an access link of their own; the cloud's side is not a bottleneck.
   python -m src.net_relay --duplex --listen 127.0.0.1:6211 --target 127.0.0.1:6200 \
       --mbps 100 --delay-ms 10
@@ -246,11 +247,16 @@ def main(argv=None):
                     help="many connections, each with its own two-way link (Exp22)")
     ap.add_argument("--down-mbps", type=float, default=None,
                     help="with --duplex: cloud -> edge rate (default: --mbps)")
+    ap.add_argument("--down-trace", default=None,
+                    help="with --duplex: cloud -> edge bandwidth trace (Exp26); starts at "
+                         "--trace-offset like the uplink trace")
     a = ap.parse_args(argv)
     if a.duplex:
         down = a.down_mbps or a.mbps
+        make_down = ((lambda: Rate(None, a.down_trace, a.trace_offset)) if a.down_trace
+                     else (lambda: Rate(down)))
         serve_duplex(a.listen, a.target, lambda: Rate(a.mbps, a.trace, a.trace_offset),
-                     lambda: Rate(down), a.delay_ms / 1000.0, a.header_bytes, a.mss,
+                     make_down, a.delay_ms / 1000.0, a.header_bytes, a.mss,
                      log=sys.stderr if a.verbose else None)
         return
     serve(a.listen, a.target, Rate(a.mbps, a.trace, a.trace_offset), a.delay_ms / 1000.0,

@@ -40,7 +40,15 @@ from src.llada_cache_ext import (  # noqa: E402
     load_llada_model,
 )
 
-MODEL_NAME = getattr(cfg, "LLADA_MODEL_NAME", LLADA_MODEL_NAME)
+ARCH = str(getattr(cfg, "EXP12A_MODEL", "llada")).lower()   # "llada" or "illada" (2026)
+if ARCH not in {"llada", "illada"}:
+    raise ValueError(f"EXP12A_MODEL must be 'llada' or 'illada', not {ARCH!r}")
+if ARCH == "illada":
+    from src.illada_support import (ILLADA_MODEL_NAME, check_dream_hook_compat,
+                                    illada_cache_api, load_illada_model)
+    MODEL_NAME = getattr(cfg, "ILLADA_MODEL_NAME", ILLADA_MODEL_NAME)
+else:
+    MODEL_NAME = getattr(cfg, "LLADA_MODEL_NAME", LLADA_MODEL_NAME)
 N = int(getattr(cfg, "EXP12A_N_QUESTIONS", 100))
 START = int(getattr(cfg, "EXP12A_START", 0))
 NEW_TOKENS = int(getattr(cfg, "EXP12_NEW_TOKENS", 256))
@@ -67,6 +75,27 @@ DEFAULT_VARIANTS = [
 ]
 
 
+def illada_backend():
+    """iLLaDA: LLaDA's sampler (mask id 5) + the official Hugging Face-style (Dream) hook
+    with iLLaDA's key width (src/illada_support.py)."""
+    def load():
+        model, tok = load_illada_model(MODEL_NAME)
+        return check_dream_hook_compat(model), tok
+
+    def api():
+        repo, _dream_api = import_official()  # puts the official repo on sys.path
+        return repo, illada_cache_api()
+
+    return {
+        "name": MODEL_NAME,
+        "algs": {"low_confidence", "random"},
+        "api": api,                      # (repo, Dream hook with iLLaDA's key width)
+        "load": load,
+        "prepare": llada_prepare_input,
+        "generate": partial(llada_generate, block_length=BLOCK_LENGTH, arch="illada"),
+    }
+
+
 def llada_backend():
     def api():
         repo, _dream_api = import_official()  # puts the official repo on sys.path
@@ -84,9 +113,9 @@ def llada_backend():
 
 def main():
     run_grid(
-        experiment="Exp12A LLaDA GSM8K feature cache",
+        experiment=f"Exp12A {'iLLaDA' if ARCH == 'illada' else 'LLaDA'} GSM8K feature cache",
         variants=list(getattr(cfg, "EXP12A_VARIANTS", DEFAULT_VARIANTS)),
-        out_dir=ROOT / "outputs" / f"exp12a_llada_T{TEMPERATURE:g}",
+        out_dir=ROOT / "outputs" / f"exp12a_{ARCH}_T{TEMPERATURE:g}",
         seeds=SEEDS,
         new_tokens=NEW_TOKENS,
         steps=STEPS,
@@ -97,7 +126,7 @@ def main():
         run_timing=bool(getattr(cfg, "EXP12A_RUN_TIMING", False)),
         timing_repeats=int(getattr(cfg, "EXP12A_TIMING_REPEATS", 2)),
         resume=bool(getattr(cfg, "EXP12A_RESUME", True)),
-        backend=llada_backend(),
+        backend=illada_backend() if ARCH == "illada" else llada_backend(),
     )
 
 

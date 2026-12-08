@@ -33,6 +33,13 @@ the official LLaDA sampler (low-confidence remasking, blocks of EXP12_BLOCK_LENG
 T=0), the official dLLM-Cache LLaDA hook (default Kp=50, Kr=7: official LLaDA GSM8K
 setting, EXP11_LLADA_CACHE_POLICY) and no prompt-tail correction (no logit shift).
   -> outputs/exp11_llada_<dataset>_k<split>_t<tokens>_T0/
+iLLaDA (RQ6, 2026): EXP11_MODEL = "illada" runs iLLaDA-8B-Instruct with LLaDA's sampler and
+settings (mask id 5), the official Hugging Face-style dLLM-Cache hook (the Dream hook on
+model.layers with iLLaDA's key width, src/illada_support.py; EXP11_ILLADA_CACHE_POLICY,
+default Kp=50, Kr=7) and no prompt-tail correction.
+The optional variant C0_cache_refresh_all (Kp=Kr=1, rho=1) checks that hook: refreshing
+everything every step must reproduce S0 exactly.
+  -> outputs/exp11_illada_<dataset>_k<split>_t<tokens>_T0/
 
 Every run also records peak GPU memory per side (torch.cuda.max_memory_allocated,
 weights included) and, if pynvml is installed (pip install nvidia-ml-py), the GPU
@@ -75,10 +82,11 @@ from src.model_loader import load_dream_model  # noqa: E402
 from src.refresh_rules import make_policy  # noqa: E402
 from src.split_runtime import SplitLink, place_split  # noqa: E402
 
-MODEL = str(getattr(cfg, "EXP11_MODEL", "dream")).lower()  # "dream" or "llada"
-if MODEL not in {"dream", "llada"}:
-    raise ValueError(f"EXP11_MODEL must be 'dream' or 'llada', not {MODEL!r}")
-LLADA = MODEL == "llada"
+MODEL = str(getattr(cfg, "EXP11_MODEL", "dream")).lower()  # "dream", "llada" or "illada"
+if MODEL not in {"dream", "llada", "illada"}:
+    raise ValueError(f"EXP11_MODEL must be 'dream', 'llada' or 'illada', not {MODEL!r}")
+ILLADA = MODEL == "illada"
+LLADA = MODEL in {"llada", "illada"}   # LLaDA's sampler and settings (iLLaDA reuses them)
 DATASET = getattr(cfg, "EXP11_DATASET", "gsm8k")  # "gsm8k", "authored" or "hotpotqa"
 N = int(getattr(cfg, "EXP11_N_QUESTIONS", 20))
 SPLIT = int(getattr(cfg, "EXP11_SPLIT_LAYER", 4))
@@ -87,7 +95,9 @@ CLOUD = getattr(cfg, "EXP11_CLOUD_DEVICE", getattr(cfg, "CLOUD_DEVICE", "cuda:0"
 DEFAULT_LEN = {"gsm8k": 256, "authored": 128, "hotpotqa": 128}[DATASET]
 NEW_TOKENS = int(getattr(cfg, "EXP11_NEW_TOKENS", DEFAULT_LEN))
 STEPS = int(getattr(cfg, "EXP11_STEPS", DEFAULT_LEN))
-if LLADA:  # official dLLM-Cache LLaDA GSM8K setting (Kp=50, Kr=7)
+if ILLADA:  # LLaDA's official dLLM-Cache GSM8K setting (no official iLLaDA setting)
+    POLICY = tuple(getattr(cfg, "EXP11_ILLADA_CACHE_POLICY", ("fixed", 50, 7, 0.25)))
+elif LLADA:  # official dLLM-Cache LLaDA GSM8K setting (Kp=50, Kr=7)
     POLICY = tuple(getattr(cfg, "EXP11_LLADA_CACHE_POLICY", ("fixed", 50, 7, 0.25)))
 else:
     POLICY = tuple(getattr(cfg, "EXP11_CACHE_POLICY", ("fixed", 25, 2, 0.25)))
@@ -98,7 +108,8 @@ ANCHOR = int(getattr(cfg, "EXP11_ANCHOR_INTERVAL", 32))
 RESUME = bool(getattr(cfg, "EXP11_RESUME", True))
 SEED = int(getattr(cfg, "SEED", 42))
 if LLADA:  # LLaDA official: low-confidence remasking, T=0, semi-AR blocks of 8
-    TEMPERATURE = float(getattr(cfg, "EXP11_LLADA_TEMPERATURE", 0.0))
+    TEMPERATURE = float(getattr(cfg, "EXP11_ILLADA_TEMPERATURE" if ILLADA
+                                else "EXP11_LLADA_TEMPERATURE", 0.0))
     TOP_P = None
     ALG = "low_confidence"
     BLOCK_LENGTH = int(getattr(cfg, "EXP12_BLOCK_LENGTH", 8))
@@ -112,7 +123,7 @@ else:
 OUTPUT_TAG = str(getattr(cfg, "EXP11_OUTPUT_TAG", ""))
 OVERWRITE = bool(getattr(cfg, "EXP11_OVERWRITE", False))
 IDLE_SECONDS = float(getattr(cfg, "EXP11_IDLE_SECONDS", 5.0))
-OUT = ROOT / "outputs" / (f"exp11_{'llada_' if LLADA else ''}{DATASET}_k{SPLIT}_t{NEW_TOKENS}"
+OUT = ROOT / "outputs" / (f"exp11_{MODEL + '_' if LLADA else ''}{DATASET}_k{SPLIT}_t{NEW_TOKENS}"
                           f"_T{TEMPERATURE:g}{OUTPUT_TAG}")
 
 
@@ -137,6 +148,8 @@ ALL_VARIANTS = {v["name"]: v for v in DEFAULT_VARIANTS + [
     V("S4_split_int4", None, "all", "int4_group"),
     V("C5_cache_aware_int8abs", POLICY, "cache_aware", "int8_abs"),
     V("C6_cache_aware_int4", POLICY, "cache_aware", "int4_group"),
+    # hook check (iLLaDA): the cache refreshing every row at every step = no cache
+    V("C0_cache_refresh_all", ("fixed", 1, 1, 1.0), "all", "bf16", same_as="S0_split_full"),
 ]}
 REFERENCE = "S0_split_full"
 GIB = 2 ** 30
@@ -317,7 +330,15 @@ def main():
         (OUT / "steps.csv").unlink()
 
     repo, api = import_official()
-    if LLADA:
+    if ILLADA:  # the official Hugging Face-style (Dream) hook, iLLaDA's key width
+        from src.illada_support import (ILLADA_MODEL_NAME, check_dream_hook_compat,
+                                        illada_cache_api, load_illada_model)
+        api = illada_cache_api()
+        model_name = getattr(cfg, "ILLADA_MODEL_NAME", ILLADA_MODEL_NAME)
+        model, tokenizer = load_illada_model(model_name)
+        check_dream_hook_compat(model)
+        prepare = llada_prepare_input
+    elif LLADA:
         model_name = getattr(cfg, "LLADA_MODEL_NAME", LLADA_MODEL_NAME)
         api = import_official_llada(repo)
         model, tokenizer = load_llada_model(model_name)
@@ -345,7 +366,7 @@ def main():
                             "anchor_interval": ANCHOR})
         if LLADA:  # sampler state lives on the cloud GPU
             return llada_generate(model, tokenizer, ids, mask, NEW_TOKENS, STEPS, SEED,
-                                  block_length=BLOCK_LENGTH, device=cloud, **kw)
+                                  block_length=BLOCK_LENGTH, device=cloud, arch=MODEL, **kw)
         return dream_generate(model, tokenizer, ids, mask, NEW_TOKENS, STEPS, SEED, **kw)
 
     def run(case, v, ids, mask):

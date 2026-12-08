@@ -3,6 +3,13 @@ earlier experiments. Started by experiments/run_dasr_smoke.sh, which starts the 
 server and a slow emulated link first.
 
   python experiments/dasr_smoke.py --direct 127.0.0.1:7000 --slow 127.0.0.1:7001 [--n 2]
+      [--tag TAG] [--cross-gpu]
+
+On two machines (Exp26: the edge on a rented RTX 3060, the cloud on the lab server, see
+EXP26_NOTES.md), run it on the edge with --cross-gpu: the single-process references were
+computed with an A6000 as the edge, and another GPU computes layers 1..k with slightly
+different rounding, so answer identity is then reported as information (count of identical
+answers), not as PASS/FAIL.
 
 Checks (first n GSM8K problems):
   selector       temperature 0 -> Fast-dLLM, temperature 0.1 -> dLLM-Cache           PASS/FAIL
@@ -12,9 +19,12 @@ Checks (first n GSM8K problems):
                  answers equal Exp19's single-process plain-codec runs                 (info)
   auto_fast      codec "auto" on the direct link stays bf16                            PASS/FAIL
   auto_slow      codec "auto" on the slow link (10 Mbit/s) switches to INT8            PASS/FAIL
+  auto_slow_int4 the same with allow_int4: switches to INT4                           PASS/FAIL
+  dllm_adaptive  dLLM-Cache with the default (adaptive) refresh rule runs; answer vs
+                 Exp11's single-process adaptive run                                 (info)
   gamma_opt_in   allow_lower_gamma on the slow link lowers gamma at some steps         PASS/FAIL
   concurrent     3 users at once (Fast-dLLM, bf16): same answers as one user          PASS/FAIL
-Output: outputs/dasr_smoke/report.json and results.jsonl
+Output: outputs/dasr_smoke[_TAG]/report.json and results.jsonl
 """
 import argparse
 import copy
@@ -37,6 +47,7 @@ OUT = ROOT / "outputs" / "dasr_smoke"
 REF = {  # (file, variant) of single-process runs with the same settings
     "fastdllm_bf16": ("outputs/exp16_fastdllm_dream_gsm8k_k4_t256/runs.csv", "K2_dual_thr0.9", "local"),
     "dllm_bf16": ("outputs/exp16_dllm_cache_dream_gsm8k_k4_t256/runs.csv", "C2_cache_aware", "local"),
+    "dllm_adaptive": ("outputs/exp11_gsm8k_k4_t256_T0.1_addon_clean/runs.csv", "A1_adaptive_cache_aware", None),
     "fastdllm_int8": ("outputs/exp13_dream_gsm8k_k4_t256_b32_baselines/runs.csv", "K4_dual_thr0.9_int8abs", None),
     "fastdllm_int4": ("outputs/exp13_dream_gsm8k_k4_t256_b32_baselines/runs.csv", "K5_dual_thr0.9_int4", None),
 }
@@ -59,8 +70,22 @@ def main():
     ap.add_argument("--direct", required=True)
     ap.add_argument("--slow", required=True)
     ap.add_argument("--n", type=int, default=2)
+    ap.add_argument("--tag", default="", help="output folder outputs/dasr_smoke_<tag>")
+    ap.add_argument("--cross-gpu", action="store_true",
+                    help="edge GPU differs from the references' A6000: identity is information")
     a = ap.parse_args()
+    global OUT
+    if a.tag:
+        OUT = ROOT / "outputs" / f"dasr_smoke_{a.tag}"
     OUT.mkdir(parents=True, exist_ok=True)
+
+    def identity(same, ref):
+        if not ref:
+            return "SKIP (no reference)"
+        n = f"{sum(same)}/{len(same)} identical"
+        if a.cross_gpu:
+            return f"INFO ({n}; edge GPU differs from the references')"
+        return "PASS" if all(same) else f"FAIL ({n})"
     cases = load_cases(n=a.n, start=0)
     report, rows = {}, []
 
@@ -79,11 +104,16 @@ def main():
 
     # exact tier
     for key, kw in [("fastdllm_bf16", dict(codec="bf16")),
-                    ("dllm_bf16", dict(codec="bf16", temperature=0.1))]:
+                    ("dllm_bf16", dict(codec="bf16", temperature=0.1, refresh="official"))]:
         ref = ref_texts(key)
         same = [run(edge, key, c, **kw)["text"] == ref.get(c["case_id"]) for c in cases]
-        report["exact_fastdllm" if key.startswith("fastdllm") else "exact_dllm"] = (
-            "PASS" if all(same) else f"FAIL ({sum(same)}/{len(same)} identical)") if ref else "SKIP (no reference)"
+        report["exact_fastdllm" if key.startswith("fastdllm") else "exact_dllm"] = identity(same, ref)
+
+    # dLLM-Cache with the framework's default refresh rule (adaptive)
+    ref = ref_texts("dllm_adaptive")
+    same = [run(edge, "dllm_adaptive", c, codec="bf16", temperature=0.1)["text"] == ref.get(c["case_id"])
+            for c in cases[:1]]
+    report["dllm_adaptive"] = "INFO (runs; " + identity(same, ref) + ")"
 
     # plain codecs (Fast-dLLM)
     bf = {r["case_id"]: r for r in rows if r["test"] == "fastdllm_bf16"}
@@ -101,15 +131,20 @@ def main():
                         f"same as Exp19: {r['text'] == ref.get(c['case_id'])}")
     report["plain_codecs"] = ("PASS" if ok else "FAIL") + " | " + "; ".join(info)
     for c in cases[:1]:
-        r = run(edge, "dllm_int8", c, codec="int8", temperature=0.1)
+        r = run(edge, "dllm_int8", c, codec="int8", temperature=0.1, refresh="official")
     # link-aware codec choice
     r = run(edge, "auto_fast", cases[0], codec="auto")
-    report["auto_fast"] = "PASS" if r["controller"]["codec"] == "bf16" else f"FAIL ({r['controller']})"
+    report["auto_fast"] = "PASS" if r["controller"]["codec"] == "bf16" else (
+        f"FAIL ({r['controller']}; on a real link this can be correct if the link is slow: "
+        f"check throughput_mbps)")
     slow = copy.copy(edge)
     slow.addr, slow.sock = a.slow, None
     print(f"edge connected to {a.slow}, RTT {slow.connect() and slow.rtt_ms:.2f} ms", flush=True)
     r = run(slow, "auto_slow", cases[0], codec="auto")
     report["auto_slow"] = "PASS" if r["controller"]["codec"] == "int8" else f"FAIL ({r['controller']})"
+    r4 = run(slow, "auto_slow_int4", cases[0], codec="auto", allow_int4=True)
+    report["auto_slow_int4"] = ("PASS" if r4["controller"]["codec"] == "int4"
+                                else f"FAIL ({r4['controller']})")
     g = run(slow, "gamma_opt_in", cases[0], codec="auto", allow_lower_gamma=True)
     report["gamma_opt_in"] = ("PASS" if g["gamma_low_steps"] > 0 and g["steps"] <= r["steps"]
                               else f"FAIL (gamma-low steps {g['gamma_low_steps']}, steps {g['steps']} vs {r['steps']})")

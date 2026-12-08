@@ -22,6 +22,8 @@ Per request:
                     request (dasr/controller.py); or a fixed codec.
   gamma             Fast-dLLM's threshold is lowered from 0.9 to 0.7 at steps at which the
                     link dominates, only if allow_lower_gamma (opt-in).
+  refresh           dLLM-Cache: the adaptive refresh rule by default (the task of a request is
+                    unknown); "official" uses dLLM-Cache's GSM8K schedule (Kp=25, Kr=2).
 One edge client serves one user at a time (dLLM-Cache's edge cache is one object per
 process); run one client per user.
 """
@@ -72,7 +74,8 @@ class Request:
     codec: str = "auto"               # auto | bf16 | int8 | int4 | int8_delta
     allow_int4: bool = False
     allow_lower_gamma: bool = False   # Fast-dLLM: gamma 0.7 on slow links (opt-in)
-    refresh: str = "official"         # dLLM-Cache schedule: official (Kp=25, Kr=2) | adaptive
+    refresh: str = "adaptive"         # dLLM-Cache schedule: adaptive (default: the task is unknown)
+                                      # | official (Kp=25, Kr=2, tuned for GSM8K)
     seed: int = 42
     case_id: str = ""
     extra: dict = field(default_factory=dict)
@@ -200,7 +203,8 @@ def main(argv=None):
     ap.add_argument("--codec", default="auto")
     ap.add_argument("--allow-int4", action="store_true")
     ap.add_argument("--allow-lower-gamma", action="store_true")
-    ap.add_argument("--refresh", default="official", choices=["official", "adaptive"])
+    ap.add_argument("--refresh", default="adaptive", choices=["adaptive", "official"],
+                    help="dLLM-Cache refresh schedule (default: the adaptive rule)")
     ap.add_argument("--max-new-tokens", type=int, default=256)
     a = ap.parse_args(argv)
     if not (a.prompt or a.prompts):

@@ -106,8 +106,13 @@ def _move(obj, device, memo):
 
 
 def model_parts(model):
-    """Modules the split runtime needs, for Dream or LLaDA."""
+    """Modules the split runtime needs, for Dream, LLaDA or iLLaDA."""
     base = getattr(model, "model", None)
+    if getattr(getattr(model, "config", None), "model_type", None) == "illada":
+        # iLLaDA: Hugging Face-style layout like Dream, but no logit shift (row i -> token i)
+        return SimpleNamespace(arch="illada", embed=base.embed_tokens,
+                               edge_extra=[base.rotary_emb], layers=base.layers,
+                               cloud_extra=[base.norm], head=model.lm_head, logit_shift=False)
     if base is not None and hasattr(base, "embed_tokens") and hasattr(base, "layers"):
         return SimpleNamespace(arch="dream", embed=base.embed_tokens,
                                edge_extra=[base.rotary_emb], layers=base.layers,

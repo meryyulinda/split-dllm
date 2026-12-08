@@ -14,6 +14,10 @@ Mirrors ``src/feature_cache_ext.generate`` (Dream) so the same experiment code
     (prompt_tail_rows = 0).
   * ``link`` = optional ``src.split_runtime.SplitLink`` (two-GPU split).
 
+iLLaDA (arch="illada", 2026): the same sampler with mask id 5 (its authors' instruction),
+the official Hugging Face-style dLLM-Cache hook on ``model.layers`` (src/illada_support.py)
+and no prompt-tail correction (no logit shift either).
+
 Returned dict = same keys as the Dream version: ms, generated_ids, history
 (``steps`` full sequences, one after each denoising step), commits, refresh,
 split_steps.
@@ -101,7 +105,7 @@ def llada_generate(model, tokenizer, ids, mask, new_tokens, steps, seed, *,
                    alg="low_confidence", temperature=0.0, block_length=8,
                    cache_api=None, policy=None, prompt_tail_rows=0, force_prompt_tail=False,
                    capture_trajectory=True, log_confidence=True, observe=True,
-                   link=None, link_cfg=None, device=None, **_ignored):
+                   link=None, link_cfg=None, device=None, arch="llada", **_ignored):
     """One LLaDA generation (no cache when cache_api is None).
 
     Same call signature as the Dream ``generate`` (``alg`` = LLaDA remasking:
@@ -109,7 +113,10 @@ def llada_generate(model, tokenizer, ids, mask, new_tokens, steps, seed, *,
     ignored). ``mask`` is ignored: a single unpadded sequence needs no attention
     mask, and LLaDA then builds no attention bias. ``device`` = where the sequence
     and the sampler live (the cloud GPU in a split; default ids.device).
+    ``arch`` = "llada" (LLaDA-8B-Instruct) or "illada" (iLLaDA-8B-Instruct).
     """
+    if arch not in {"llada", "illada"}:
+        raise ValueError(f"arch must be 'llada' or 'illada', not {arch!r}")
     if prompt_tail_rows:
         raise ValueError("LLaDA has no logit shift: prompt_tail_rows must be 0")
     if alg not in {"low_confidence", "random"}:
@@ -123,14 +130,21 @@ def llada_generate(model, tokenizer, ids, mask, new_tokens, steps, seed, *,
         raise ValueError(f"steps={steps} must be a multiple of the number of blocks ({num_blocks})")
     steps_per_block = steps // num_blocks
     device = torch.device(device) if device is not None else ids.device
-    mask_id, non_content = llada_special_ids(tokenizer)
+    if arch == "illada":
+        from src.illada_support import illada_special_ids
+        mask_id, non_content = illada_special_ids(tokenizer)
+        from src.illada_support import ILLADA_HOOK_MODULE
+        blocks_path, hook_module = "model.layers", ILLADA_HOOK_MODULE   # needs illada_cache_api()
+    else:
+        mask_id, non_content = llada_special_ids(tokenizer)
+        blocks_path, hook_module = LLADA_BLOCKS_PATH, LLADA_HOOK_MODULE
     if cache_api is not None and make_policy(policy).kind == "adaptive":
         observe = True
 
     set_seed(int(seed))
     session = (feature_cache_session(model, cache_api, plen, policy, 0, False,
-                                     blocks_path=LLADA_BLOCKS_PATH,
-                                     hook_module=LLADA_HOOK_MODULE)
+                                     blocks_path=blocks_path,
+                                     hook_module=hook_module)
                if cache_api is not None else nullcontext(None))
     with session as controller:
         observer = StepObserver(plen, mask_id, non_content, controller,

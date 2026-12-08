@@ -63,8 +63,8 @@ def setting(name, default):
 
 
 MODEL = str(setting("EXP13_MODEL", "dream")).lower()
-if MODEL not in {"dream", "llada"}:
-    raise ValueError(f"EXP13_MODEL must be 'dream' or 'llada', not {MODEL!r}")
+if MODEL not in {"dream", "llada", "illada"}:
+    raise ValueError(f"EXP13_MODEL must be 'dream', 'llada' or 'illada', not {MODEL!r}")
 DATASET = setting("EXP13_DATASET", "gsm8k")
 N = int(setting("EXP13_N_QUESTIONS", 30))
 NEW_TOKENS = int(setting("EXP13_NEW_TOKENS", {"gsm8k": 256, "authored": 128, "hotpotqa": 128}[DATASET]))
@@ -80,10 +80,15 @@ if MODEL == "dream":
     TEMPERATURE = float(setting("EXP13_DREAM_TEMPERATURE", 0.0))
     TOP_P = setting("EXP13_DREAM_TOP_P", None)
     MODEL_NAME = setting("MODEL_NAME", DREAM_MODEL_NAME)
-else:
+elif MODEL == "llada":
     TEMPERATURE = float(setting("EXP13_LLADA_TEMPERATURE", 0.0))
     TOP_P = None
     MODEL_NAME = setting("LLADA_MODEL_NAME", LLADA_MODEL_NAME)
+else:  # iLLaDA (2026): LLaDA's setting; Fast-dLLM's DualCache ported in src/illada_support.py
+    from src.illada_support import ILLADA_MODEL_NAME
+    TEMPERATURE = float(setting("EXP13_ILLADA_TEMPERATURE", 0.0))
+    TOP_P = None
+    MODEL_NAME = setting("ILLADA_MODEL_NAME", ILLADA_MODEL_NAME)
 ANCHOR = int(setting("EXP13_ANCHOR_INTERVAL", 32))
 REUSE_REFRESH = int(setting("EXP14_REFRESH_EVERY", 4))
 SEED = int(setting("SEED", 42))
@@ -144,7 +149,7 @@ def load_cases():
 
 
 def prepare(tokenizer, prompt, device):
-    if MODEL == "llada":
+    if MODEL in {"llada", "illada"}:
         from src.llada_cache_ext import llada_prepare_input
         return llada_prepare_input(tokenizer, prompt, device)
     from exp9b_official_feature_cache_diagnostics import prepare_input
