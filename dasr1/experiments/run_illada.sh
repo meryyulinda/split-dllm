@@ -1,22 +1,24 @@
 #!/usr/bin/env bash
-# iLLaDA-8B-Instruct (GSAI-ML, 2026) through DASR: the RQ6 runs that LLaDA had, same settings.
-#   0. experiments/illada_smoke.py  (one GPU): model/template, mask id 5, the dLLM-Cache hook
-#      (full refresh = no cache), our Fast-dLLM DualCache port. Stops here if it FAILs.
-#   1. Exp11  dLLM-Cache split, GSM8K, 30 questions, split after layer 4, Kp=50/Kr=7 + adaptive
-#      -> outputs/exp11_illada_gsm8k_k4_t256_T0/
+# iLLaDA-8B-Instruct (GSAI-ML, 2026) through DASR, with iLLaDA's OFFICIAL GSM8K decoding
+# (ML-GSAI/LLaDA eval_illada.sh): blocks of 32 masks appended until the end-of-sequence token,
+# one token per step, up to 2048 tokens, end-of-thinking boost (src/illada_support.py).
+#   0. experiments/illada_smoke.py  (one GPU, ~20 min): official accuracy on 10 questions, the
+#      dLLM-Cache hook (full refresh = no cache), the Fast-dLLM DualCache port. Stops on FAIL.
+#   1. Exp11  dLLM-Cache split, GSM8K, 30 questions, split after layer 4, Kp=50/Kr=7 within
+#      each block + adaptive -> outputs/exp11_illada_gsm8k_k4_t2048_T0/
 #      variants: S0-S4 (split, no cache), C0 (hook check), C1-C6 (cache), A1 (adaptive)
-#   2. Exp13  Fast-dLLM split, GSM8K, 30 questions, blocks of 32, thresholds 0.9/0.8/0.7
-#      -> outputs/exp13_illada_gsm8k_k4_t256_b32/
-#   3. Exp12A quality without a split, GSM8K, 100 questions (one GPU), as LLaDA's Exp12A
-#      -> outputs/exp12a_illada_T0/                                   (QUALITY=0 skips it)
+#   2. Exp13  Fast-dLLM split, GSM8K, 30 questions, blocks of 32, thresholds 0.9/0.8/0.7,
+#      F0 = the official decoding without cache -> outputs/exp13_illada_gsm8k_k4_t2048_b32/
+# (No Exp12A for iLLaDA: its fixed-length trajectory comparison does not apply to variable-
+#  length decoding; accuracy comes from steps 1-2.)
 #
 # Run from dasr1/, smoke first:
 #   SMOKE=1 nohup bash experiments/run_illada.sh > illada_smoke.log 2>&1 &
 #   nohup bash experiments/run_illada.sh > illada.log 2>&1 &
-# SMOKE=1: step 0, then steps 1-2 with 2 questions x 64 tokens (folders end in _smoke);
-# step 3 is skipped. Waits until the GPUs in $GPUS are idle (SKIP_IDLE_CHECK=1 to skip).
-# The model code runs with trust_remote_code, pinned to the reviewed revision in
-# src/illada_support.py (ILLADA_REVISION).
+# SMOKE=1: step 0 on 10 questions, then steps 1-2 with 2 questions (folders end in _smoke).
+# Without SMOKE, step 0 runs on 2 questions as a guard. Waits until the GPUs in $GPUS are idle
+# (SKIP_IDLE_CHECK=1 to skip). The model code runs with trust_remote_code, pinned to the
+# reviewed revision in src/illada_support.py (ILLADA_REVISION).
 set -euo pipefail
 
 export CUDA_DEVICE_ORDER=PCI_BUS_ID
@@ -24,7 +26,6 @@ GPUS="${GPUS:-1,2}"
 export CUDA_VISIBLE_DEVICES="$GPUS"      # cuda:0 = first GPU (cloud), cuda:1 = second (edge)
 echo "cloud = GPU ${GPUS%,*}, edge = GPU ${GPUS#*,}"
 SMOKE="${SMOKE:-0}"
-QUALITY="${QUALITY:-1}"
 SKIP_IDLE_CHECK="${SKIP_IDLE_CHECK:-0}"
 WAIT_SECONDS="${WAIT_SECONDS:-300}"
 
@@ -70,16 +71,17 @@ PY
 }
 
 echo; echo "=== 0 iLLaDA smoke test  ($(date '+%F %T'))"
-if [ "$SMOKE" = "1" ]; then NS=3; else NS=1; fi
+if [ "$SMOKE" = "1" ]; then NS=10; else NS=2; fi
 CUDA_VISIBLE_DEVICES="${GPUS%,*}" python experiments/illada_smoke.py --n "$NS"
 
 if [ "$SMOKE" = "1" ]; then
-  TAG="_smoke"; N=2; T=64
+  TAG="_smoke"; N=2
 else
-  TAG=""; N=30; T=256
+  TAG=""; N=30
 fi
+T=2048   # maximum answer length (official); answers stop at the end-of-sequence token
 
-py "1/3 dLLM-Cache split, iLLaDA GSM8K" experiments/exp11_dasr_split.py "
+py "1/2 dLLM-Cache split, iLLaDA GSM8K" experiments/exp11_dasr_split.py "
 EXP11_MODEL = 'illada'
 EXP11_DATASET = 'gsm8k'
 EXP11_N_QUESTIONS = $N
@@ -87,7 +89,7 @@ EXP11_NEW_TOKENS = $T
 EXP11_STEPS = $T
 EXP11_ILLADA_CACHE_POLICY = ('fixed', 50, 7, 0.25)
 EXP11_ILLADA_TEMPERATURE = 0.0
-EXP12_BLOCK_LENGTH = 8
+EXP11_ILLADA_BLOCK_LENGTH = 32
 EXP11_ADAPTIVE_POLICY = ('adaptive', {'gen_content_commits': 2, 'gen_max_age': 4,
                          'prompt_content_commits': 16, 'prompt_max_age': 32,
                          'eos_frontier_window': 8, 'transfer_ratio': 0.25})
@@ -105,12 +107,13 @@ EXP11_VARIANT_NAMES = ['S0_split_full', 'S1_split_exact_delta', 'S2_split_int8',
                        'C4_cache_aware_int8', 'C5_cache_aware_int8abs', 'C6_cache_aware_int4',
                        'A1_adaptive_cache_aware']"
 
-py "2/3 Fast-dLLM split, iLLaDA GSM8K" experiments/exp13_fastdllm_split.py "
+py "2/2 Fast-dLLM split, iLLaDA GSM8K" experiments/exp13_fastdllm_split.py "
 EXP13_MODEL = 'illada'
 EXP13_DATASET = 'gsm8k'
 EXP13_N_QUESTIONS = $N
 EXP13_NEW_TOKENS = $T
 EXP13_ILLADA_TEMPERATURE = 0.0
+EXP13_ILLADA_VAR = True
 EXP13_BLOCK_LENGTH = 32
 EXP13_THRESHOLDS = [0.9, 0.8, 0.7]
 EXP13_SPLIT_LAYER = 4
@@ -123,17 +126,5 @@ EXP13_OUTPUT_TAG = '$TAG'
 EXP13_VARIANT_NAMES = ['F0_nocache_fixed', 'F1_nocache_thr0.9', 'K1_dual_fixed',
                        'K2_dual_thr0.9', 'K2_dual_thr0.8', 'K2_dual_thr0.7',
                        'K3_dual_thr0.9_int8', 'K4_dual_thr0.9_int8abs', 'K5_dual_thr0.9_int4']"
-
-if [ "$SMOKE" != "1" ] && [ "$QUALITY" = "1" ]; then
-  CUDA_VISIBLE_DEVICES="${GPUS%,*}" py "3/3 quality without a split, iLLaDA GSM8K x100" \
-    experiments/exp12a_llada_gsm8k_cache.py "
-EXP12A_MODEL = 'illada'
-EXP12A_N_QUESTIONS = 100
-EXP12_NEW_TOKENS = 256
-EXP12_STEPS = 256
-EXP12_BLOCK_LENGTH = 8
-EXP12_TEMPERATURE = 0.0
-EXP12A_RESUME = True"
-fi
 
 echo; echo "ILLADA ALL DONE  ($(date '+%F %T'))"

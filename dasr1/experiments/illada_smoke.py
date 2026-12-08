@@ -1,28 +1,27 @@
-"""iLLaDA-8B-Instruct smoke test (one GPU, a few minutes). Run BEFORE run_illada.sh's full runs.
+"""iLLaDA-8B-Instruct smoke test (one GPU, ~20 min). Run BEFORE run_illada.sh's full runs.
 
-Run from dasr1/:  CUDA_VISIBLE_DEVICES=1 python experiments/illada_smoke.py [--n 3]
+Run from dasr1/:  CUDA_VISIBLE_DEVICES=0 python experiments/illada_smoke.py [--n 10]
 
-Checks, each printed as PASS / FAIL / INFO:
+Uses iLLaDA's official GSM8K decoding (ML-GSAI/LLaDA eval_illada.sh): blocks of 32 masks
+appended until the end-of-sequence token, one token per step, up to 2048 tokens, with the
+end-of-thinking boost (src/illada_support.illada_var_generate). Checks, PASS / WARN / FAIL / INFO:
   1 load      model + tokenizer at the pinned revision; mask id 5 is <[MASK]>; the chat
               template gives bos + "user\\n" ... bos + "assistant\\n"
-  2 sampler   LLaDA's sampler with mask id 5, no cache: GSM8K answers (INFO: accuracy and
-              the first answer, to eyeball that the model talks sense)
-  3 dllm-cache
+  2 official decoding, no cache: GSM8K accuracy on --n questions (PASS >= 70%; the authors
+              report 89% on the full test set), answer lengths, seconds per answer
+  3 dllm-cache (first 3 questions)
               the official Hugging Face-style (Dream) dLLM-Cache hook on iLLaDA (key width
-              fixed, src/illada_support.illada_cache_api), refreshing
-              every row at every step (Kp=Kr=1, rho=1) = no cache, token for token (PASS
-              needed: this is what Exp12A's F_full showed for Dream and LLaDA); and the
-              Kp=50/Kr=7 cache runs (INFO)
+              fixed, src/illada_support.illada_cache_api), refreshing every row at every step
+              (Kp=Kr=1, rho=1) = no cache, token for token (PASS needed); Kp=50/Kr=7 (INFO)
   4 dual-cache forward
               our port of Fast-dLLM's DualCache (src/illada_support.py):
               a) the patched forward without a cache = iLLaDA's own forward, bit for bit
               b) an in-block forward right after a cached full forward, with the same tokens,
-                 = the full forward's logits on that block (up to kernel rounding: max |diff|
-                 and argmax agreement are printed; PASS if argmax agrees on >= 90% of the 32
-                 rows, FAIL below 50%: wrong positions or a wrong cache land near 0%)
-  5 fast-dllm generation
-              kv_generate (DualCache, threshold 0.9) on the same questions (INFO: accuracy,
-              steps, first answer)
+                 = the full forward's logits on that block (up to kernel rounding: PASS if
+                 argmax agrees on >= 90% of the 32 rows, FAIL below 50%)
+  5 fast-dllm path, variable length: without cache and one token per step it is the official
+              decoding (INFO: same answer as step 2); DualCache + threshold 0.9 on all
+              questions (PASS >= 60% accuracy)
 Writes outputs/illada_smoke/report.json.
 """
 from __future__ import annotations
@@ -44,9 +43,9 @@ from exp9b_official_feature_cache_diagnostics import import_official  # noqa: E4
 from exp10d_gsm8k_refresh import gsm8k_score, load_cases  # noqa: E402
 from src.illada_support import (  # noqa: E402
     ILLADA_MASK_ID, check_dream_hook_compat, enable_dual_cache, illada_cache_api,
-    load_illada_model,
+    illada_var_generate, load_illada_model,
 )
-from src.llada_cache_ext import llada_generate, llada_prepare_input  # noqa: E402
+from src.llada_cache_ext import llada_prepare_input  # noqa: E402
 
 REPORT = {}
 
@@ -58,8 +57,8 @@ def say(key, status, msg):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--n", type=int, default=3, help="GSM8K questions")
-    ap.add_argument("--tokens", type=int, default=256)
+    ap.add_argument("--n", type=int, default=10, help="GSM8K questions")
+    ap.add_argument("--tokens", type=int, default=2048, help="maximum answer length")
     ap.add_argument("--fastdllm-repo", default="../../Fast-dLLM")
     a = ap.parse_args()
     out = ROOT / "outputs" / "illada_smoke"
@@ -81,33 +80,43 @@ def main():
     import_official()                        # puts the official dLLM-Cache repo on sys.path
     api = illada_cache_api()                 # its Dream hook, iLLaDA key width
     check_dream_hook_compat(model)
-    gen = dict(alg="low_confidence", temperature=0.0, block_length=8, arch="illada",
+    # official iLLaDA decoding: blocks of 32 appended until EOS, one token per step,
+    # end-of-thinking boost, up to a.tokens (official GSM8K: 2048)
+    gen = dict(alg="low_confidence", temperature=0.0, block_length=32,
                capture_trajectory=True, log_confidence=False)
 
-    # 2 + 3 sampler and dLLM-Cache ---------------------------------------------------------
-    base_ok = full_same = k50_same = k50_ok = 0
-    first = None
-    for c in cases:
+    # 2 + 3 official decoding and dLLM-Cache -----------------------------------------------
+    base_ok, lens, secs, full_same, k50_ok, n_cache = 0, [], [], 0, 0, min(3, len(cases))
+    first, base_by_case = None, {}
+    for j, c in enumerate(cases):
         ids, mask = llada_prepare_input(tok, c["prompt"], dev)
-        base = llada_generate(model, tok, ids, mask, a.tokens, a.tokens, 42, **gen)
+        base = illada_var_generate(model, tok, ids, mask, a.tokens, a.tokens, 42, **gen)
+        base_by_case[c["case_id"]] = base["generated_ids"]
         text = describe(tok, base["generated_ids"])["text"]
-        base_ok += bool(gsm8k_score(c, text)["ok"])
+        ok_c = bool(gsm8k_score(c, text)["ok"])
+        base_ok += ok_c
+        lens.append(int(base["generated_ids"].numel()))
+        secs.append(base["ms"] / 1e3)
         first = first or text
-        full = llada_generate(model, tok, ids, mask, a.tokens, a.tokens, 42, cache_api=api,
-                              policy=("fixed", 1, 1, 1.0), **gen)
-        full_same += torch.equal(full["generated_ids"], base["generated_ids"])
-        k50 = llada_generate(model, tok, ids, mask, a.tokens, a.tokens, 42, cache_api=api,
-                             policy=("fixed", 50, 7, 0.25), **gen)
-        k50_same += torch.equal(k50["generated_ids"], base["generated_ids"])
-        k50_ok += bool(gsm8k_score(c, describe(tok, k50["generated_ids"])["text"])["ok"])
-        print(f"  {c['case_id']}: no cache {base['ms'] / 1e3:.1f} s, full refresh "
-              f"{full['ms'] / 1e3:.1f} s, Kp50/Kr7 {k50['ms'] / 1e3:.1f} s", flush=True)
-    say("2_sampler", "INFO", f"no-cache accuracy {base_ok}/{len(cases)}; first answer: "
-        f"{first[:300]!r}")
-    say("3_dllm_cache_full_refresh", "PASS" if full_same == len(cases) else "FAIL",
-        f"{full_same}/{len(cases)} answers identical to no cache (must be all)")
-    say("3_dllm_cache_k50r7", "INFO", f"accuracy {k50_ok}/{len(cases)}; identical to no "
-        f"cache {k50_same}/{len(cases)}")
+        msg = (f"  {c['case_id']}: official decoding {base['ms'] / 1e3:.1f} s, "
+               f"{lens[-1]} tokens ({base['n_blocks']} blocks), ok={ok_c}")
+        if j < n_cache:   # the cache checks on the first questions only (time)
+            full = illada_var_generate(model, tok, ids, mask, a.tokens, a.tokens, 42,
+                                       cache_api=api, policy=("fixed", 1, 1, 1.0), **gen)
+            full_same += torch.equal(full["generated_ids"], base["generated_ids"])
+            k50 = illada_var_generate(model, tok, ids, mask, a.tokens, a.tokens, 42,
+                                      cache_api=api, policy=("fixed", 50, 7, 0.25), **gen)
+            k50_ok += bool(gsm8k_score(c, describe(tok, k50["generated_ids"])["text"])["ok"])
+            msg += (f"; full refresh {full['ms'] / 1e3:.1f} s, Kp50/Kr7 {k50['ms'] / 1e3:.1f} s")
+        print(msg, flush=True)
+    acc = base_ok / len(cases)
+    say("2_official_decoding", "PASS" if acc >= 0.7 else "WARN",
+        f"accuracy {base_ok}/{len(cases)} (iLLaDA's authors: 89% on GSM8K); answer tokens "
+        f"median {sorted(lens)[len(lens) // 2]}, max {max(lens)}; mean {sum(secs) / len(secs):.1f} s "
+        f"per answer on one GPU; first answer: {first[:200]!r}")
+    say("3_dllm_cache_full_refresh", "PASS" if full_same == n_cache else "FAIL",
+        f"{full_same}/{n_cache} answers identical to no cache (must be all)")
+    say("3_dllm_cache_k50r7", "INFO", f"accuracy {k50_ok}/{n_cache} on the first {n_cache}")
 
     # 4 DualCache forward ------------------------------------------------------------------
     ids, _ = llada_prepare_input(tok, cases[0]["prompt"], dev)
@@ -144,14 +153,22 @@ def main():
     for c in cases:
         ids, _ = llada_prepare_input(tok, c["prompt"], dev)
         r = kv_generate(model, "illada", tok, ids, a.tokens, 32, 42, cache="dual",
-                        decode="threshold", threshold=0.9, temperature=0.0)
+                        decode="threshold", threshold=0.9, temperature=0.0, var=True)
         text = describe(tok, r["generated_ids"])["text"]
         k_ok += bool(gsm8k_score(c, text)["ok"])
         steps.append(r["n_steps"])
         first = first or text
         print(f"  {c['case_id']}: DualCache thr0.9 {r['ms'] / 1e3:.1f} s, {r['n_steps']} steps",
               flush=True)
-    say("5_fastdllm_dual_thr0.9", "INFO", f"accuracy {k_ok}/{len(cases)}; steps {steps}; "
+    ids, _ = llada_prepare_input(tok, cases[0]["prompt"], dev)
+    r = kv_generate(model, "illada", tok, ids, a.tokens, 32, 42, cache="none", decode="fixed",
+                    temperature=0.0, var=True)
+    same = torch.equal(r["generated_ids"], base_by_case[cases[0]["case_id"]])
+    say("5_fastdllm_path_official", "INFO",
+        f"Fast-dLLM code path without cache, one token per step (= the official decoding): "
+        f"identical to step 2's answer on {cases[0]['case_id']}: {same} (float64 vs bf16 "
+        f"confidences may break near-ties differently)")
+    say("5_fastdllm_dual_thr0.9", "PASS" if k_ok / len(cases) >= 0.6 else "WARN", f"accuracy {k_ok}/{len(cases)}; steps {steps}; "
         f"first answer: {first[:300]!r}")
 
     (out / "report.json").write_text(json.dumps(REPORT, indent=2))

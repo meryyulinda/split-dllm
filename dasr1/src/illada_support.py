@@ -211,3 +211,138 @@ def enable_dual_cache(model):
 def load_illada_fastdllm(model_name=ILLADA_MODEL_NAME, device="cuda", revision=ILLADA_REVISION):
     model, tok = load_illada_model(model_name, device, revision)
     return enable_dual_cache(model), tok
+
+
+# ------------------------------------------------------------------ official iLLaDA decoding
+# iLLaDA-8B-Instruct is fine-tuned for variable-length generation. Its official GSM8K decoding
+# (ML-GSAI/LLaDA eval_illada.sh, gsm8k_cot_reasoning: var=True, gen_length=2048,
+# block_length=32, steps=32, end_think_logit_boost=100, end_think_boost_power=3) runs LLaDA's
+# sampler on ONE block of 32 masks appended to the text so far (no masks for later blocks),
+# one token per step by low confidence, stops when the end-of-sequence token appears, and
+# raises the logit of the next "</think>" token as the answer grows (generate.py,
+# apply_end_think_logit_boost). We reproduce that here for both backends.
+ILLADA_BLOCK = 32
+ILLADA_MAX_TOKENS = 2048
+ILLADA_END_THINK_BOOST = 100.0
+ILLADA_END_THINK_POWER = 3.0
+END_THINK_TEXT = "</think>"
+
+
+def end_think_ids(tokenizer):
+    return tokenizer.encode(END_THINK_TEXT, add_special_tokens=False)
+
+
+def end_think_boost(logits, x, lo, cand_mask, context_start, total_gen_length, seq_ids,
+                    boost=ILLADA_END_THINK_BOOST, power=ILLADA_END_THINK_POWER):
+    """apply_end_think_logit_boost of the official generate.py. ``logits`` holds the rows
+    x[:, lo:lo + logits.shape[1]]; ``cand_mask`` marks (absolute positions of x) the masked
+    positions of the current block. Returns new logits (the input is not changed)."""
+    if boost <= 0 or not seq_ids or total_gen_length <= 0:
+        return logits
+    if any(t < 0 or t >= logits.shape[-1] for t in seq_ids):
+        return logits
+    seq = torch.tensor(seq_ids, dtype=torch.long, device=x.device)
+    out = logits.clone()
+    for b in range(x.shape[0]):
+        toks = x[b]
+        tail = toks[context_start:]
+        if tail.numel() >= seq.numel() and bool(
+                (tail.unfold(0, seq.numel(), 1) == seq).all(-1).any()):
+            continue          # "</think>" already written (one vectorized check)
+        cand = torch.nonzero(cand_mask[b], as_tuple=False).flatten()
+        if cand.numel() == 0:
+            continue
+        pos = int(cand[0])
+        progress = min(max((pos - context_start + 1) / float(total_gen_length), 0.0), 1.0)
+        add = boost * progress ** power
+        token_id = seq_ids[0]
+        for k in range(min(seq.numel() - 1, pos - context_start), 0, -1):
+            if torch.equal(toks[pos - k:pos], seq[:k]):
+                token_id = seq_ids[k]
+                break
+        out[b, pos - lo, token_id] += add
+    return out
+
+
+def _merge_refresh(parts, step_offsets):
+    if not parts or parts[0] is None:
+        return None
+    m = {"policy": parts[0]["policy"]}
+    for k in ("decided_steps", "gen_refreshes", "prompt_refreshes", "content_commits",
+              "eos_commits", "frontier_eos_commits"):
+        m[k] = sum(p[k] for p in parts)
+    m["gen_refresh_frac"] = m["gen_refreshes"] / m["decided_steps"] if m["decided_steps"] else None
+    m["prompt_refresh_frac"] = (m["prompt_refreshes"] / m["decided_steps"]
+                                if m["decided_steps"] else None)
+    reasons = {}
+    for p in parts:
+        for r, c in p["refresh_reasons"].items():
+            reasons[r] = reasons.get(r, 0) + c
+    m["refresh_reasons"] = reasons
+    for k in ("gen_refresh_steps", "prompt_refresh_steps"):
+        m[k] = [s + off for p, off in zip(parts, step_offsets) for s in p[k]]
+    return m
+
+
+def illada_var_generate(model, tokenizer, ids, mask, new_tokens, steps, seed, *,
+                        block_length=ILLADA_BLOCK, end_think_boost_value=ILLADA_END_THINK_BOOST,
+                        end_think_power=ILLADA_END_THINK_POWER, **kw):
+    """iLLaDA's official variable-length decoding with LLaDA's sampler (dLLM-Cache backend).
+
+    ``new_tokens`` = the maximum answer length (official: 2048); ``steps`` = steps for that
+    maximum (official: one per token, steps = new_tokens). Every block is one call of
+    llada_generate on prompt + finished blocks: the dLLM-Cache session and the split link
+    restart at each block (the sequence grows, so the cached prompt is the prompt plus the
+    finished blocks, and the current block is the answer part). Stops after the block that
+    contains the end-of-sequence token. Returns llada_generate's keys, merged over blocks:
+    generated_ids up to and including the first EOS; history, commits, refresh and
+    split_steps with steps (and positions) counted over the whole answer.
+    """
+    from src.llada_cache_ext import llada_generate
+    if new_tokens % block_length or (steps * block_length) % new_tokens:
+        raise ValueError("new_tokens must be a multiple of block_length, and steps must give "
+                         "a whole number of steps per block")
+    spb = steps * block_length // new_tokens
+    kw = dict(kw, arch="illada")
+    dev = torch.device(kw["device"]) if kw.get("device") is not None else ids.device
+    seq_ids = end_think_ids(tokenizer)
+    plen0 = int(ids.shape[1])
+
+    def hook(logits, x, plen):
+        cand = x == ILLADA_MASK_ID
+        cand[:, :plen] = False
+        return end_think_boost(logits, x, 0, cand, plen0, new_tokens, seq_ids,
+                               end_think_boost_value, end_think_power)
+
+    cur = ids.to(dev)
+    gen, hist, commits, refresh, offs, split, ms = [], [], [], [], [], [], 0.0
+    hist_ok = True
+    for b in range(new_tokens // block_length):
+        step0 = b * spb
+        r = llada_generate(model, tokenizer, cur, None, block_length, spb, seed,
+                           block_length=block_length, logits_hook=hook, **kw)
+        ms += r["ms"]
+        blk = r["generated_ids"]
+        gen.append(blk)
+        if r["history"] is None:
+            hist_ok = False
+        else:
+            hist.extend(r["history"])
+        for c in r["commits"]:
+            commits.append(dict(c, step=c["step"] + step0, pos=c["pos"] + b * block_length))
+        refresh.append(r["refresh"])
+        offs.append(step0)
+        if r["split_steps"]:
+            for st in r["split_steps"]:
+                split.append(dict(st, step=st.get("step", 0) + step0, block=b,
+                                  seq_rows=int(cur.shape[1]) + block_length))
+        cur = torch.cat([cur, blk.to(dev).unsqueeze(0)], dim=1)
+        if bool((blk == ILLADA_EOS_ID).any()):
+            break
+    generated = torch.cat(gen)
+    eos = (generated == ILLADA_EOS_ID).nonzero()
+    if eos.numel():
+        generated = generated[:int(eos[0]) + 1]
+    return {"ms": ms, "generated_ids": generated, "history": hist if hist_ok else None,
+            "commits": commits, "refresh": _merge_refresh(refresh, offs),
+            "split_steps": split if split else None, "n_blocks": len(gen)}

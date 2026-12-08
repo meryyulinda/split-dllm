@@ -105,7 +105,8 @@ def llada_generate(model, tokenizer, ids, mask, new_tokens, steps, seed, *,
                    alg="low_confidence", temperature=0.0, block_length=8,
                    cache_api=None, policy=None, prompt_tail_rows=0, force_prompt_tail=False,
                    capture_trajectory=True, log_confidence=True, observe=True,
-                   link=None, link_cfg=None, device=None, arch="llada", **_ignored):
+                   link=None, link_cfg=None, device=None, arch="llada", logits_hook=None,
+                   **_ignored):
     """One LLaDA generation (no cache when cache_api is None).
 
     Same call signature as the Dream ``generate`` (``alg`` = LLaDA remasking:
@@ -114,6 +115,8 @@ def llada_generate(model, tokenizer, ids, mask, new_tokens, steps, seed, *,
     mask, and LLaDA then builds no attention bias. ``device`` = where the sequence
     and the sampler live (the cloud GPU in a split; default ids.device).
     ``arch`` = "llada" (LLaDA-8B-Instruct) or "illada" (iLLaDA-8B-Instruct).
+    ``logits_hook(logits, x, plen)`` may adjust the logits before sampling (iLLaDA's
+    end-of-thinking boost, src/illada_support.py).
     """
     if arch not in {"llada", "illada"}:
         raise ValueError(f"arch must be 'llada' or 'illada', not {arch!r}")
@@ -168,6 +171,8 @@ def llada_generate(model, tokenizer, ids, mask, new_tokens, steps, seed, *,
                     for i in range(steps_per_block):
                         mask_index = x[:, plen:] == mask_id
                         logits = model(x).logits
+                        if logits_hook is not None:
+                            logits = logits_hook(logits, x, plen)
                         gen_logits = logits[:, plen:]
                         x0 = torch.argmax(add_gumbel_noise(gen_logits, temperature), dim=-1)
                         if alg == "low_confidence":

@@ -44,6 +44,10 @@ ARCH = str(getattr(cfg, "EXP12A_MODEL", "llada")).lower()   # "llada" or "illada
 if ARCH not in {"llada", "illada"}:
     raise ValueError(f"EXP12A_MODEL must be 'llada' or 'illada', not {ARCH!r}")
 if ARCH == "illada":
+    raise SystemExit("Exp12A does not run iLLaDA: its official decoding has a variable length, "
+                     "which Exp12A's fixed-length trajectory comparison and row-work formula "
+                     "assume away. iLLaDA's accuracy comes from Exp11 / Exp13 (run_illada.sh).")
+if ARCH == "illada":
     from src.illada_support import (ILLADA_MODEL_NAME, check_dream_hook_compat,
                                     illada_cache_api, load_illada_model)
     MODEL_NAME = getattr(cfg, "ILLADA_MODEL_NAME", ILLADA_MODEL_NAME)

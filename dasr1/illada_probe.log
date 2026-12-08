@@ -1,0 +1,52 @@
+nohup: ignoring input
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  8.30it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  8.48it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  8.29it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  8.23it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  8.27it/s]
+gsm8k_0000: answer 378 tokens (</think> at None), ok=False, 673 steps, 29.2 s
+gsm8k_0001: answer 278 tokens (</think> at None), ok=False, 430 steps, 19.9 s
+gsm8k_0002: answer 989 tokens (</think> at 1022), ok=True, 527 steps, 23.5 s
+gsm8k_0003: answer 341 tokens (</think> at None), ok=True, 800 steps, 33.0 s
+gsm8k_0004: answer 502 tokens (</think> at None), ok=False, 754 steps, 32.3 s
+gsm8k_0005: answer 1024 tokens (</think> at None), ok=False, 227 steps, 13.0 s
+gsm8k_0006: answer 501 tokens (</think> at None), ok=False, 691 steps, 29.6 s
+gsm8k_0007: answer 1024 tokens (</think> at None), ok=False, 596 steps, 26.2 s
+gsm8k_0008: answer 1024 tokens (</think> at None), ok=False, 588 steps, 26.0 s
+gsm8k_0009: answer 472 tokens (</think> at None), ok=True, 695 steps, 29.7 s
+gsm8k_0010: answer 440 tokens (</think> at None), ok=True, 747 steps, 31.5 s
+gsm8k_0011: answer 523 tokens (</think> at 556), ok=False, 363 steps, 17.8 s
+gsm8k_0012: answer 986 tokens (</think> at None), ok=False, 524 steps, 23.6 s
+gsm8k_0013: answer 891 tokens (</think> at 927), ok=True, 411 steps, 19.5 s
+gsm8k_0014: answer 781 tokens (</think> at None), ok=False, 523 steps, 23.6 s
+gsm8k_0015: answer 674 tokens (</think> at 707), ok=True, 356 steps, 17.7 s
+gsm8k_0016: answer 1024 tokens (</think> at None), ok=False, 361 steps, 17.8 s
+gsm8k_0017: answer 492 tokens (</think> at 525), ok=False, 385 steps, 18.7 s
+gsm8k_0018: answer 545 tokens (</think> at 578), ok=True, 347 steps, 17.2 s
+gsm8k_0019: answer 890 tokens (</think> at None), ok=True, 570 steps, 25.3 s
+{
+  "n": 20,
+  "budget_tokens": 1024,
+  "block": 32,
+  "threshold": 0.9,
+  "accuracy": 0.4,
+  "finished_within_budget": 16,
+  "think_closed": 6,
+  "answer_tokens_median": 545.0,
+  "answer_tokens_max": 1024.0,
+  "answer_tokens_p90": 1024.0,
+  "share_within": {
+    "256": 0.0,
+    "384": 0.15000000596046448,
+    "512": 0.4000000059604645,
+    "640": 0.5,
+    "768": 0.550000011920929,
+    "1024": 1.0
+  },
+  "accuracy_if_within": {
+    "256": 0.0,
+    "384": 0.05,
+    "512": 0.15,
+    "640": 0.2,
+    "768": 0.25,
+    "1024": 0.4
+  },
+  "mean_seconds": 23.756751610618085,
+  "mean_steps": 528.4
+}

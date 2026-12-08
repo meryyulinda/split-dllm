@@ -1,11 +1,11 @@
 {
   "1_load": {
     "status": "PASS",
-    "msg": "178 s; mask token '<[MASK]>'; prompt '<[BOS]>user\\nWhat is 2+3?<[EOS]><[BOS]>assistant\\n'"
+    "msg": "7 s; mask token '<[MASK]>'; prompt '<[BOS]>user\\nWhat is 2+3?<[EOS]><[BOS]>assistant\\n'"
   },
-  "2_sampler": {
-    "status": "INFO",
-    "msg": "no-cache accuracy 1/3; first answer: \"<think>\\nGot it, let's try to figure out this problem step by step. First, let's list out what we know:\\n\\n1. Ducks lay 16 eggs per day.\\n2. She eats 3 for breakfast.\\n3. She uses 4 for muffins.\\n4. She sells the remainder at $2 per egg.\\n\\nFirst, let's calculate how many eggs she uses for breakfast and muf\""
+  "2_official_decoding": {
+    "status": "PASS",
+    "msg": "accuracy 7/10 (iLLaDA's authors: 89% on GSM8K); answer tokens median 728, max 1091; mean 90.8 s per answer on one GPU; first answer: \"<think>\\nGot it, let's try to figure out this problem step by step. First, let's list out what we know:\\n\\n1. Ducks lay 16 eggs per day.\\n2. She eats 3 for breakfast.\\n3. She bakes muffins with 4.\\n4. She s\""
   },
   "3_dllm_cache_full_refresh": {
     "status": "PASS",
@@ -13,7 +13,7 @@
   },
   "3_dllm_cache_k50r7": {
     "status": "INFO",
-    "msg": "accuracy 0/3; identical to no cache 0/3"
+    "msg": "accuracy 3/3 on the first 3"
   },
   "4a_dual_cache_no_cache_forward": {
     "status": "PASS",
@@ -23,8 +23,12 @@
     "status": "PASS",
     "msg": "in-block vs full logits: max |diff| 1.62, argmax agreement 90.6%"
   },
-  "5_fastdllm_dual_thr0.9": {
+  "5_fastdllm_path_official": {
     "status": "INFO",
-    "msg": "accuracy 1/3; steps [161, 168, 153]; first answer: \"<think>\\nGot it, let's try to solve this problem step by step. First, let's make sure I understand the problem correctly. Janet has ducks that lay 16 eggs per day. She eats 3 for breakfast, bakes 4 for muffins, and sells the rest. We need to find out how much she makes each day selling the eggs. \\n\\nFi\""
+    "msg": "Fast-dLLM code path without cache, one token per step (= the official decoding): identical to step 2's answer on gsm8k_0000: True (float64 vs bf16 confidences may break near-ties differently)"
+  },
+  "5_fastdllm_dual_thr0.9": {
+    "status": "PASS",
+    "msg": "accuracy 7/10; steps [308, 244, 390, 248, 317, 918, 340, 732, 802, 220]; first answer: \"<think>\\nGot it, let's try to figure out this problem step by step. First, let's make sure I understand the question correctly. Janet's ducks lay 16 eggs per day. She eats 3 for breakfast, bakes 4 for muffins, and then sells the rest. We need to find out how much she makes from selling the remaining \""
   }
 }

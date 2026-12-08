@@ -407,7 +407,7 @@ def tokens_per_step(n_masked, steps):
 @torch.no_grad()
 def kv_generate(model, arch, tokenizer, ids, gen_length, block_length, seed, *,
                 cache="dual", decode="threshold", threshold=0.9, steps_per_block=None,
-                temperature=0.0, top_p=None, link=None, link_cfg=None, device=None):
+                temperature=0.0, top_p=None, link=None, link_cfg=None, device=None, var=False):
     """One generation with Fast-dLLM's block decoding.
 
     cache   "dual" (Fast-dLLM DualCache) or "none" (full forward every step)
@@ -420,7 +420,13 @@ def kv_generate(model, arch, tokenizer, ids, gen_length, block_length, seed, *,
     within the chunk, so position s+j is read from row s+j-1.
     Returns generated ids, number of steps (= model forwards = round trips),
     commits per step, wall time and the link's per-step statistics.
+    var=True (iLLaDA only): iLLaDA's official variable-length decoding, see kv_generate_var.
     """
+    if var:
+        return kv_generate_var(model, arch, tokenizer, ids, gen_length, block_length, seed,
+                               cache=cache, decode=decode, threshold=threshold,
+                               steps_per_block=steps_per_block, temperature=temperature,
+                               top_p=top_p, link=link, link_cfg=link_cfg, device=device)
     if cache not in {"dual", "none"} or decode not in {"threshold", "fixed"}:
         raise ValueError(f"cache={cache!r}, decode={decode!r}")
     if gen_length % block_length:
@@ -524,4 +530,125 @@ def kv_generate(model, arch, tokenizer, ids, gen_length, block_length, seed, *,
     split_steps = link.end() if link is not None else None
     return {"ms": elapsed_ms, "generated_ids": x[0, lp:].detach().cpu().long().clone(),
             "n_steps": len(commits), "commits": commits, "split_steps": split_steps,
+            "gammas": gammas}
+
+
+def kv_generate_var(model, arch, tokenizer, ids, gen_length, block_length, seed, *,
+                    cache="dual", decode="threshold", threshold=0.9, steps_per_block=None,
+                    temperature=0.0, top_p=None, link=None, link_cfg=None, device=None):
+    """Fast-dLLM block decoding on iLLaDA's official variable-length schedule.
+
+    As iLLaDA's var_generate (src/illada_support.py): each block of `block_length` masks is
+    appended to the text so far (no masks for later blocks), decoded, and generation stops
+    after the block that contains the end-of-sequence token; `gen_length` is the maximum
+    (official: 2048), and the end-of-thinking boost is applied to every step's logits.
+    cache="dual": a full forward over the current sequence at the block start (it caches
+    every row's keys/values), then forwards over the block only, reading the cache
+    (DualCache; with no later blocks it caches everything before the block). cache="none":
+    a full forward every step. decode="fixed" with the default steps_per_block = one token
+    per step, the official iLLaDA schedule. The link starts afresh at every block (the
+    sequence grows); its per-step rows carry the block and the current sequence length.
+    """
+    if arch != "illada":
+        raise ValueError("variable-length decoding is iLLaDA's (arch='illada')")
+    from src.illada_support import (ILLADA_EOS_ID, end_think_boost, end_think_ids)
+    if cache not in {"dual", "none"} or decode not in {"threshold", "fixed"}:
+        raise ValueError(f"cache={cache!r}, decode={decode!r}")
+    if gen_length % block_length:
+        raise ValueError("gen_length must be a multiple of block_length")
+    steps_per_block = int(steps_per_block or block_length)
+    device = torch.device(device) if device is not None else ids.device
+    edge = link.edge if link is not None else device
+    mask_id = mask_token_id(arch, tokenizer)
+    seq_ids = end_think_ids(tokenizer)
+    lp = int(ids.shape[1])
+    x = ids.to(device).clone()
+    commits, gammas, split_steps = [], [], []
+
+    def _gamma():
+        g = float(threshold()) if callable(threshold) else threshold
+        gammas.append(g)
+        return g
+
+    def forward(lo, hi, kind, block, s, e, pkv=None, rp=None, use_cache=False, span=None):
+        if link is not None:
+            link.set_chunk(lo, kind, block, span=span)
+        if pkv is None:
+            out = model(x[:, lo:hi], use_cache=use_cache)
+        else:
+            out = model(x[:, lo:hi], past_key_values=pkv, use_cache=True, replace_position=rp)
+        cand = x == mask_id
+        cand[:, :s] = False
+        cand[:, e:] = False
+        logits = end_think_boost(out.logits, x, lo, cand, lp, gen_length, seq_ids)
+        return logits, (out.past_key_values if use_cache else None)
+
+    def apply(s, e, x0, pick):
+        x[:, s:e] = torch.where(pick, x0.to(x.dtype), x[:, s:e])
+        n_new = int(pick.sum())
+        commits.append(n_new)
+        if link is not None:
+            link.end_step(n_new)
+
+    set_seed(int(seed))
+    torch.cuda.synchronize(device)
+    start = time.perf_counter()
+    try:
+        for b in range(int(gen_length) // int(block_length)):
+            s = int(x.shape[1])
+            e, n = s + block_length, s + block_length
+            x = torch.cat([x, torch.full((1, block_length), mask_id, dtype=torch.long,
+                                         device=device)], dim=1)
+            if link is not None:
+                link.begin(n_total=n, n_prompt=lp, **(link_cfg or {}))
+            step0 = len(commits)
+            quota = tokens_per_step(block_length, steps_per_block)
+            i = 0
+            if cache == "dual":
+                logits, pkv = forward(0, n, "full", b, s, e, use_cache=True, span=(s, e))
+                conf, x0 = propose(arch, logits[:, s:e], temperature, top_p)
+                mask_b = x[:, s:e] == mask_id
+                pick = select(conf, mask_b, quota=quota[0] if decode == "fixed" else None,
+                              threshold=_gamma() if decode == "threshold" else None)
+                apply(s, e, x0, pick)
+                i = 1
+                rp = torch.zeros((1, n), dtype=torch.bool, device=edge)
+                rp[:, s:e] = True
+                while bool((x[:, s:e] == mask_id).any()):
+                    logits, _ = forward(s, e, "block", b, s, e, pkv=pkv, rp=rp)
+                    conf, x0 = propose(arch, logits, temperature, top_p)
+                    mask_b = x[:, s:e] == mask_id
+                    q = quota[i] if i < len(quota) else 1
+                    pick = select(conf, mask_b, quota=q if decode == "fixed" else None,
+                                  threshold=_gamma() if decode == "threshold" else None)
+                    apply(s, e, x0, pick)
+                    i += 1
+            else:
+                while bool((x[:, s:e] == mask_id).any()):
+                    logits, _ = forward(0, n, "full", b, s, e, span=(s, e))
+                    conf, x0 = propose(arch, logits[:, s:e], temperature, top_p)
+                    mask_b = x[:, s:e] == mask_id
+                    q = quota[i] if i < len(quota) else 1
+                    pick = select(conf, mask_b, quota=q if decode == "fixed" else None,
+                                  threshold=_gamma() if decode == "threshold" else None)
+                    apply(s, e, x0, pick)
+                    i += 1
+            if link is not None:
+                for st in link.end():
+                    split_steps.append(dict(st, step=st.get("step", 0) + step0, block=b,
+                                            seq_rows=n))
+            if bool((x[:, s:e] == ILLADA_EOS_ID).any()):
+                break
+    except BaseException:
+        if link is not None:
+            link.active = False
+        raise
+    torch.cuda.synchronize(device)
+    elapsed_ms = (time.perf_counter() - start) * 1000.0
+    generated = x[0, lp:].detach().cpu().long().clone()
+    eos = (generated == ILLADA_EOS_ID).nonzero()
+    if eos.numel():
+        generated = generated[:int(eos[0]) + 1]
+    return {"ms": elapsed_ms, "generated_ids": generated, "n_steps": len(commits),
+            "commits": commits, "split_steps": split_steps if link is not None else None,
             "gammas": gammas}

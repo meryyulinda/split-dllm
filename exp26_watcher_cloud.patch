@@ -1,0 +1,39 @@
+diff --git a/dasr1/experiments/vast_exp26_finish.sh b/dasr1/experiments/vast_exp26_finish.sh
+index b8e72f0..f925014 100644
+--- a/dasr1/experiments/vast_exp26_finish.sh
++++ b/dasr1/experiments/vast_exp26_finish.sh
+@@ -5,6 +5,10 @@
+ # and destroys it anyway.
+ #   PORT=<ssh port> ADDR=<ip> ID=<instance id> nohup bash experiments/vast_exp26_finish.sh > vast_exp26_finish.log 2>&1 &
+ #   LOGFILE=exp26_edge.log (default; exp26_edge_smoke.log for the smoke run, with KEEP=1 to keep the instance)
++# Cloud on a rented A6000 too: add CLOUD_PORT=<ssh port> CLOUD_ADDR=<ip> CLOUD_ID=<instance id>.
++# After the edge is done, the watcher then also copies the cloud's logs (outputs/dasr_cloud_logs,
++# exp26_cloud.log, gpu_pmon_exp26.log, outputs/exp26_env/cloud.txt) into outputs/exp26_cloud/ and
++# vast_logs/<CLOUD_ID>/, and destroys the cloud instance (again only if every copy worked).
+ set -uo pipefail
+ : "${PORT:?set PORT}" "${ADDR:?set ADDR}" "${ID:?set ID}"
+ MAX_HOURS="${MAX_HOURS:-7}"
+@@ -39,3 +43,23 @@ if [ "$ok" = "1" ]; then
+ else
+   log "some copies failed; instance $ID NOT destroyed: check, then vastai destroy instance $ID"
+ fi
++
++if [ -n "${CLOUD_ID:-}" ]; then   # the rented cloud A6000
++  : "${CLOUD_PORT:?set CLOUD_PORT}" "${CLOUD_ADDR:?set CLOUD_ADDR}"
++  CSSH=(ssh -i "$KEY" -p "$CLOUD_PORT" -o BatchMode=yes -o ConnectTimeout=20 "root@$CLOUD_ADDR")
++  cok=1
++  mkdir -p outputs/exp26_cloud "vast_logs/$CLOUD_ID"
++  ccopy() {  # $1 remote path under dasr1/, $2 local folder
++    "${CSSH[@]}" "ls -d $REMOTE/$1" > /dev/null 2>&1 || { log "cloud: nothing to copy for $1"; return; }
++    scp -i "$KEY" -P "$CLOUD_PORT" -o BatchMode=yes -r "root@$CLOUD_ADDR:$REMOTE/$1" "$2" \
++      || { log "cloud copy failed: $1"; cok=0; }
++  }
++  ccopy 'outputs/dasr_cloud_logs' outputs/exp26_cloud/
++  ccopy 'outputs/exp26_env/cloud.txt' "vast_logs/$CLOUD_ID/"
++  ccopy '*.log' "vast_logs/$CLOUD_ID/"
++  if [ "$cok" = "1" ]; then
++    "$VASTAI" destroy instance "$CLOUD_ID" && log "cloud instance $CLOUD_ID destroyed"
++  else
++    log "some cloud copies failed; instance $CLOUD_ID NOT destroyed: check, then vastai destroy instance $CLOUD_ID"
++  fi
++fi

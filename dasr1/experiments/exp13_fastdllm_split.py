@@ -67,7 +67,11 @@ if MODEL not in {"dream", "llada", "illada"}:
     raise ValueError(f"EXP13_MODEL must be 'dream', 'llada' or 'illada', not {MODEL!r}")
 DATASET = setting("EXP13_DATASET", "gsm8k")
 N = int(setting("EXP13_N_QUESTIONS", 30))
-NEW_TOKENS = int(setting("EXP13_NEW_TOKENS", {"gsm8k": 256, "authored": 128, "hotpotqa": 128}[DATASET]))
+NEW_TOKENS = int(setting("EXP13_NEW_TOKENS", 2048 if MODEL == "illada" else
+                         {"gsm8k": 256, "authored": 128, "hotpotqa": 128}[DATASET]))
+# iLLaDA: official variable-length decoding (blocks appended until EOS; src.fastdllm_split
+# .kv_generate_var); NEW_TOKENS is then the maximum answer length
+VAR = MODEL == "illada" and bool(setting("EXP13_ILLADA_VAR", True))
 BLOCK = int(setting("EXP13_BLOCK_LENGTH", 32))
 THRESHOLDS = [float(g) for g in setting("EXP13_THRESHOLDS", [0.9])]
 SPLIT = int(setting("EXP13_SPLIT_LAYER", 4))
@@ -273,7 +277,7 @@ def main():
                           link_cfg={"encoding": v["encoding"], "anchor_interval": ANCHOR,
                                     "reuse": v["reuse"], "refresh_every": v["refresh_every"],
                                     "reuse_scope": v["reuse_scope"]},
-                          device=cloud)
+                          device=cloud, var=VAR)
         for d in (edge, cloud):
             torch.cuda.synchronize(d)
         wall = time.perf_counter() - t0

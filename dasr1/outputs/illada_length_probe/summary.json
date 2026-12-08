@@ -1,0 +1,30 @@
+{
+  "n": 20,
+  "budget_tokens": 1024,
+  "block": 32,
+  "threshold": 0.9,
+  "accuracy": 0.4,
+  "finished_within_budget": 16,
+  "think_closed": 6,
+  "answer_tokens_median": 545.0,
+  "answer_tokens_max": 1024.0,
+  "answer_tokens_p90": 1024.0,
+  "share_within": {
+    "256": 0.0,
+    "384": 0.15000000596046448,
+    "512": 0.4000000059604645,
+    "640": 0.5,
+    "768": 0.550000011920929,
+    "1024": 1.0
+  },
+  "accuracy_if_within": {
+    "256": 0.0,
+    "384": 0.05,
+    "512": 0.15,
+    "640": 0.2,
+    "768": 0.25,
+    "1024": 0.4
+  },
+  "mean_seconds": 23.756751610618085,
+  "mean_steps": 528.4
+}

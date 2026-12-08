@@ -1,0 +1,523 @@
+variant,case_id,task,prompt_tokens,cache,decode,threshold,encoding,gold_answer,text,extracted,ok,same_as_ref,same_as_cache_ref,n_steps,tokens_per_step,block_start_steps,edge_ms,encode_ms,cloud_ms,sample_ms,up_mb,full_mb,down_kb,mean_rows_sent,block_start_mb,rows_reused,wall_s,edge_peak_gib,cloud_peak_gib,edge_energy_j,cloud_energy_j,ref_ok,cache_ref_ok
+F0_nocache_fixed,gsm8k_0000,math,89,none,fixed,,bf16,18,"<think>
+Got it, let's try to figure out this problem step by step. First, let's list out what we know:
+
+1. Ducks lay 16 eggs per day.
+2. She eats 3 for breakfast.
+3. She bakes muffins with 4.
+4. She sells the remainder at $2 per egg.
+
+First, let's find out how many eggs she uses for breakfast and muffins. That's 3 + 4 = 7 eggs. Then the remainder is 16 - 7 = 9 eggs. 
+
+Now, how much does she make from selling those 9 eggs? Each egg is $2, so 9 * 2 = $18. 
+
+Let's check again: 16 total eggs. 3 for breakfast, 4 for muffins, so 7 used. 16-7=9 left. 9*2=18. That makes sense. 
+
+Is there any mistake here? Let's see: 16 eggs, minus 3 is 13, minus 4 is 9. Yes. 9 eggs at $2 each is $18. 
+
+Yes, that's right. 
+
+Final answer: $18.</think>To solve the problem, we can break down the steps step by step:
+
+
+### Step 1: Calculate eggs used for breakfast and muffins
+Janet uses 3 eggs for breakfast and 4 for muffins.  
+Total eggs used: \(3 + 4 = 7\).
+
+
+### Step 2: Find the remainder of eggs to sell
+Total eggs per day: 16.  
+Remainder: \(16 - 7 = 9\) eggs.
+
+
+### Step 3: Calculate revenue from selling the remainder
+Each egg sells for \$2.  
+Revenue: \(9 \times 2 = 18\) dollars.
+
+
+### Final Answer
+Janet makes \$18 every day at the farmers' market.",18.0,True,True,False,448,4.571428571428571,448,4781.864328861237,0.716223998228088,37036.27600097656,3210.357148885727,1207.442432,1207.435264,6.272,329.0,1207.442432,0,45.16187524236739,2.888552188873291,13.032752513885498,9962.821999907494,12786.730000019073,True,True
+F1_nocache_thr0.9,gsm8k_0000,math,89,none,threshold,0.9,bf16,18,"<think>
+Got it, let's try to figure out this problem step by step. First, let's list out what we know:
+
+1. Ducks lay 16 eggs per day.
+2. She eats 3 for breakfast.
+3. She bakes muffins with 4.
+4. She sells the remainder at $2 per egg.
+
+First, let's find out how many eggs she uses for breakfast and muffins. That's 3 + 4 = 7 eggs. Then the remainder is 16 - 7 = 9 eggs. 
+
+Now, how much does she make from selling those 9 eggs? Each egg is $2, so 9 * 2 = $18. 
+
+Let's check again: 16 total eggs. 3 for breakfast, 4 for muffins, so 7 used. 16-7=9 left. 9*2=18. That makes sense. 
+
+Is there any mistake here? Let's see: 16 eggs, minus 3 is 13, minus 4 is 9. Yes. 9 eggs at $2 each is $18. 
+
+Yes, that's right. 
+
+Final answer: $18.</think>To solve the problem, we can break down the steps step by step:
+
+
+### Step 1: Calculate eggs used for breakfast and muffins
+Janet uses 3 eggs for breakfast and 4 for muffins.  
+Total eggs used: \(3 + 4 = 7\).
+
+
+### Step 2: Find the remainder of eggs to sell
+Total eggs per day: 16.  
+Remainder: \(16 - 7 = 9\) eggs.
+
+
+### Step 3: Calculate revenue from selling the remainder
+Each egg sells for \$2.  
+Revenue: \(9 \times 2 = 18\) dollars.
+
+
+### Final Answer
+Janet makes \$18 every day at the farmers' market.",18.0,True,True,False,248,8.258064516129032,248,2665.713671207428,0.3761919990647584,17933.127544403076,1516.1283497810364,640.356224,640.352256,4.672,315.19354838709677,640.356224,0,22.192900642752647,2.888552188873291,13.032752513885498,5153.9120000600815,6216.945999979973,True,True
+K1_dual_fixed,gsm8k_0000,math,89,dual,fixed,,bf16,18,"<think>
+Got it, let's try to figure out this problem step by step. First, let's make sure I understand the question correctly. Janet's ducks lay 16 eggs per day. She eats 3 for breakfast, bakes 4 for muffins, and then sells the rest. We need to find out how much she makes from selling the remaining eggs. 
+
+First, let's find out how many eggs she uses for breakfast and muffins. That's 3 + 4 = 7 eggs. Then, the total eggs laid per day is 16, so the number of eggs left to sell is 16 - 7 = 9 eggs. 
+
+Now, she sells each egg for $2, so the money she makes is 9 eggs times $2 per egg. Let's calculate that: 9 * 2 = $18. 
+
+Wait, let's check again. Total eggs: 16. Used: 3 (breakfast) + 4 (muffins) = 7. Remaining: 16 - 7 = 9. Price per egg: $2. So 9 * 2 = 18. That makes sense. 
+
+Is there any mistake here? Let's see: 16 eggs total. She uses 3 and 4, so 7 used, 9 left. 9 eggs at $2 each is $18. Yeah, that's right. 
+
+So the answer should be $18.</think>To solve the problem, we need to calculate the number of eggs Janet uses for breakfast and muffins, then find the remaining eggs to sell, and finally compute the revenue from selling those eggs.
+
+
+### Step 1: Calculate eggs used for breakfast and muffins  
+Janet eats 3 eggs for breakfast and bakes 4 eggs for muffins.  
+Total eggs used: \(3 + 4 = 7\) eggs.
+
+
+### Step 2: Find remaining eggs to sell  
+The ducks lay 16 eggs per day.  
+Remaining eggs: \(16 - 7 = 9\) eggs.
+
+
+### Step 3: Calculate revenue from selling remaining eggs  
+She sells each egg for $2.  
+Revenue: \(9 \times 2 = 18\) dollars.
+
+
+**Answer:** 18",18.0,True,False,False,512,4.0,16,4153.019933223724,0.7734399976907298,21258.74178123474,2592.690109014511,177.348608,1514.143744,7.168,42.28125,47.317248,0,28.139972588047385,2.9602627754211426,13.425448417663574,7788.401000022888,7013.2020000219345,True,True
+K2_dual_thr0.9,gsm8k_0000,math,89,dual,threshold,0.9,bf16,18,"<think>
+Got it, let's try to figure out this problem step by step. First, let's make sure I understand the question correctly. Janet's ducks lay 16 eggs per day. She eats 3 for breakfast, bakes 4 for muffins, and then sells the rest. We need to find out how much she makes from selling the remaining eggs. 
+
+First, let's find out how many eggs she uses for breakfast and muffins. That's 3 + 4 = 7 eggs. Then, the total eggs laid per day is 16, so the number of eggs left to sell is 16 - 7 = 9 eggs. 
+
+Now, she sells each egg for $2, so the money she makes is 9 eggs times $2 per egg. Let's calculate that: 9 * 2 = $18. 
+
+Wait, let's check again. Total eggs: 16. Used: 3 (breakfast) + 4 (muffins) = 7. Remaining: 16 - 7 = 9. Price per egg: $2. So 9 * 2 = 18. That makes sense. 
+
+Is there any mistake here? Let's see: 16 eggs total. She uses 3 and 4, so 7 used, 9 left. 9 eggs at $2 each is $18. Yeah, that's right. 
+
+So the answer should be $18.</think>To solve the problem, we need to calculate the number of eggs Janet uses for breakfast and muffins, then find the remaining eggs to sell, and finally compute the revenue from selling those eggs.
+
+
+### Step 1: Calculate eggs used for breakfast and muffins  
+Janet eats 3 eggs for breakfast and bakes 4 eggs for muffins.  
+Total eggs used: \(3 + 4 = 7\) eggs.
+
+
+### Step 2: Find remaining eggs to sell  
+The ducks lay 16 eggs per day.  
+Remaining eggs: \(16 - 7 = 9\) eggs.
+
+
+### Step 3: Calculate revenue from selling remaining eggs  
+She sells each egg for $2.  
+Revenue: \(9 \times 2 = 18\) dollars.
+
+
+**Answer:** 18",18.0,True,False,True,308,6.64935064935065,16,2494.179141521454,0.49097599869128317,13708.420070648193,1797.0077784061432,123.867968,921.862144,5.536,49.09090909090909,47.317248,0,18.105105224996805,2.9602627754211426,13.42651653289795,5010.238999962807,4570.434000015259,True,True
+K2_dual_thr0.8,gsm8k_0000,math,89,dual,threshold,0.8,bf16,18,"<think>
+Got it, let's try to figure out this problem step by step. First, let's make sure I understand the question correctly. Janet's ducks lay 16 eggs per day. She eats 3 for breakfast, bakes 4 for muffins, and then sells the rest. We need to find out how much she makes from selling the remaining eggs. 
+
+First, let's find out how many eggs she uses for breakfast and muffins. That's 3 + 4 = 7 eggs. Then, the total eggs laid per day is 16, so the number of eggs left to sell is 16 - 7 = 9 eggs. 
+
+Now, she sells each egg for $2, so the money she makes is 9 eggs times $2 per egg. Let's calculate that: 9 * 2 = $18. 
+
+Wait, let's check again. Total eggs: 16. Used: 3 (breakfast) + 4 (muffins) = 7. Remaining: 16 - 7 = 9. Price per egg: $2. So 9 * 2 = 18. That makes sense. 
+
+Is there any mistake here? Let's see: 16 eggs total. She uses 3 and 4, so 7 used, 9 left. 9 eggs at $2 each is $18. Yeah, that's right. 
+
+So the answer should be $18.</think>To solve the problem, we need to calculate the number of eggs Janet uses for breakfast and muffins, then find the remaining eggs to sell, and finally compute the revenue from selling those eggs.
+
+
+### Step 1: Calculate eggs used for breakfast and muffins  
+Janet eats 3 eggs for breakfast and bakes 4 eggs for muffins.  
+Total eggs used: \(3 + 4 = 7\) eggs.
+
+
+### Step 2: Find remaining eggs to sell  
+The ducks lay 16 eggs per day.  
+Remaining eggs: \(16 - 7 = 9\) eggs.
+
+
+### Step 3: Calculate revenue from selling remaining eggs  
+She sells each egg for $2.  
+Revenue: \(9 \times 2 = 18\) dollars.
+
+
+**Answer:** 18",18.0,True,False,True,253,8.09486166007905,16,2045.48761844635,0.3839999991469085,9255.76626586914,1083.5341746807098,109.449168,755.67104,5.096,52.80632411067194,47.317248,0,12.466993594542146,2.9602627754211426,13.424975395202637,3515.0859999656677,2988.6759999990463,True,True
+K2_dual_thr0.7,gsm8k_0000,math,89,dual,threshold,0.7,bf16,18,"<think>
+Got it, let's try to solve this problem step by step. First, let's make sure I understand the problem correctly. Janet's ducks lay 16 eggs per day. She eats 3 for breakfast, bakes 4 for muffins, and sells the rest for $2 per egg. We need to find out how much she makes each day from selling the eggs. 
+
+First, let's figure out how many eggs she uses for breakfast and muffins. That's 3 + 4 = 7 eggs. So the number of eggs she sells is the total eggs minus the ones she uses: 16 - 7 = 9 eggs. 
+
+Then, she sells each egg for $2, so the money she makes is 9 eggs times $2 per egg. Let's calculate that: 9 * 2 = $18. 
+
+Wait, let's check again. Total eggs: 16. Used: 3 (breakfast) + 4 (muffins) = 7. So sold: 16 - 7 = 9. 9 * $2 = $18. That makes sense. 
+
+Is there any mistake here? Let's see: 16 total, minus 3 is 13, minus 4 is 9. Yes. 9 eggs at $2 each is 18. 
+
+Another way: 16 - 3 = 13, minus 4 is 9. Same result. 
+
+Yes, that's right. So she makes $18 every day from selling the eggs.</think>To solve the problem, we need to **calculate the number of eggs Janet sells** and then multiply by the price per egg to find her earnings.
+
+
+### Step 1: Find the number of eggs Janet sells
+Janet uses 3 eggs for breakfast and 4 eggs for muffins. Total eggs used: \(3 + 4 = 7\).  
+Total eggs laid daily: 16.  
+Eggs sold: \(16 - 7 = 9\).
+
+
+### Step 2: Calculate earnings from selling eggs
+Each egg is sold for $2.  
+Total earnings: \(9 \times 2 = 18\).
+
+
+### Final Answer
+Janet makes $18 every day at the farmers' market.",18.0,True,False,False,203,10.088669950738916,16,1585.7877101898193,0.31286399927921593,9205.703260421753,1059.3454051017761,96.341168,589.45536,4.696,57.93103448275862,47.317248,0,11.922260055318475,2.9602627754211426,13.427760124206543,3294.0759999752045,3071.6729999780655,True,True
+K3_dual_thr0.9_int8,gsm8k_0000,math,89,dual,threshold,0.9,int8_delta,18,"<think>
+Got it, let's try to figure out this problem step by step. First, let's make sure I understand the question correctly. Janet's ducks lay 16 eggs per day. She eats 3 for breakfast, bakes 4 for muffins, and then sells the rest. We need to find out how much she makes from selling those eggs. 
+
+First, let's find out how many eggs she uses for breakfast and muffins. Breakfast is 3, muffins are 4, so 3 + 4 = 7 eggs used. Then, the total eggs laid are 16, so the remainder is 16 - 7 = 9 eggs. 
+
+Now, she sells each egg for $2. So how much does she make? 9 eggs times $2 per egg. Let's calculate that: 9 * 2 = 18. So she makes $18 every day. 
+
+Wait, let me check again. Total eggs: 16. Used: 3 + 4 = 7. Remaining: 16 - 7 = 9. 9 * 2 = 18. That makes sense. 
+
+Is there any mistake here? Let's see. The problem says ""sells the remainder""—so yes, remainder is total minus used. Used is breakfast (3) and muffins (4), so 7. 16-7=9. 9*2=18. That seems right. 
+
+Another way: 16 eggs total. She eats 3, so 16-3=13. Then bakes 4, so 13-4=9. Same result. 9*2=18. Yep. 
+
+So the answer should be $18.</think>To solve the problem, we need to calculate the number of eggs Janet uses for breakfast and muffins, then find the remaining eggs she sells, and finally compute her earnings.
+
+
+### Step 1: Calculate eggs used for breakfast and muffins  
+Janet uses 3 eggs for breakfast and 4 for muffins.  
+Total eggs used: \(3 + 4 = 7\).
+
+
+### Step 2: Find remaining eggs to sell  
+Total eggs laid daily: 16.  
+Remaining eggs: \(16 - 7 = 9\).
+
+
+### Step 3: Calculate earnings from selling eggs  
+Each egg is sold for $2.  
+Total earnings: \(9 \times 2 = 18\).
+
+
+### Final Answer  
+Janet makes $18 every day at the farmers' market.",18.0,True,False,False,353,5.801699716713881,18,3153.085317134857,55.3187510734424,16228.095951080322,2056.196256160736,101.886416,1095.442432,6.28,50.40793201133145,57.950496,0,21.606930011883378,2.9760794639587402,13.518098831176758,6072.899000048637,5476.570999979973,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0000,math,89,dual,threshold,0.9,int8_abs,18,"<think>
+Got it, let's try to solve this problem step by step. First, let's make sure I understand the problem correctly. Janet's ducks lay 16 eggs per day. She eats 3 for breakfast, bakes 4 for muffins, and sells the rest for $2 per egg. We need to find out how much she makes each day from selling the eggs. 
+
+First, let's figure out how many eggs she uses for breakfast and muffins. That's 3 + 4 = 7 eggs. So the number of eggs she sells is the total eggs minus the ones she uses. Total eggs are 16, so 16 - 7 = 9 eggs. 
+
+Then, she sells each egg for $2, so the money she makes is the number of eggs sold times the price per egg. That's 9 eggs * $2 per egg = $18. 
+
+Let me check again. Total eggs: 16. Used: 3 + 4 = 7. Sold: 16 - 7 = 9. Money: 9 * 2 = 18. That makes sense. 
+
+Is there any mistake here? Let's see: 16 total eggs. 3 for breakfast, 4 for muffins, so 7 used. 16-7=9 sold. 9*2=18. Yes, that's right. 
+
+So the answer should be $18.</think>To solve the problem, we need to **calculate the number of eggs Janet sells** and then **find the revenue** from those eggs.
+
+
+### Step 1: Calculate eggs used for breakfast and muffins
+Janet uses 3 eggs for breakfast and 4 for muffins.  
+Total eggs used: \(3 + 4 = 7\) eggs.
+
+
+### Step 2: Calculate eggs sold
+Total eggs laid daily: 16.  
+Eggs sold = Total eggs - Eggs used = \(16 - 7 = 9\) eggs.
+
+
+### Step 3: Calculate revenue from selling eggs
+Each egg is sold for $2.  
+Revenue = Eggs sold × Price per egg = \(9 \times 2 = 18\) dollars.
+
+
+### Final Answer
+Janet makes $18 every day at the farmers' market.
+
+#### 18",18.0,True,False,False,288,7.111111111111111,16,2340.447591304779,12.99059171974659,10654.56116104126,1233.79727602005,59.343648,820.248576,5.376,50.27777777777778,23.670304,0,14.321267200633883,2.9602627754211426,13.42859935760498,3986.314999938011,3456.3650000095367,True,True
+K5_dual_thr0.9_int4,gsm8k_0000,math,89,dual,threshold,0.9,int4_group,18,"<think>
+Got it, let's try to figure out this problem step by step. First, let's make sure I understand the question correctly. Janet's ducks lay 16 eggs per day. She eats 3 for breakfast, bakes 4 for muffins, and sells the rest. We need to find out how much she makes from selling the eggs. 
+
+First, let's find out how many eggs she uses for breakfast and muffins. That's 3 + 4 = 7 eggs. Then, the number of eggs she sells is the total eggs minus the ones she uses. So 16 - 7 = 9 eggs. 
+
+Next, she sells each egg for $2. So to find out how much she makes, we multiply the number of eggs she sells by the price per egg. That's 9 eggs * $2/egg = $18. 
+
+Wait, let me check again. Total eggs: 16. Used: 3 + 4 = 7. Remaining: 16 - 7 = 9. Price per egg: $2, so 9 * 2 = 18. That makes sense. 
+
+Is there any mistake here? Let's see. The problem says ""sells the remainder at the farmers' market daily for $2 per fresh duck egg."" So yes, the remainder is the eggs she doesn't use, which is 9. So 9 eggs times $2 is $18. 
+
+Yeah, that seems right. Let me confirm: 16 total eggs. 3 for breakfast, 4 for muffins, so 3+4=7. 16-7=9. 9*2=18. That's the answer.</think>To solve the problem, we need to calculate the number of eggs Janet sells and then multiply by the price per egg.
+
+
+### Step 1: Calculate the number of eggs used for breakfast and muffins  
+Janet eats 3 eggs for breakfast and bakes 4 eggs for muffins.  
+Total eggs used: \(3 + 4 = 7\) eggs.
+
+
+### Step 2: Calculate the number of eggs she sells  
+Her ducks lay 16 eggs per day.  
+Eggs sold: Total eggs - Eggs used = \(16 - 7 = 9\) eggs.
+
+
+### Step 3: Calculate her earnings from selling eggs  
+She sells each egg for $2.  
+Total earnings: Eggs sold × Price per egg = \(9 \times 2 = 18\) dollars.
+
+
+### Final Answer  
+Janet makes $18 every day at the farmers' market.",18.0,True,False,False,355,5.769014084507043,18,2910.2103939056396,15.206336256116629,15731.408039093018,1983.9589142799377,37.721776,1130.192896,6.296,50.304225352112674,14.940576,0,20.741316383704543,2.9760794639587402,13.519540786743164,5785.834000110626,5206.246000051498,True,True
+F0_nocache_fixed,gsm8k_0001,math,50,none,fixed,,bf16,3,"<think>
+Got it, let's try to figure out this problem. The question is about a robe that takes 2 bolts of blue fiber and half that much white fiber. We need to find the total number of bolts. 
+
+First, let's break down the information. Blue fiber is 2 bolts. White fiber is half of that. So half of 2 is 1 bolt. Then, to find the total, we add blue and white together. 2 + 1 = 3. 
+
+Wait, let's check again. Blue: 2. White: half of 2, which is 1. Total: 2 + 1 = 3. That makes sense. 
+
+Is there any other way to think about it? Maybe using variables. Let B be blue bolts, W be white bolts. Then B = 2, W = (1/2)B. So W = 1. Total is B + W = 2 + 1 = 3. 
+
+Yeah, that's right. So the total number of bolts is 3.</think>To solve the problem, we need to calculate the number of bolts of white fiber first, then add it to the number of bolts of blue fiber.
+
+
+### Step 1: Calculate white fiber bolts
+The problem states white fiber is ""half that much"" as blue fiber. Since blue fiber is 2 bolts, white fiber is:  
+\( \frac{1}{2} \times 2 = 1 \) bolt.
+
+
+### Step 2: Find total bolts
+Add blue fiber and white fiber together:  
+\( 2 + 1 = 3 \) bolts.
+
+
+### Final Answer
+The robe takes **3 bolts** in total.",3.0,True,True,False,384,5.333333333333333,384,3824.712866783142,0.629791998420842,24355.835456848145,2229.800927400589,811.603968,811.597824,5.376,258.0,811.603968,0,30.51176176033914,2.8769307136535645,12.943410873413086,7898.194000005722,8572.547000050545,True,True
+F1_nocache_thr0.9,gsm8k_0001,math,50,none,threshold,0.9,bf16,3,"<think>
+Got it, let's try to figure out this problem. The question is about a robe that takes 2 bolts of blue fiber and half that much white fiber. We need to find the total number of bolts. 
+
+First, let's break down the information. Blue fiber is 2 bolts. White fiber is half of that. So half of 2 is 1 bolt. Then, to find the total, we add blue and white together. 2 + 1 = 3. 
+
+Wait, let's check again. Blue: 2. White: half of 2, which is 1. Total: 2 + 1 = 3. That makes sense. 
+
+Is there any other way to think about it? Maybe using variables. Let B be blue bolts, W be white bolts. Then B = 2, W = (1/2)B. So W = 1. Total is B + W = 2 + 1 = 3. 
+
+Yeah, that's right. So the total number of bolts is 3.</think>To solve the problem, we need to calculate the number of bolts of white fiber first, then add it to the number of bolts of blue fiber.
+
+
+### Step 1: Calculate white fiber bolts
+The problem states white fiber is ""half that much"" as blue fiber. Since blue fiber is 2 bolts, white fiber is:  
+\( \frac{1}{2} \times 2 = 1 \) bolt.
+
+
+### Step 2: Find total bolts
+Add blue fiber and white fiber together:  
+\( 2 + 1 = 3 \) bolts.
+
+
+### Final Answer
+The robe takes **3 bolts** in total.",3.0,True,True,False,227,9.022026431718063,227,2353.238016605377,0.5017279934836552,15665.18550491333,1567.6258883476257,468.897328,468.893696,4.12,252.1497797356828,468.897328,0,19.651064245030284,2.8769307136535645,12.943410873413086,5432.208999991417,5534.708999991417,True,True
+K1_dual_fixed,gsm8k_0001,math,50,dual,fixed,,bf16,3,"<think>
+Got it, let's try to figure out this problem. The question says: A robe takes 2 bolts of blue fiber and half that much white fiber. How many bolts in total does it take? 
+
+First, let's break down the information. Blue fiber is 2 bolts. White fiber is half of that. So half of 2 is 1 bolt. Then, to find the total, we add blue and white together: 2 + 1 = 3. 
+
+Wait, let's check again. Blue: 2. White: half of blue, so 2/2 = 1. Total: 2 + 1 = 3. That makes sense. 
+
+Is there any mistake here? Let's see: 2 bolts of blue, half that much white. Yes, half of 2 is 1. Total is 2 + 1 = 3. 
+
+Another way: Let's list the numbers. Blue: 2. White: 2/2 = 1. Total: 2 + 1 = 3. 
+
+Yes, that's right. So the total number of bolts is 3.</think>To solve the problem, we need to calculate the number of bolts of white fiber and then add it to the number of bolts of blue fiber.
+
+
+### Step 1: Calculate white fiber bolts  
+The problem states white fiber is ""half that much"" as blue fiber. Since blue fiber is 2 bolts, half of that is:  
+\(2 \div 2 = 1\) bolt.  
+
+
+### Step 2: Find total bolts  
+Add the number of blue and white fiber bolts:  
+\(2 + 1 = 3\) bolts.  
+
+
+### Final Answer  
+The robe takes 3 bolts in total.",3.0,True,False,False,384,5.333333333333333,12,3232.6908502578735,0.5949439988471568,17074.355934143066,2264.7893736362457,122.886144,811.597824,5.376,39.0625,25.362624,0,22.662156518548727,2.92275333404541,13.206428527832031,6265.840999960899,5835.803000092506,True,True
+K2_dual_thr0.9,gsm8k_0001,math,50,dual,threshold,0.9,bf16,3,"<think>
+Got it, let's try to figure out this problem. The question says: A robe takes 2 bolts of blue fiber and half that much white fiber. How many bolts in total does it take? 
+
+First, let's break down the information. Blue fiber is 2 bolts. White fiber is half of that. So half of 2 is 1 bolt. Then, to find the total, we add blue and white together: 2 + 1 = 3. 
+
+Wait, let's check again. Blue: 2. White: half of blue, so 2/2 = 1. Total: 2 + 1 = 3. That makes sense. 
+
+Is there any mistake here? Let's see: 2 bolts of blue, half that much white. Yes, half of 2 is 1. Total is 2 + 1 = 3. 
+
+Another way: Let's list the numbers. Blue: 2. White: 2/2 = 1. Total: 2 + 1 = 3. 
+
+Yes, that's right. So the total number of bolts is 3.</think>To solve the problem, we need to calculate the number of bolts of white fiber and then add it to the number of bolts of blue fiber.
+
+
+### Step 1: Calculate white fiber bolts  
+The problem states white fiber is ""half that much"" as blue fiber. Since blue fiber is 2 bolts, half of that is:  
+\(2 \div 2 = 1\) bolt.  
+
+
+### Step 2: Find total bolts  
+Add the number of blue and white fiber bolts:  
+\(2 + 1 = 3\) bolts.  
+
+
+### Final Answer  
+The robe takes 3 bolts in total.",3.0,True,False,True,244,8.39344262295082,12,2065.895071029663,0.38758399907965213,10911.585357666016,1422.9231038093567,86.183744,523.829248,4.256,43.114754098360656,25.362624,0,14.473740393295884,2.92275333404541,13.207572937011719,3995.348999977112,3795.1200000047684,True,True
+K2_dual_thr0.8,gsm8k_0001,math,50,dual,threshold,0.8,bf16,3,"<think>
+Got it, let's try to figure out this problem. The question says: A robe takes 2 bolts of blue fiber and half that much white fiber. How many bolts in total does it take? 
+
+First, let's break down the information. Blue fiber is 2 bolts. White fiber is half of that. So half of 2 is 1 bolt. Then, to find the total, we add blue and white together: 2 + 1 = 3. 
+
+Wait, let's check again. Blue: 2. White: half of blue, so 2/2 = 1. Total: 2 + 1 = 3. That makes sense. 
+
+Is there any mistake here? Let's see: 2 bolts of blue, half that much white. Yes, half of 2 is 1. Total is 2 + 1 = 3. 
+
+Another way: Let's list the numbers. Blue: 2. White: 2/2 = 1. Total: 2 + 1 = 3. 
+
+Yes, that's right. So the total number of bolts is 3.</think>To solve the problem, we need to calculate the number of bolts of white fiber and then add it to the number of bolts of blue fiber.
+
+
+### Step 1: Calculate white fiber bolts  
+The problem states white fiber is **half that much** as blue fiber. Since blue fiber is 2 bolts, white fiber is:  
+\(2 \div 2 = 1\) bolt.  
+
+
+### Step 2: Find total bolts  
+Add blue fiber (2 bolts) and white fiber (1 bolt):  
+\(2 + 1 = 3\) bolts.  
+
+
+### Final Answer  
+The robe takes **3 bolts** in total.  
+
+
+####
+3",3.0,True,False,False,205,9.990243902439024,13,1681.9717111587524,0.3071679992135614,9554.433311462402,1177.6983382701874,79.514832,445.464576,4.136,47.34634146341463,29.180112,0,12.484943414106965,2.9281558990478516,13.243752002716064,3459.555999994278,3258.4609999656677,True,True
+K2_dual_thr0.7,gsm8k_0001,math,50,dual,threshold,0.7,bf16,3,"<think>
+Got it, let's try to figure out this problem. The question says: A robe takes 2 bolts of blue fiber and half that much white fiber. How many bolts in total does it take? 
+
+First, let's break down the information. Blue fiber is 2 bolts. White fiber is half as much as blue. So half of blue is 2 divided by 2, which is 1 bolt. Wait, let's make sure: ""half that much"" – ""that much"" refers to blue, so half of 2 is 1. Then total is blue plus white: 2 + 1 = 3. 
+
+Let me check again: 2 blue, half of blue is 1 white. 2 + 1 = 3. That makes sense. 
+
+Final answer: 3.</think>To solve the problem, we need to calculate the amount of white fiber first, then add it to the blue fiber to find the total.
+
+
+### Step 1: Calculate white fiber  
+The problem states white fiber is ""half that much"" as blue fiber. Since blue fiber is 2 bolts, half of that is:  
+\(2 \div 2 = 1\) bolt.  
+
+
+### Step 2: Find total bolts  
+Add blue fiber (2 bolts) and white fiber (1 bolt):  
+\(2 + 1 = 3\) bolts.  
+
+
+### Final Answer  
+The robe takes **3 bolts** in total.",3.0,True,False,False,135,15.170370370370371,10,1072.4242587089539,0.21004799951333553,6152.86873626709,834.2027537822723,51.28408,245.612544,3.0,46.370370370370374,18.51408,0,8.108958013355732,2.9056320190429688,13.094382762908936,2194.713000059128,2096.8849999904633,True,True
+K3_dual_thr0.9_int8,gsm8k_0001,math,50,dual,threshold,0.9,int8_delta,3,"<think>
+Got it, let's try to figure out this problem. The question says a robe takes 2 bolts of blue fiber and half that much white fiber. We need to find the total bolts. First, let's break down the numbers. 
+
+Blue fiber is 2 bolts. White fiber is half of that, so half of 2 is 1 bolt. Then, to get the total, we add blue and white together: 2 + 1 = 3. 
+
+Wait, let's check again. Blue is 2, white is half of blue, so 2 * 0.5 = 1. Total is 2 + 1 = 3. That makes sense. 
+
+Is there any mistake here? Let's see: ""half that much"" refers to blue fiber, so yes, half of 2 is 1. Total is 2 + 1 = 3. 
+
+Another way: Let's list the amounts. Blue: 2. White: 1/2 * 2 = 1. Total: 2 + 1 = 3. 
+
+Yes, that's right. So the total number of bolts is 3.</think>To solve the problem, we need to calculate the number of bolts of white fiber and then add it to the number of bolts of blue fiber.
+
+
+### Step 1: Calculate white fiber
+The problem states white fiber is ""half that much"" as blue fiber. Since blue fiber is 2 bolts, white fiber is:  
+\(2 \times \frac{1}{2} = 1\) bolt.
+
+
+### Step 2: Find total bolts
+Add blue fiber and white fiber:  
+\(2 + 1 = 3\) bolts.
+
+
+### Final Answer
+The robe takes **3 bolts** in total.",3.0,True,False,False,228,8.982456140350877,12,1924.7112607955933,15.082688042894006,10387.195812225342,1354.0006380081177,53.691456,480.313344,4.128,43.89473684210526,25.362624,0,13.757195802405477,2.92275333404541,13.207160949707031,3724.6710000038147,3562.8379999399185,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0001,math,50,dual,threshold,0.9,int8_abs,3,"<think>
+Got it, let's try to figure out this problem. The question says a robe takes 2 bolts of blue fiber and half that much white fiber. We need to find the total bolts. First, let's break down the numbers. 
+
+Blue fiber is 2 bolts. White fiber is half of that, so half of 2 is 1 bolt. Then, to get the total, we add blue and white together: 2 + 1 = 3. 
+
+Wait, let's make sure. Blue is 2, white is half of blue, so 2 * 0.5 = 1. Total is 2 + 1 = 3. That makes sense. 
+
+Is there any other way to think about it? Let's see: total = blue + white. Blue is 2, white is 1, so 2 + 1 = 3. Yeah, that's right. 
+
+So the total number of bolts is 3.</think>To solve the problem, we need to calculate the total number of bolts by adding the blue fiber and white fiber amounts.
+
+
+### Step 1: Identify the given values
+- **Blue fiber**: 2 bolts.  
+- **White fiber**: Half of the blue fiber amount.
+
+
+### Step 2: Calculate white fiber
+Half of 2 bolts is \(2 \div 2 = 1\) bolt.
+
+
+### Step 3: Find total bolts
+Add blue and white fiber:  
+\(2 + 1 = 3\) bolts.
+
+
+### Final Answer
+The robe takes **3 bolts** in total.",3.0,True,False,False,217,9.43778801843318,11,1684.6080331802368,9.02127981185913,7085.174573898315,814.7115211486816,37.926364,434.91328,3.848,42.645161290322584,10.909052,0,9.65313171967864,2.91561222076416,13.159461975097656,2685.883999943733,2198.226000070572,True,True
+K5_dual_thr0.9_int4,gsm8k_0001,math,50,dual,threshold,0.9,int4_group,3,"<think>
+Got it, let's try to figure out this problem. The question says a robe takes 2 bolts of blue fiber and half that much white fiber. We need to find the total bolts. First, let's break down the numbers. 
+
+Blue fiber is 2 bolts. White fiber is half of that, so half of 2 is 1 bolt. Then, to get the total, we add blue and white together: 2 + 1 = 3. 
+
+Wait, let's check again. Blue: 2, white: 1. Total: 3. That makes sense. 
+
+Let's make sure we didn't miss anything. The problem says ""half that much white fiber""—""that much"" refers to the blue fiber, so yes, half of 2 is 1. Total is 2 + 1 = 3. 
+
+Yeah, that's right. The total is 3 bolts.</think>To solve the problem, we need to calculate the amount of white fiber first, then add it to the blue fiber.
+
+
+### Step 1: Calculate white fiber
+The problem states white fiber is ""half that much"" (half of the blue fiber). Since blue fiber is 2 bolts:  
+White fiber = \( 2 \div 2 = 1 \) bolt.
+
+
+### Step 2: Find total bolts
+Add blue fiber and white fiber:  
+Total = \( 2 + 1 = 3 \) bolts.
+
+
+### Final Answer
+The robe takes **3 bolts** in total.",3.0,True,False,False,201,10.189054726368159,11,1708.6263093948364,7.720736138522625,8399.48244857788,1111.0155177116394,18.46632,386.154496,3.72,43.492537313432834,5.62232,0,11.298607280477881,2.91561222076416,13.157402038574219,3192.8560000658035,2796.3539999723434,True,True

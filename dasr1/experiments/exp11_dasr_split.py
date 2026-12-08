@@ -33,8 +33,10 @@ the official LLaDA sampler (low-confidence remasking, blocks of EXP12_BLOCK_LENG
 T=0), the official dLLM-Cache LLaDA hook (default Kp=50, Kr=7: official LLaDA GSM8K
 setting, EXP11_LLADA_CACHE_POLICY) and no prompt-tail correction (no logit shift).
   -> outputs/exp11_llada_<dataset>_k<split>_t<tokens>_T0/
-iLLaDA (RQ6, 2026): EXP11_MODEL = "illada" runs iLLaDA-8B-Instruct with LLaDA's sampler and
-settings (mask id 5), the official Hugging Face-style dLLM-Cache hook (the Dream hook on
+iLLaDA (RQ6, 2026): EXP11_MODEL = "illada" runs iLLaDA-8B-Instruct with its official
+variable-length decoding (LLaDA's sampler with mask id 5 on one appended block of 32 at a time,
+one token per step, up to 2048 tokens, stop at EOS, end-of-thinking boost;
+src/illada_support.illada_var_generate; the cache session and the link restart per block), the official Hugging Face-style dLLM-Cache hook (the Dream hook on
 model.layers with iLLaDA's key width, src/illada_support.py; EXP11_ILLADA_CACHE_POLICY,
 default Kp=50, Kr=7) and no prompt-tail correction.
 The optional variant C0_cache_refresh_all (Kp=Kr=1, rho=1) checks that hook: refreshing
@@ -93,6 +95,8 @@ SPLIT = int(getattr(cfg, "EXP11_SPLIT_LAYER", 4))
 EDGE = getattr(cfg, "EXP11_EDGE_DEVICE", getattr(cfg, "EDGE_DEVICE", "cuda:1"))
 CLOUD = getattr(cfg, "EXP11_CLOUD_DEVICE", getattr(cfg, "CLOUD_DEVICE", "cuda:0"))
 DEFAULT_LEN = {"gsm8k": 256, "authored": 128, "hotpotqa": 128}[DATASET]
+if ILLADA:  # official iLLaDA GSM8K decoding: up to 2048 tokens, one per step, stop at EOS
+    DEFAULT_LEN = 2048
 NEW_TOKENS = int(getattr(cfg, "EXP11_NEW_TOKENS", DEFAULT_LEN))
 STEPS = int(getattr(cfg, "EXP11_STEPS", DEFAULT_LEN))
 if ILLADA:  # LLaDA's official dLLM-Cache GSM8K setting (no official iLLaDA setting)
@@ -112,7 +116,8 @@ if LLADA:  # LLaDA official: low-confidence remasking, T=0, semi-AR blocks of 8
                                 else "EXP11_LLADA_TEMPERATURE", 0.0))
     TOP_P = None
     ALG = "low_confidence"
-    BLOCK_LENGTH = int(getattr(cfg, "EXP12_BLOCK_LENGTH", 8))
+    BLOCK_LENGTH = int(getattr(cfg, "EXP11_ILLADA_BLOCK_LENGTH", 32) if ILLADA
+                       else getattr(cfg, "EXP12_BLOCK_LENGTH", 8))
     PROMPT_TAIL = 0  # no logit shift
 else:
     TEMPERATURE = float(getattr(cfg, "EXP11_TEMPERATURE", 0.1))
@@ -364,6 +369,10 @@ def main():
                   capture_trajectory=True, log_confidence=False, link=link,
                   link_cfg={"rows": v["rows"], "encoding": v["encoding"],
                             "anchor_interval": ANCHOR})
+        if ILLADA:  # official variable-length decoding (blocks appended until EOS)
+            from src.illada_support import illada_var_generate
+            return illada_var_generate(model, tokenizer, ids, mask, NEW_TOKENS, STEPS, SEED,
+                                       block_length=BLOCK_LENGTH, device=cloud, **kw)
         if LLADA:  # sampler state lives on the cloud GPU
             return llada_generate(model, tokenizer, ids, mask, NEW_TOKENS, STEPS, SEED,
                                   block_length=BLOCK_LENGTH, device=cloud, arch=MODEL, **kw)
