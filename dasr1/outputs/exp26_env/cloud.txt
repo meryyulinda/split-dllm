@@ -1,0 +1,19 @@
+Tue Dec  8 14:30:26 UTC 2026
+role=cloud
+name, driver_version, memory.total [MiB], power.limit [W], pcie.link.gen.current, pcie.link.width.current, clocks.max.sm [MHz]
+NVIDIA RTX A6000, 555.58.02, 46068 MiB, 300.00 W, 1, 16, 2100 MHz
+torch 2.14.1+cu126 cuda 12.6 transformers 4.46.2
+CPU(s):                                  48
+Model name:                              Intel(R) Xeon(R) Gold 6226 CPU @ 2.70GHz
+CPU(s) scaling MHz:                      70%
+               total        used        free      shared  buff/cache   available
+Mem:             282          38         182           0          64         244
+split-dllm 0010302b66a260fd6cf09f4c44da6954f93d5434
+dLLM-cache 17235bffc8c5b587a2dc6f7dc76fcd01eab76e3a
+Fast-dLLM a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b
+ls: cannot access '/root/.cache/huggingface/hub/models--Dream-org--Dream-v0-Instruct-7B/snapshots/': No such file or directory
+Dream snapshot 
+  "city": "Wilmington",
+  "region": "Delaware",
+  "country": "US",
+  "org": "AS174 Cogent Communications, LLC",
