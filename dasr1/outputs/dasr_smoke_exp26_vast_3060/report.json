@@ -1,0 +1,12 @@
+{
+  "selector": "PASS",
+  "exact_fastdllm": "INFO (1/2 identical; edge GPU differs from the references')",
+  "exact_dllm": "INFO (1/2 identical; edge GPU differs from the references')",
+  "dllm_adaptive": "INFO (runs; INFO (1/1 identical; edge GPU differs from the references'))",
+  "plain_codecs": "PASS | int8 gsm8k_0000: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.494 of bf16, same as Exp19: False; int4 gsm8k_0000: bytes per step 0.231 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.261 of bf16, same as Exp19: True",
+  "auto_fast": "PASS",
+  "auto_slow": "PASS",
+  "auto_slow_int4": "PASS",
+  "gamma_opt_in": "PASS",
+  "concurrent": "PASS"
+}

@@ -1,0 +1,10 @@
+== link test 'before_smoke'  Tue Dec  8 14:50:01 UTC 2026
+-- TCP connect RTT (ms): min 67.1  median 67.8  max 78.3
+-- ssh login 1.24 s (subtracted)
+-- upload edge->cloud:   220 Mbit/s (500 MB over ssh)
+-- download cloud->edge: 73 Mbit/s (500 MB over ssh)
+== link test 'before_full'  Tue Dec  8 15:59:42 UTC 2026
+-- TCP connect RTT (ms): min 67.1  median 68.1  max 90.6
+-- ssh login 1.25 s (subtracted)
+-- upload edge->cloud:   222 Mbit/s (500 MB over ssh)
+-- download cloud->edge: 116 Mbit/s (500 MB over ssh)

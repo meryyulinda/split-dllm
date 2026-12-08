@@ -1,0 +1,12 @@
+{
+  "selector": "PASS",
+  "exact_fastdllm": "PASS",
+  "exact_dllm": "PASS",
+  "dllm_adaptive": "INFO (runs; PASS)",
+  "plain_codecs": "PASS | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True",
+  "auto_fast": "PASS",
+  "auto_slow": "PASS",
+  "auto_slow_int4": "PASS",
+  "gamma_opt_in": "PASS",
+  "concurrent": "PASS"
+}

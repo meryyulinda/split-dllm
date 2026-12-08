@@ -1,0 +1,87 @@
+backend,trace,case_id,policy,trace_offset_s,trace_mean_mbps,rtt_ms,latency_s,wall_s,steps,up_mb,edge_s,cloud_s,share_bf16,share_int8,share_int4,share_int8_delta,codec_steps,gamma_low_steps,ctl_codec,ctl_throughput_mbps,ctl_compute_ms,edge_energy_j,edge_energy_above_idle_j,text,extracted,ok,same_as_bf16
+fastdllm,step_100_10,gsm8k_0000,bf16,0.0,55.0,68.91318317502737,21.297198066022247,21.837839344982058,65,33.433765,1.346740860939026,21.21139145316556,1.0,0.0,0.0,0.0,"{""bf16"": 65}",0,,,,1011.6950000226498,62.31144282332252,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses 3 + 4 = 7 eggs per day.
+She sells the remaining eggs at the farmers' market, which is 16 - 7 = 9 eggs per day.
+She sells each egg for $2, so she makes 9 * $2 = $18 per day at the farmers' market.
+The answer is: 18",18.0,True,True
+fastdllm,step_100_10,gsm8k_0000,int8,0.0,55.0,68.44748323783278,19.656576504930854,20.191313771065325,65,16.727317,1.4686520309448243,19.538209083024412,0.0,1.0,0.0,0.0,"{""int8"": 65}",0,,,,943.097000002861,65.29489743786894,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses 3 + 4 = 7 eggs per day.
+She sells the remaining eggs at the farmers' market, which is 16 - 7 = 9 eggs per day.
+She sells each egg for $2, so she makes 9 * $2 = $18 per day at the farmers' market.
+The answer is: 18",18.0,True,True
+fastdllm,step_100_10,gsm8k_0000,int4,0.0,55.0,69.11950604990125,18.722279554232955,19.477617223281413,80,9.50864,1.703760087966919,18.65108728967607,0.0,0.0,1.0,0.0,"{""int4"": 80}",0,,,,916.0670000016689,69.29231533237919,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast every morning.
+She bakes muffins with 4 eggs every day.
+So, the total number of eggs she uses for breakfast and muffins is 3 + 4 = 7 eggs.
+She sells the remainder at the farmers' market daily for $2 per fresh duck egg.
+So, the number of eggs she sells is 16 - 7 = 9 eggs.
+Therefore, she makes 9 * $2 = $18 every day at the farmers' market.
+The answer is: 18",18.0,True,False
+fastdllm,step_100_10,gsm8k_0000,int8_delta,0.0,55.0,141.49389415979385,19.539312975946814,20.404749412089586,64,17.998784,1.3795809211730956,19.42690852889791,0.0,0.0,0.0,1.0,"{""int8_delta"": 64}",0,,,,948.2029999792576,61.12194426749761,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses 3 + 4 = 7 eggs per day.
+She sells the remaining eggs at the farmers' market, which is 16 - 7 = 9 eggs per day.
+She sells each egg for $2, so she makes 9 * $2 = $18 per day at the farmers' market.
+The answer is: 18",18.0,True,True
+fastdllm,step_100_10,gsm8k_0000,auto,0.0,55.0,68.60063131898642,21.53695623902604,22.396466244012117,65,33.433765,1.632045545578003,21.449379499070346,1.0,0.0,0.0,0.0,"{""bf16"": 65}",0,bf16,59.125829510582584,106.46687354654955,1049.727999985218,76.05856064479644,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses 3 + 4 = 7 eggs per day.
+She sells the remaining eggs at the farmers' market, which is 16 - 7 = 9 eggs per day.
+She sells each egg for $2, so she makes 9 * $2 = $18 per day at the farmers' market.
+The answer is: 18",18.0,True,True
+fastdllm,step_100_10,gsm8k_0000,auto_int4,0.0,55.0,68.14121222123504,21.349003550130874,22.0969420960173,65,33.433765,1.5848979148864746,21.258648859336972,1.0,0.0,0.0,0.0,"{""bf16"": 65}",0,bf16,57.959486898418675,108.13489145264326,1039.2019999921322,78.55414656038056,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses 3 + 4 = 7 eggs per day.
+She sells the remaining eggs at the farmers' market, which is 16 - 7 = 9 eggs per day.
+She sells each egg for $2, so she makes 9 * $2 = $18 per day at the farmers' market.
+The answer is: 18",18.0,True,True
+fastdllm,step_100_10,gsm8k_0000,auto_int4_gamma,0.0,55.0,69.34990314766765,19.56832749210298,20.42848480818793,48,29.534015,1.1294393215179444,19.47834541182965,1.0,0.0,0.0,0.0,"{""bf16"": 48}",38,bf16,12.637695780905018,104.34772460039709,956.2269999980927,68.11406588373973,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses 3 + 4 = 7 eggs per day.
+She sells the remaining eggs at the farmers' market, which is 16 - 7 = 9 eggs per day.
+She sells each egg for $2, so she makes 9 * $2 = $18 per day at the farmers' market.
+The answer is: 18",18.0,True,True
+fastdllm,verizon_lte_up,gsm8k_0000,bf16,0.0,5.941498929336189,68.05270630866289,72.8264418891631,73.53491775598377,65,33.433765,1.4458042526245116,72.75202071620151,1.0,0.0,0.0,0.0,"{""bf16"": 65}",0,,,,3156.947000026703,-39.92796066292112,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses 3 + 4 = 7 eggs per day.
+She sells the remaining eggs at the farmers' market, which is 16 - 7 = 9 eggs per day.
+She sells each egg for $2, so she makes 9 * $2 = $18 per day at the farmers' market.
+The answer is: 18",18.0,True,True
+fastdllm,verizon_lte_up,gsm8k_0000,int8,0.0,5.941498929336189,68.54129582643509,30.79199652886018,31.556309378240258,65,16.727317,1.3931059818267821,30.693945853970945,0.0,1.0,0.0,0.0,"{""int8"": 65}",0,,,,1360.1040000021458,-11.782695211603595,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses 3 + 4 = 7 eggs per day.
+She sells the remaining eggs at the farmers' market, which is 16 - 7 = 9 eggs per day.
+She sells each egg for $2, so she makes 9 * $2 = $18 per day at the farmers' market.
+The answer is: 18",18.0,True,True
+fastdllm,verizon_lte_up,gsm8k_0000,int4,0.0,5.941498929336189,68.72764136642218,26.266581872012466,27.021045358851552,80,9.50864,1.7106649894714356,26.15345901111141,0.0,0.0,1.0,0.0,"{""int4"": 80}",0,,,,1194.78900000453,20.06947959897616,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast every morning.
+She bakes muffins with 4 eggs every day.
+So, the total number of eggs she uses for breakfast and muffins is 3 + 4 = 7 eggs.
+She sells the remainder at the farmers' market daily for $2 per fresh duck egg.
+So, the number of eggs she sells is 16 - 7 = 9 eggs.
+Therefore, she makes 9 * $2 = $18 every day at the farmers' market.
+The answer is: 18",18.0,True,False
+fastdllm,verizon_lte_up,gsm8k_0000,int8_delta,0.0,5.941498929336189,69.00415476411581,33.00933909090236,33.872619210742414,64,17.998784,1.428081060409546,32.90924614109099,0.0,0.0,0.0,1.0,"{""int8_delta"": 64}",0,,,,1502.0710000097752,29.48448584337916,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses 3 + 4 = 7 eggs per day.
+She sells the remaining eggs at the farmers' market, which is 16 - 7 = 9 eggs per day.
+She sells each egg for $2, so she makes 9 * $2 = $18 per day at the farmers' market.
+The answer is: 18",18.0,True,True
+fastdllm,verizon_lte_up,gsm8k_0000,auto,0.0,5.941498929336189,68.46998492255807,33.36485050898045,34.22398022515699,65,18.113551,1.4420281257629395,33.26122658699751,0.03076923076923077,0.9692307692307692,0.0,0.0,"{""bf16"": 2, ""int8"": 63}",0,int8,6.665651682010134,103.24699449688885,1532.9059999883175,45.044331331753256,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses 3 + 4 = 7 eggs per day.
+She sells the remaining eggs at the farmers' market, which is 16 - 7 = 9 eggs per day.
+She sells each egg for $2, so she makes 9 * $2 = $18 per day at the farmers' market.
+The answer is: 18",18.0,True,True
+fastdllm,verizon_lte_up,gsm8k_0000,auto_int4,0.0,5.941498929336189,68.20235680788755,23.647825377061963,24.187007337342948,61,10.443497,1.375997495651245,23.535691186785698,0.03278688524590164,0.0,0.9672131147540983,0.0,"{""bf16"": 2, ""int4"": 59}",0,int4,9.955870274525886,100.86633330221122,1092.4819999933243,40.97014018063169,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses 3 + 4 = 7 eggs per day.
+She sells the remainder of the eggs, which is 16 - 7 = 9 eggs per day.
+She sells each egg for $2, so she makes 9 * $2 = $18 per day at the farmers' market.
+The final answer: 18.",18.0,True,False
+fastdllm,verizon_lte_up,gsm8k_0000,auto_int4_gamma,0.0,5.941498929336189,68.05149558931589,21.552513481117785,22.088074203114957,47,9.615298,1.114502779006958,21.45115619758144,0.0425531914893617,0.0,0.9574468085106383,0.0,"{""bf16"": 2, ""int4"": 45}",38,int4,7.217661818322191,103.35531235356815,998.0049999952316,37.742671503722136,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses 3 + 4 = 7 eggs per day.
+She sells the remainder of the eggs, which is 16 - 7 = 9 eggs per day.
+She sells each egg for $2, so she makes 9 * $2 = $18 per day at the farmers' market.
+The final answer: 18.",18.0,True,False
+dllm_cache,step_100_10,gsm8k_0000,bf16,0.0,55.0,69.17182123288512,156.88659631321207,157.75005179364234,256,480.032992,7.658889448165893,156.81387189682573,1.0,0.0,0.0,0.0,"{""bf16"": 256}",0,,,,7372.942999988794,514.8787494776907,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast every morning, so she has 16 - 3 = 13 eggs left.
+She bakes muffins for her friends every day with 4 eggs, so she has 13 - 4 = 9 eggs left.
+She sells the remainder at the farmers' market daily for $2 per fresh duck egg, so she makes 9 * $2 = $18 every day at the farmers' market.
+The answer is: 18",18.0,True,True
+dllm_cache,step_100_10,gsm8k_0000,auto,0.0,55.0,68.6661577783525,108.91021536290646,109.66209847666323,256,242.3458,7.279430997848511,108.77745249308646,0.0078125,0.9921875,0.0,0.0,"{""bf16"": 2, ""int8"": 254}",0,int8,69.93048397796028,100.8372526906088,5028.621999979019,261.1451678152007,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast every morning, so she has 16 - 3 = 13 eggs left.
+She bakes muffins for her friends every day with 4 eggs, so she has 13 - 4 = 9 eggs left.
+She sells the remainder at the farmers' market daily for $2 per fresh duck egg, so she makes 9 * $2 = $18 every day at the farmers' market.
+The answer is: 18",18.0,True,True

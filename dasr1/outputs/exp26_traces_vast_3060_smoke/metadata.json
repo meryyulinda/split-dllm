@@ -1,0 +1,77 @@
+{
+  "experiment": "Exp26 Part B: final DASR framework, codec controller on uplink traces, real edge",
+  "cloud": "127.0.0.1:7000",
+  "split_layer_1based": 4,
+  "new_tokens": 256,
+  "plan": [
+    {
+      "backend": "fastdllm",
+      "trace": "step_100_10",
+      "n": 1,
+      "policies": [
+        "bf16",
+        "int8",
+        "int4",
+        "int8_delta",
+        "auto",
+        "auto_int4",
+        "auto_int4_gamma"
+      ]
+    },
+    {
+      "backend": "fastdllm",
+      "trace": "verizon_lte_up",
+      "n": 1,
+      "policies": [
+        "bf16",
+        "int8",
+        "int4",
+        "int8_delta",
+        "auto",
+        "auto_int4",
+        "auto_int4_gamma"
+      ]
+    },
+    {
+      "backend": "dllm_cache",
+      "trace": "step_100_10",
+      "n": 1,
+      "policies": [
+        "bf16",
+        "auto"
+      ]
+    }
+  ],
+  "traces": {
+    "step_100_10": {
+      "name": "step_100_10",
+      "csv": "/root/work/split-dllm/dasr1/outputs/exp26_traces_vast_3060_smoke/traces/step_100_10.csv",
+      "down_csv": "/root/work/split-dllm/dasr1/outputs/exp26_traces_vast_3060_smoke/traces/step_100_10.csv",
+      "period_s": 20.0,
+      "mean_mbps": 55.0,
+      "p10_mbps": 19.0,
+      "p90_mbps": 91.0
+    },
+    "verizon_lte_up": {
+      "name": "verizon_lte_up",
+      "csv": "/root/work/split-dllm/dasr1/outputs/exp18_controller_fastdllm_dream_gsm8k_t256/traces/verizon_lte_up.csv",
+      "down_csv": "/root/work/split-dllm/dasr1/outputs/exp18_controller_fastdllm_dream_gsm8k_t256/traces/verizon_lte_up_down.csv",
+      "period_s": 140.1,
+      "mean_mbps": 5.941498929336189,
+      "p10_mbps": 1.32,
+      "p90_mbps": 10.8
+    }
+  },
+  "trace_offset_step_s": 13.0,
+  "extra_delay_ms": 0.0,
+  "edge_slowdown": 1.0,
+  "dllm_refresh": "adaptive",
+  "controller": "dasr/controller.py EdgeCodecController (per_request, lam 0.10, warmup 2, net_share 0.5)",
+  "edge_gpu": "NVIDIA GeForce RTX 3060",
+  "edge_idle_w": 43.47424404958261,
+  "energy_mode": "counter",
+  "torch": "2.14.1+cu132",
+  "transformers": "4.46.2",
+  "python": "3.12.16",
+  "smoke": true
+}

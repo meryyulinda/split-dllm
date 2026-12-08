@@ -1,0 +1,19 @@
+Tue Dec  8 14:31:06 UTC 2026
+role=edge
+name, driver_version, memory.total [MiB], power.limit [W], pcie.link.gen.current, pcie.link.width.current, clocks.max.sm [MHz]
+NVIDIA GeForce RTX 3060, 615.71.09, 12288 MiB, 140.00 W, 1, 8, 2100 MHz
+torch 2.14.1+cu132 cuda 13.2 transformers 4.46.2
+CPU(s):                                  56
+Model name:                              Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+CPU(s) scaling MHz:                      80%
+               total        used        free      shared  buff/cache   available
+Mem:              62          19          22           0          21          43
+split-dllm 0010302b66a260fd6cf09f4c44da6954f93d5434
+dLLM-cache 17235bffc8c5b587a2dc6f7dc76fcd01eab76e3a
+Fast-dLLM a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b
+ls: cannot access '/root/.cache/huggingface/hub/models--Dream-org--Dream-v0-Instruct-7B/snapshots/': No such file or directory
+Dream snapshot 
+  "city": "La Grande",
+  "region": "Oregon",
+  "country": "US",
+  "org": "AS20055 Wholesail networks LLC",
