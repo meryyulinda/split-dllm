@@ -33,3 +33,21 @@ SMOKE=1 SKIP_IDLE_CHECK=1 bash experiments/run_exp19.sh > exp19_smoke.log 2>&1
 
 The question is whether plain INT4 reaches INT8-delta's bytes or lower without losing
 answers, and what INT8 without delta costs in accuracy compared with INT8 delta.
+
+## Clean rerun on rented GPUs (December 2026)
+The lab run shared its cloud GPU with another job (03:20-08:32, `gpu_pmon_exp19.log`), so its
+latencies were derived from clean runs of the same computation (`exp19_clean_latency.py`) and
+its energy was not reported. `run_vast_exp19.sh` reruns the GSM8K workloads (Dream and LLaDA,
+both backends) on a rented 2x A6000 machine, with the bf16 references S0, C2, F0 and K2 on the
+same GPUs, and logs every GPU process (`gpu_pmon_exp19_vast.log`).
+```
+# rented machine, home directory
+curl -O https://raw.githubusercontent.com/meryyulinda/split-dllm/main/dasr1/experiments/setup_vast_exp19.sh
+bash setup_vast_exp19.sh 2>&1 | tee setup.log
+cd ~/work/split-dllm/dasr1
+SMOKE=1 bash experiments/run_vast_exp19.sh > vast_exp19_smoke.log 2>&1
+nohup bash experiments/run_vast_exp19.sh > vast_exp19.log 2>&1 &
+# lab server, dasr1/: copies the outputs back and destroys the instance
+PORT=<ssh port> ADDR=<ip> ID=<instance id> nohup bash experiments/vast_exp19_finish.sh > vast_exp19_finish.log 2>&1 &
+```
+Outputs: `outputs/exp1[13]_*_baselines_vast/`.
