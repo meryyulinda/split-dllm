@@ -18,7 +18,7 @@ the lab cloud:
 - **Backend selector:** Fast-dLLM for greedy requests; dLLM-Cache when the request samples
   (temperature > 0) or needs the model's official decoding.
 - **dLLM-Cache refresh:** the adaptive rule by default (`Request.refresh="adaptive"`).
-- **Codec controller** (`dasr/controller.py`): bf16 for the first two steps. After that, the
+- **Codec controller** (`dasr_framework/controller.py`): bf16 for the first two steps. After that, the
   allowed quantizer with the shortest predicted step: plain INT8, or INT4 only with
   `allow_int4`. It is used for the rest of the request if it shortens the bf16 step by more
   than 10%.
@@ -92,7 +92,7 @@ Fast-dLLM, 10 GSM8K questions per trace:
 5. **Afterwards:** stop the cloud and the tunnel on the lab, then push
    `outputs/exp26_traces_vast_3060/` and `outputs/dasr_smoke_exp26_vast_3060/`.
    ```
-   pkill -f "dasr.cloud --split 4 --port 7000"; pkill -f "R 7000:127.0.0.1:7000"
+   pkill -f "dasr_framework.cloud --split 4 --port 7000"; pkill -f "R 7000:127.0.0.1:7000"
    ```
 
 If the tunnel drops, re-open it and run the same edge command again. Part B resumes from

@@ -5,7 +5,7 @@
 #   nohup bash experiments/run_dasr_smoke.sh > dasr_smoke.log 2>&1 &         # ~15-25 min
 #   GPU=2 ...                the GPU to use (default 2)
 #   SKIP_IDLE_CHECK=1 ...    start at once
-# It starts the cloud server (dasr/cloud.py: both backends, split after layer 4, port 7000),
+# It starts the cloud server (dasr_framework/cloud.py: both backends, split after layer 4, port 7000),
 # a slow emulated link to it (src/net_relay.py --duplex: 10 Mbit/s, 20 ms, port 7001), and
 # experiments/dasr_smoke.py, then stops them. Result: outputs/dasr_smoke/report.json
 set -uo pipefail
@@ -25,7 +25,7 @@ if [ "${SKIP_IDLE_CHECK:-0}" != "1" ]; then
     sleep "$WAIT_SECONDS"
   done
 fi
-CUDA_VISIBLE_DEVICES=$GPU python -m dasr.cloud --split 4 --port 7000 > dasr_cloud_smoke.log 2>&1 &
+CUDA_VISIBLE_DEVICES=$GPU PYTHONPATH=..${PYTHONPATH:+:$PYTHONPATH} python -m dasr_framework.cloud --split 4 --port 7000 > dasr_cloud_smoke.log 2>&1 &
 CLOUD=$!
 python -m src.net_relay --duplex --listen 127.0.0.1:7001 --target 127.0.0.1:7000 --mbps 10 --delay-ms 10 \
   > dasr_relay_smoke.log 2>&1 &

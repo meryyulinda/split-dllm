@@ -9,7 +9,7 @@
 # then, once it prints "listening", open the tunnel (port/address from Vast's Connect button):
 #   nohup ssh -i ~/.ssh/id_ed25519_meryvast -p <PORT> root@<ADDRESS> -N -o ServerAliveInterval=30 \
 #     -o ExitOnForwardFailure=yes -R 7000:127.0.0.1:7000 > exp26_tunnel.log 2>&1 &
-# Stop afterwards:  pkill -f "dasr.cloud --split 4 --port 7000"; pkill -f "R 7000:127.0.0.1:7000"
+# Stop afterwards:  pkill -f "dasr_framework.cloud --split 4 --port 7000"; pkill -f "R 7000:127.0.0.1:7000"
 set -uo pipefail
 export CUDA_DEVICE_ORDER=PCI_BUS_ID
 GPU="${GPU:-1}"
@@ -34,4 +34,4 @@ nvidia-smi pmon -i "$GPU" -s um -d 5 -o T > gpu_pmon_exp26.log 2>&1 &
 PMON=$!
 trap 'kill $PMON 2>/dev/null' EXIT
 echo "$(date '+%F %T') starting the DASR cloud server on GPU $GPU (port 7000, 127.0.0.1 only)"
-CUDA_VISIBLE_DEVICES=$GPU python -m dasr.cloud --split 4 --port 7000
+CUDA_VISIBLE_DEVICES=$GPU PYTHONPATH=..${PYTHONPATH:+:$PYTHONPATH} python -m dasr_framework.cloud --split 4 --port 7000

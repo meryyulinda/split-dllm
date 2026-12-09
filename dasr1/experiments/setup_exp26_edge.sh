@@ -14,8 +14,9 @@ pip install -q "transformers==4.46.2" accelerate sentencepiece pandas safetensor
 cd split-dllm/dasr1
 # load both edge halves once (downloads only the shards they need) and check the GPU
 python - <<'PY'
-import torch
-from dasr.edge import DASREdge
+import sys, torch
+sys.path.insert(0, "..")                       # split-dllm/ (dasr_framework)
+from dasr_framework.edge import DASREdge
 e = DASREdge("127.0.0.1:1", split=4)          # loads; does not connect
 print("edge halves loaded on", torch.cuda.get_device_name(0),
       f"{torch.cuda.memory_allocated(0) / 2**30:.1f} GiB")

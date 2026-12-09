@@ -39,7 +39,7 @@ Wire format (little endian):
          + token ids (uint32)                                      cloud -> edge
          raw: the INT8-delta codec must send a bf16 anchor; cloud_ms: the cloud's time
          for the previous step (layers + sampler), from which the edge estimates the
-         link (DASR framework, dasr/controller.py)
+         link (DASR framework, dasr_framework/controller.py)
   ROWS   <fBIIB2x> edge_ms, codec, rows, d, gamma_low (16 B) + payload      edge -> cloud
          codec 1 bf16 rows | 0 INT8 deltas + fp16 scales | 2 INT8 + fp16 scale per row |
          3 INT4 (two per byte, low nibble first) + fp16 scale per 128 values;
@@ -78,6 +78,17 @@ ENCODINGS = {"bf16", "int8_delta", "int8", "int4", "auto"}   # "auto": the edge 
 
 
 # --------------------------------------------------------------------------- framing
+
+def _framework_codecs():
+    """The plain INT8 / INT4 codecs of the DASR framework (split-dllm/dasr_framework)."""
+    import sys
+    from pathlib import Path
+    repo = str(Path(__file__).resolve().parents[2])
+    if repo not in sys.path:
+        sys.path.insert(0, repo)
+    import dasr_framework.codecs as codecs
+    return codecs
+
 def _recv_exact(sock, n):
     buf = bytearray(n)
     view, got = memoryview(buf), 0
@@ -400,7 +411,7 @@ class RemoteLink:
             rows = torch.frombuffer(body, dtype=torch.bfloat16, count=r * d, offset=off)
             return rows.view(1, r, d).to(self.device)
         if codec in (CODEC_INT8, CODEC_INT4):
-            from dasr.codecs import decode_plain
+            decode_plain = _framework_codecs().decode_plain
             return decode_plain(body, off, codec == CODEC_INT4, r, d, self.device)
         q = torch.frombuffer(body, dtype=torch.int8, count=r * d, offset=off).view(1, r, d)
         s = torch.frombuffer(body, dtype=torch.float16, count=r, offset=off + r * d).view(1, r, 1)
@@ -513,7 +524,7 @@ class EdgeRunner:
                 recorded rows, as an edge device of its own would; the cloud's requests
                 must match the recording step by step.
         controller  with cfg["encoding"] == "auto": chooses the codec (and the lower-gamma
-                flag) at every step from the link it measures (dasr.controller); otherwise
+                flag) at every step from the link it measures (dasr_framework.controller); otherwise
                 cfg["encoding"] is used throughout (bf16, int8_delta, int8, int4)."""
         torch = self.torch
         backend = cfg["backend"]
@@ -608,7 +619,7 @@ class EdgeRunner:
             glow = ctl.gamma_flag() if ctl is not None else 0
         state["codecs"][enc] = state["codecs"].get(enc, 0) + 1
         if enc in ("int8", "int4"):
-            from dasr.codecs import encode_plain
+            encode_plain = _framework_codecs().encode_plain
             payload = encode_plain(rows, enc == "int4")
             codec = CODEC_INT4 if enc == "int4" else CODEC_INT8
         elif enc == "bf16" or f["raw"]:

@@ -1,4 +1,4 @@
-"""Smoke test of the DASR framework (dasr/cloud.py + dasr/edge.py), with checks against
+"""Smoke test of the DASR framework (dasr_framework/cloud.py + dasr_framework/edge.py), with checks against
 earlier experiments. Started by experiments/run_dasr_smoke.sh, which starts the cloud
 server and a slow emulated link first.
 
@@ -36,10 +36,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE.parents[1]))    # split-dllm/ (dasr_framework)
 
 import pandas as pd  # noqa: E402
 
-from dasr.edge import DASREdge, Request, select_backend  # noqa: E402
+from dasr_framework.edge import DASREdge, Request, select_backend  # noqa: E402
 from exp10d_gsm8k_refresh import load_cases  # noqa: E402
 
 ROOT = HERE.parent

@@ -2,15 +2,15 @@
 with a real edge GPU (rented RTX 3060) talking to the lab cloud over the Internet.
 
 Run on the EDGE machine from dasr1/ (see run_exp26_edge.sh and EXP26_NOTES.md), with the
-DASR cloud server (python -m dasr.cloud, both backends, split after layer 4) reachable at
+DASR cloud server (python -m dasr_framework.cloud, both backends, split after layer 4) reachable at
 --cloud through the reverse SSH tunnel:
   python experiments/exp26_controller_traces.py --cloud 127.0.0.1:7000 [--smoke]
 
 What it replaces: Exp18 (Table 5) ran an earlier controller inside one process, with an
 A6000 emulating a 3x slower edge, INT8 deltas as the only quantizer and a fixed 20 ms RTT.
-Here every answer goes through the framework itself (dasr/edge.py -> dasr/cloud.py):
+Here every answer goes through the framework itself (dasr_framework/edge.py -> dasr_framework/cloud.py):
   * the edge is a real GPU (no slowdown emulation, --slowdown 1);
-  * the codec controller is dasr/controller.py: plain INT8, INT4 only if the application
+  * the codec controller is dasr_framework/controller.py: plain INT8, INT4 only if the application
     allows it (allow_int4), chosen once per request after two packets when it shortens the
     bf16 step by more than 10%;
   * the round trip is the real Internet path (plus --extra-delay-ms, default 0);
@@ -23,7 +23,7 @@ recorded uplink; campus Wi-Fi), tmobile_lte_up and verizon_lte_up (Mahimahi LTE 
 converted by Exp18). Question i starts at offset (13 s * i) mod period, the same for every
 policy of that question.
 
-Policies (Request fields of dasr/edge.py):
+Policies (Request fields of dasr_framework/edge.py):
   bf16             exact tier, reference for "same as bf16"
   int8, int4       plain quantizers at every step
   int8_delta       INT8 deltas (the codec of the old Table 5), for continuity
@@ -60,6 +60,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT.parent))    # split-dllm/ (dasr_framework)
 
 import pandas as pd  # noqa: E402
 
@@ -249,7 +250,7 @@ def main(argv=None):
 
     import torch
     import transformers
-    from dasr.edge import DASREdge, Request
+    from dasr_framework.edge import DASREdge, Request
     from exp10d_gsm8k_refresh import gsm8k_score, load_cases
 
     plan = []   # (backend, trace, n, policies)
@@ -369,7 +370,7 @@ def main(argv=None):
         "plan": [{"backend": b, "trace": t, "n": n, "policies": p} for b, t, n, p in plan],
         "traces": traces, "trace_offset_step_s": OFFSET_STEP_S,
         "extra_delay_ms": a.extra_delay_ms, "edge_slowdown": a.slowdown,
-        "dllm_refresh": a.refresh, "controller": "dasr/controller.py EdgeCodecController "
+        "dllm_refresh": a.refresh, "controller": "dasr_framework/controller.py EdgeCodecController "
         "(per_request, lam 0.10, warmup 2, net_share 0.5)",
         "edge_gpu": torch.cuda.get_device_name(0), "edge_idle_w": idle_w,
         "energy_mode": energy.mode, "torch": torch.__version__,
