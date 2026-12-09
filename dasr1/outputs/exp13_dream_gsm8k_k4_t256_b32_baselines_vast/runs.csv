@@ -1,0 +1,709 @@
+variant,case_id,task,prompt_tokens,cache,decode,threshold,encoding,gold_answer,text,extracted,ok,same_as_ref,same_as_cache_ref,n_steps,tokens_per_step,block_start_steps,edge_ms,encode_ms,cloud_ms,sample_ms,up_mb,full_mb,down_kb,mean_rows_sent,block_start_mb,rows_reused,wall_s,edge_peak_gib,cloud_peak_gib,ref_ok,cache_ref_ok
+F0_nocache_fixed,gsm8k_0000,math,99,none,fixed,,bf16,18,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast every morning, so she has 16 - 3 = 13 eggs left.
+She bakes muffins for her friends every day with 4 eggs, so she has 13 - 4 = 9 eggs left.
+She sells the remainder at the farmers' market daily for $2 per fresh duck egg, so she makes 9 * $2 = $18 per day.
+The answer is: 18.",18.0,True,True,False,256,1.0,256,2727.1968307495117,0.658432012423873,14243.840362548828,706.2370902299881,651.431936,651.42784,3.584,355.0,651.431936,0,17.852008695015684,2.813143253326416,11.779061317443848,True,True
+K2_dual_thr0.9,gsm8k_0000,math,99,dual,threshold,0.9,bf16,18,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses 3 + 4 = 7 eggs per day.
+She sells the remaining eggs at the farmers' market, which is 16 - 7 = 9 eggs per day.
+She sells each egg for $2, so she makes 9 * $2 = $18 per day at the farmers' market.
+The answer is: 18",18.0,True,False,True,63,4.063492063492063,8,509.8385920524597,0.21504000411368906,2689.1964988708496,58.56889593601227,32.973808,160.31232,2.04,73.01587301587301,20.357248,0,3.2834280501119792,2.8185606002807617,11.720075607299805,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0000,math,99,dual,threshold,0.9,int8_abs,18,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses 3 + 4 = 7 eggs per day.
+She sells the remaining eggs at the farmers' market, which is 16 - 7 = 9 eggs per day.
+She sells each egg for $2, so she makes 9 * $2 = $18 per day at the farmers' market.
+The answer is: 18",18.0,True,False,True,66,3.878787878787879,8,532.834942817688,30.741504289209843,2839.90238571167,62.1150079369545,16.840912,167.94624,2.064,71.15151515151516,10.184368,0,3.4904626708012074,2.8185606002807617,11.720075607299805,True,True
+K5_dual_thr0.9_int4,gsm8k_0000,math,99,dual,threshold,0.9,int4_group,18,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast every morning.
+She bakes muffins with 4 eggs every day.
+So, the total number of eggs she uses for breakfast and muffins is 3 + 4 = 7 eggs.
+She sells the remainder at the farmers' market daily for $2 per fresh duck egg.
+So, the number of eggs she sells is 16 - 7 = 9 eggs.
+Therefore, she makes 9 * $2 = $18 every day at the farmers' market.
+The answer is: 18",18.0,True,False,False,79,3.240506329113924,8,642.8648629188538,6.542335920035839,3419.5642433166504,72.99414432048798,9.44824,201.02656,2.168,64.70886075949367,5.248448,0,4.171220629941672,2.8185606002807617,11.720075607299805,True,True
+F0_nocache_fixed,gsm8k_0001,math,60,none,fixed,,bf16,3,"The robe takes 2 bolts of blue fiber.
+It also takes half that much white fiber, so it takes 2/2 = 1 bolt of white fiber.
+In total, the robe takes 2 + 1 = 3 bolts.
+The answer is: 3.",3.0,True,True,False,256,1.0,256,2440.984899520874,0.6543360128998756,13451.035331726074,429.06847965717316,579.866624,579.862528,3.584,316.0,579.866624,0,16.469094415893778,2.808213710784912,11.745901107788086,True,True
+K2_dual_thr0.9,gsm8k_0001,math,60,dual,threshold,0.9,bf16,3,"The robe takes 2 bolts of blue fiber.
+It also takes half that much white fiber, which is 2/2 = 1 bolt of white fiber.
+In total, the robe takes 2 + 1 = 3 bolts.
+The answer is: 3.",3.0,True,False,True,50,5.12,8,430.9707860946655,0.12390400213189423,2240.895278930664,52.20307183265686,27.755296,113.2544,1.936,77.44,18.120832,0,2.7471532579511404,2.8130359649658203,11.694391250610352,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0001,math,60,dual,threshold,0.9,int8_abs,3,"The robe takes 2 bolts of blue fiber.
+The robe takes half that much white fiber, so it takes 2/2 = 1 bolt of white fiber.
+In total, the robe takes 2 + 1 = 3 bolts.
+The answer is: 3.",3.0,True,False,False,46,5.565217391304348,8,374.73644828796387,2.9030400067567825,1989.940284729004,44.15673625469208,13.42672,104.194048,1.904,81.3913043478261,9.065536,0,2.4297181381843984,2.8130359649658203,11.694391250610352,True,True
+K5_dual_thr0.9_int4,gsm8k_0001,math,60,dual,threshold,0.9,int4_group,3,"The robe takes 2 bolts of blue fiber.
+The robe takes half that much white fiber, so it takes 2/2 = 1 bolt of white fiber.
+In total, the robe takes 2 + 1 = 3 bolts.
+The answer is: 3.",3.0,True,False,False,44,5.818181818181818,8,365.85478591918945,2.7033599503338337,1957.3860321044922,42.588415801525116,6.801344,99.663872,1.888,83.63636363636364,4.671872,0,2.3868421351071447,2.8130359649658203,11.694391250610352,True,True
+F0_nocache_fixed,gsm8k_0002,math,91,none,fixed,,bf16,70000,"The total cost of the house is $80,000 + $50,000 = $130,000.
+The increased value of the house is $130,000 * 1.5 * $130,000 = $195,000.
+The profit Josh made is $195,000 - $130,000 = $65,000.
+The answer is: 65000.",65000.0,False,True,False,256,1.0,256,2496.310429573059,0.655360012780875,13950.354675292969,439.9696012735367,636.751872,636.747776,3.584,347.0,636.751872,0,17.04272485198453,2.8121323585510254,11.772259712219238,False,False
+K2_dual_thr0.9,gsm8k_0002,math,91,dual,threshold,0.9,bf16,70000,"The total cost of the house is $80,000 + $50,000 = $130,000.
+The increased value of the house is $130,000 * 150% = $195,000.
+The profit is $195,000 - $130,000 = $65,000.
+#### 65000
+The answer is: 65000",65000.0,False,False,True,50,5.12,8,423.74799966812134,0.21504000225104392,2260.471179962158,57.99574393033981,29.53296,124.3648,1.936,82.4,19.898496,0,2.766081904992461,2.817427635192871,11.714807510375977,False,False
+K4_dual_thr0.9_int8abs,gsm8k_0002,math,91,dual,threshold,0.9,int8_abs,70000,"The total cost of the house is $80,000 + $50,000 = $130,000.
+The increased value of the house is $130,000 * 150% = $195,000.
+The profit is $195,000 - $130,000 = $65,000.
+#### 65000
+The answer is: 65000",65000.0,False,False,True,46,5.565217391304348,8,612.925313949585,21.278720140457153,2775.237575531006,84.2532479763031,14.316048,114.415616,1.904,86.78260869565217,9.954864,0,3.53330620797351,2.817427635192871,11.714807510375977,False,False
+K5_dual_thr0.9_int4,gsm8k_0002,math,91,dual,threshold,0.9,int4_group,70000,"The total cost of the house is $80,000 + $50,000 = $130,000.
+The increased value of the house is $130,000 * 150% = $195,000.
+The profit is $195,000 - $130,000 = $65,000.
+#### 65000
+The answer is: 65000",65000.0,False,False,True,51,5.019607843137255,8,737.5854072570801,27.03769627958536,3435.2534217834473,90.89804816246033,7.673712,126.852096,1.944,81.41176470588235,5.130176,0,4.3314689819235355,2.817427635192871,11.714807510375977,False,False
+F0_nocache_fixed,gsm8k_0003,math,69,none,fixed,,bf16,540,"James runs 3 sprints 3 times a week, so he runs 3 * 3 = 9 sprints a week.
+Each sprint is 60 meters, so he runs 9 * 60 = 540 meters a week.
+#### 540
+The answer is: 540",540.0,True,True,False,256,1.0,256,3080.485026359558,0.739328017225489,14731.645309448242,906.653117775917,596.381696,596.3776,3.584,325.0,596.381696,0,18.90542072081007,2.810006618499756,11.753555297851562,True,True
+K2_dual_thr0.9,gsm8k_0003,math,69,dual,threshold,0.9,bf16,540,"James runs 3 sprints 3 times a week, so he runs 3 * 3 = 9 sprints per week.
+Each sprint is 60 meters, so he runs 9 * 60 = 540 meters per week.
+#### 540
+The answer is: 540",540.0,True,False,True,42,6.095238095238095,8,338.26413011550903,0.10547200194559991,1806.0268516540527,40.85142385959625,26.436256,97.8432,1.872,87.80952380952381,18.636928,0,2.2038362578023225,2.814311981201172,11.70032024383545,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0003,math,69,dual,threshold,0.9,int8_abs,540,"James runs 3 sprints 3 times a week, so he runs 3 * 3 = 9 sprints per week.
+Each sprint is 60 meters, so he runs 9 * 60 = 540 meters per week.
+#### 540
+The answer is: 540",540.0,True,False,True,42,6.095238095238095,8,343.55203104019165,2.627584010362625,1834.275966644287,41.207904040813446,13.22584,97.8432,1.872,87.80952380952381,9.323728,0,2.2387362408917397,2.814311981201172,11.70032024383545,True,True
+K5_dual_thr0.9_int4,gsm8k_0003,math,69,dual,threshold,0.9,int4_group,540,"James runs 3 sprints 3 times a week, so he runs 3 * 3 = 9 sprints per week.
+Each sprint is 60 meters, so he runs 9 * 60 = 540 meters per week.
+#### 540
+The answer is: 540",540.0,True,False,True,42,6.095238095238095,8,343.05961513519287,2.4360959753394127,1833.3474197387695,42.56995177268982,6.816096,97.8432,1.872,87.80952380952381,4.804928,0,2.238211765186861,2.814311981201172,11.70032024383545,True,True
+F0_nocache_fixed,gsm8k_0004,math,145,none,fixed,,bf16,20,"Wendi feeds each of her chickens 3 cups of feed per day, so she feeds a total of 3 * 20 = 60 cups of feed per day.
+In the morning, she gives 15 cups of feed, and in the afternoon, she gives 25 cups of feed, so she has given a total of 15 + 25 = 40 cups of feed so far.
+Therefore, she needs to give 60 - 40 = 20 cups of feed in the final meal of the day.
+The answer is: 20.",20.0,True,True,False,256,1.0,256,3224.2070779800415,0.663552014157176,19130.149841308594,460.93923127651215,735.842304,735.838208,3.584,401.0,735.842304,0,22.98862099996768,2.819479465484619,11.818172454833984,True,True
+K2_dual_thr0.9,gsm8k_0004,math,145,dual,threshold,0.9,bf16,20,"Wendi feeds each of her chickens 3 cups of feed per day, so she needs a total of 3 * 20 = 60 cups of feed per day.
+In the morning, she gives her chickens 15 cups of feed.
+In the afternoon, she gives her chickens 25 cups of feed.
+So far, she has given her chickens 15 + 25 = 40 cups of feed.
+Therefore, she needs to give her chickens 60 - 40 = 20 cups of feed in the final meal of the day.
+The answer is: 20",20.0,True,False,True,72,3.5555555555555554,8,585.6966729164124,0.18739200406707823,3186.0847969055176,65.04358392953873,37.67616,206.954496,2.112,73.0,22.995072,0,3.8646145530510694,2.82559871673584,11.75036907196045,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0004,math,145,dual,threshold,0.9,int8_abs,20,"Wendi feeds each chicken 3 cups of feed per day, so she needs a total of 3 * 20 = 60 cups of feed per day.
+In the morning, she gives her chickens 15 cups of feed, and in the afternoon, she gives them 25 cups of feed.
+So far, she has given her chickens 15 + 25 = 40 cups of feed.
+Therefore, she needs to give her chickens 60 - 40 = 20 cups of feed in the final meal of the day.
+The answer is: 20",20.0,True,False,False,70,3.657142857142857,8,587.2832956314087,5.019648022949696,3182.0079078674316,66.25811177492142,18.619632,201.20576,2.096,74.17142857142858,11.504016,0,3.86813970701769,2.82559871673584,11.75036907196045,True,True
+K5_dual_thr0.9_int4,gsm8k_0004,math,145,dual,threshold,0.9,int4_group,20,"Wendi feeds each of her chickens 3 cups of feed per day, so the total amount of feed she needs to give her flock is 3 cups x 20 chickens = 60 cups.
+In the morning, she gives her chickens 15 cups of feed.
+In the afternoon, she gives her chickens another 25 cups of feed.
+So far, she has given her chickens a total of 15 cups + 25 cups = 40 cups of feed.
+To find out how many cups of feed she needs to give her chickens in the final meal, we subtract the amount she has already given from the total amount she needs to give: 60 cups - 40 cups = 20 cups.
+Therefore, Wendi needs to give her chickens 20 cups of feed in the final meal of the day.
+The answer is: 20",20.0,True,False,False,96,2.6666666666666665,8,786.1670379638672,5.30022394284606,4263.796558380127,87.38844799995422,11.133888,275.939328,2.304,62.75,5.928512,0,5.177276842994615,2.82559871673584,11.75036907196045,True,True
+F0_nocache_fixed,gsm8k_0005,math,90,none,fixed,,bf16,64,"Kylar wants to buy 16 glasses, so he needs to pay for 16 glasses.
+The cost of the first glass is $5.
+The cost of the second glass is 60% of $5, which is $5 * 0.6 = $3.
+The cost of the third glass is $5.
+The cost of the fourth glass is 60% of $5, which is $5 * 0.6 = $3.
+The cost of the fifth glass is $5.
+The cost of the sixth glass is 60% of $5, which is $5 * 0.6 = $3.
+The cost of the seventh glass is $5.
+The cost of the eighth glass is 60% of $5, which is $5 * 0.6 = $3.
+The cost of the ninth glass is $5.
+The cost of the tenth glass is 60% of $5, which is $5 * 0.6 = $3.
+The cost of the eleventh glass is $5.
+The cost of the twelfth glass is 60% of $5, which is $5 * 0.6 = $3.
+The cost of",3.0,False,True,False,256,1.0,256,2510.694249153137,0.6625280121807009,13968.682403564453,452.56899189949036,634.916864,634.912768,3.584,346.0,634.916864,0,17.089464518940076,2.8120055198669434,11.771409034729004,False,True
+K2_dual_thr0.9,gsm8k_0005,math,90,dual,threshold,0.9,bf16,64,"First, let's calculate the cost of the first 8 glasses, which are sold at the regular price of $5 each. So, the cost of the first 8 glasses is 8 * $5 = $40.
+Next, let's calculate the cost of the remaining 8 glasses, which are sold at a discount of 60% of the regular price. So, the cost of each of the remaining 8 glasses is 60% of $5, which is 0.6 * $5 = $3. Therefore, the cost of the remaining 8 glasses is 8 * $3 = $24.
+Finally, let's add the cost of the first 8 glasses and the cost of the remaining 8 glasses to find the total cost. So, the total cost is $40 + $24 = $64.
+Therefore, Kylar needs to pay $64 for the 16 glasses.
+The answer is: 64",64.0,True,False,True,112,2.2857142857142856,8,1438.5051832199097,1.6353280099574476,7035.724369049072,176.41020780801773,43.69792,277.774336,2.432,54.42857142857143,19.841152,0,8.727706334087998,2.8172855377197266,11.71414852142334,False,True
+K4_dual_thr0.9_int8abs,gsm8k_0005,math,90,dual,threshold,0.9,int8_abs,64,"First, let's calculate the cost of the first 8 glasses, which are sold at the regular price of $5 each. So, the cost of the first 8 glasses is 8 * $5 = $40.
+Next, let's calculate the cost of the remaining 8 glasses, which are sold at a discount of 60% of the regular price. So, the cost of each of these glasses is 60% of $5, which is 0.6 * $5 = $3. Therefore, the cost of the remaining 8 glasses is 8 * $3 = $24.
+Finally, let's add the cost of the first 8 glasses and the cost of the remaining 8 glasses to find the total cost. So, the total cost is $40 + $24 = $64.
+Therefore, Kylar needs to pay $64 for the 16 glasses.
+The answer is: 64",64.0,True,False,False,109,2.3486238532110093,8,1000.2162895202637,20.334592152386904,5216.685634613037,120.03484815359116,21.517744,270.333952,2.408,55.04587155963303,9.926176,0,6.406839970033616,2.8172855377197266,11.71414852142334,False,True
+K5_dual_thr0.9_int4,gsm8k_0005,math,90,dual,threshold,0.9,int4_group,64,"The first glass costs $5, and the second glass costs 60% of the price, which is $5 * 0.6 = $3.
+The third glass costs $5, and the fourth glass costs $3.
+The fifth glass costs $5, and the sixth glass costs $3.
+The seventh glass costs $5, and the eighth glass costs $3.
+The ninth glass costs $5, and the tenth glass costs $3.
+The eleventh glass costs $5, and the twelfth glass costs $3.
+The fourteenth glass costs $5, and the fourteenth glass costs $3.
+The fifteenth glass costs $5, and the sixteenth glass costs $3.
+The total cost of the glasses is 8 * $5 + 8 * $3 = $40 + $24 = $64.
+Therefore, Kylar needs to pay $64 for the glasses.
+The answer is: 64",64.0,True,False,False,91,2.8131868131868134,8,721.841151714325,4.885503977537155,3856.8145179748535,80.91740792989731,10.025008,225.691648,2.264,59.604395604395606,5.115392,0,4.698078508023173,2.8172855377197266,11.71414852142334,False,True
+F0_nocache_fixed,gsm8k_0006,math,76,none,fixed,,bf16,260,"Charleston has 4 times as many sheep as Seattle, so Charleston has 4 * 20 = 80 sheep.
+Toulouse has twice as many sheep as Charleston, so Toulouse has 2 * 80 = 160 sheep.
+Together, Toulouse, Charleston, and Seattle have 20 + 80 + 160 = 260 sheep.
+The answer is: 260",260.0,True,True,False,256,1.0,256,2421.24028301239,0.6420480108354241,13716.40157699585,394.6121597290039,609.226752,609.222656,3.584,332.0,609.226752,0,16.681925126118585,2.810610294342041,11.759506225585938,True,True
+K2_dual_thr0.9,gsm8k_0006,math,76,dual,threshold,0.9,bf16,260,"If Seattle has 20 sheep, and Charleston has 4 times as many sheep as Seattle, then Charleston has 4 * 20 = 80 sheep.
+Toulouse has twice as many sheep as Charleston, so Toulouse has 2 * 80 = 160 sheep.
+Therefore, Toulouse, Charleston, and Seattle have 20 + 80 + 160 = 260 sheep together.
+The answer is: 260",260.0,True,False,True,49,5.224489795918367,8,388.30643367767334,0.12902400293387473,2082.220413208008,43.56694406270981,28.443408,116.609024,1.928,80.9795918367347,19.038336,0,2.534638545010239,2.815302848815918,11.70492935180664,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0006,math,76,dual,threshold,0.9,int8_abs,260,"If Seattle has 20 sheep, and Charleston has 4 times as many sheep as Seattle, then Charleston has 4 * 20 = 80 sheep.
+Toulouse has twice as many sheep as Charleston, so Toulouse has 2 * 80 = 160 sheep.
+Therefore, Toulouse, Charleston, and Seattle have 20 + 80 + 160 = 260 sheep together.
+The answer is: 260",260.0,True,False,True,49,5.224489795918367,8,390.00288248062134,2.7422720193862915,2101.538505554199,45.75487977266312,14.230032,116.609024,1.928,80.9795918367347,9.524544,0,2.558168362127617,2.815302848815918,11.70492935180664,True,True
+K5_dual_thr0.9_int4,gsm8k_0006,math,76,dual,threshold,0.9,int4_group,260,"If Seattle has 20 sheep, and Charleston has 4 times as many sheep as Seattle, then Charleston has 4 * 20 = 80 sheep.
+Toulouse has twice as many sheep as Charleston, so Toulouse has 2 * 80 = 160 sheep.
+Therefore, Toulouse, Charleston, and Seattle have 20 + 80 + 160 = 260 sheep together.
+The answer is: 260",260.0,True,False,True,51,5.019607843137255,8,409.36895990371704,3.0300159603357315,2203.216541290283,47.58044809103012,7.451952,121.368576,1.944,79.05882352941177,4.908416,0,2.6825039468239993,2.815302848815918,11.70492935180664,True,True
+F0_nocache_fixed,gsm8k_0007,math,104,none,fixed,,bf16,160,"Carla can download 2 GB/minute, so she can download 200 GB / 2 GB/minute = 100 minutes to download the file.
+40% of the way through the download, Carla has downloaded 40% * 200 GB = 80 GB.
+So it took Carla 80 GB / 2 GB/minute = 40 minutes to download 80 GB.
+After the restart, Carla has to download 200 GB - 80 GB = 120 GB.
+So it takes Carla 120 GB / 2 GB/minute = 60 minutes to download the remaining 80 GB.
+Carla has to wait 20 minutes for the restart to finish.
+So in total, it takes Carla 40 minutes + 60 minutes + 20 minutes = 120 minutes to download the file.
+The answer is: 120.",120.0,False,True,False,256,1.0,256,2541.9756088256836,0.6615040132310241,14230.519561767578,441.6149126291275,660.606976,660.60288,3.584,360.0,660.606976,0,17.373675127048045,2.8157124519348145,11.78331184387207,False,False
+K2_dual_thr0.9,gsm8k_0007,math,104,dual,threshold,0.9,bf16,160,"Carla can download 2 GB/minute, so she can download 200 GB / 2 GB/minute = 100 minutes.
+40% of the way through the download is 40% * 100 minutes = 40 minutes.
+So Carla downloads 40 minutes * 2 GB/minute = 80 GB before the restart.
+She still has 200 GB - 80 GB = 120 GB left to download.
+So it takes her 120 GB / 2 GB/minute = 60 minutes to download the remaining 120 GB.
+Then it takes her 20 minutes to restart the download.
+So it takes her 60 minutes + 20 minutes = 80 minutes to download the remaining 120 GB.
+Therefore, it takes her 80 minutes + 40 minutes = 120 minutes to download the file.
+The answer is: 120",120.0,False,False,True,142,1.8028169014084507,8,1139.625886440277,0.3594240068923682,6116.632556915283,124.75529617071152,51.382496,366.42816,2.672,50.478873239436616,20.643968,0,7.430186617886648,2.8212060928344727,11.723367691040039,False,False
+K4_dual_thr0.9_int8abs,gsm8k_0007,math,104,dual,threshold,0.9,int8_abs,160,"Carla can download 2 GB/minute, so she can download 200 GB / 2 GB/minute = 100 minutes.
+40% of the way through the download is 40% * 100 minutes = 40 minutes.
+So Carla downloads 40 minutes * 2 GB/minute = 80 GB before the restart.
+She still has 200 GB - 80 GB = 120 GB left to download.
+It takes her 120 GB / 2 GB/minute = 60 minutes to download the remaining file.
+The restart takes 20 minutes, so the total time is 40 minutes + 60 minutes + 20 minutes = 120 minutes.
+The answer is: 120",120.0,False,False,False,124,2.064516129032258,8,1227.5324845314026,30.19571216776967,6278.307521820068,144.72275120019913,23.640896,319.97952,2.528,53.16129032258065,10.327808,0,7.743043692084029,2.8212060928344727,11.723367691040039,False,False
+K5_dual_thr0.9_int4,gsm8k_0007,math,104,dual,threshold,0.9,int4_group,160,"Carla can download 2 GB/minute, so a 200 GB file would take 200/2 = 100 minutes to download.
+40% of the way through the download is 40/100 * 100 = 40 minutes.
+So Carla downloads for 40 minutes, then restarts for 20 minutes, then downloads the remaining 40 minutes.
+So the total time is 40 + 20 + 40 = 100 minutes.
+The answer is: 100.",100.0,False,False,False,94,2.723404255319149,8,1292.2907819747925,58.75404802709818,6090.982437133789,156.4575674533844,10.40944,242.56512,2.288,59.91489361702128,5.322368,0,7.671674290904775,2.8212060928344727,11.723367691040039,False,False
+F0_nocache_fixed,gsm8k_0008,math,138,none,fixed,,bf16,45,"John drives for 3 hours at a speed of 60 mph, so he covers a distance of 3 * 60 = 180 miles.
+He then turns around and tries to get home in 4 hours, spending the first 2 hours in standstill traffic, so he doesn't cover any distance during that time.
+He spends the next half-hour driving at a speed of 30 mph, so he covers a distance of 0.5 * 30 = 15 miles.
+He spends the remaining 1.5 hours driving at a speed of 80 mph, so he covers a distance of 1.5 * 80 = 120 miles.
+In total, he covers a distance of 15 + 120 = 135 miles during the 4 hours.
+However, he initially drove 180 miles away from home, so he is still 180 - 135 = 45 miles from home at the end of the 4 hours.
+#### 45
+The answer is: 45",45.0,True,True,False,256,1.0,256,3203.573278427124,0.653312012553215,18943.57347869873,463.9165437221527,722.997248,722.993152,3.584,394.0,722.997248,0,22.782937749987468,2.8187813758850098,11.812220573425293,True,True
+K2_dual_thr0.9,gsm8k_0008,math,138,dual,threshold,0.9,bf16,45,"John drives for 3 hours at a speed of 60 mph, so he covers a distance of 3 * 60 = 180 miles.
+He then turns around and tries to get home in 4 hours.
+During the first 2 hours in standstill traffic, he covers no distance.
+During the next half-hour, he drives at a speed of 30 mph, so he covers a distance of 0.5 * 30 = 15 miles.
+During the remaining 1.5 hours, he drives at a speed of 80 mph, so he covers a distance of 1.5 * 80 = 120 miles.
+In total, he covers a distance of 0 + 15 + 120 = 135 miles.
+Therefore, at the end of the 4 hours, he is 180 - 135 = 45 miles from home.
+The answer is: 45",45.0,True,False,True,95,2.694736842105263,8,787.4406094551086,0.2437120049726218,4221.832294464111,87.37689584493637,42.550768,268.29824,2.296,62.48421052631579,22.593664,0,5.132154334103689,2.824793815612793,11.745759010314941,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0008,math,138,dual,threshold,0.9,int8_abs,45,"John drives for 3 hours at a speed of 60 mph, so he covers a distance of 3 * 60 = 180 miles.
+He then turns around and tries to get home in 4 hours.
+During the first 2 hours in standstill traffic, he covers no distance.
+During the next half-hour, he drives at a speed of 30 mph, so he covers a distance of 0.5 * 30 = 15 miles.
+During the remaining 1.5 hours, he drives at a speed of 80 mph, so he covers a distance of 1.5 * 80 = 120 miles.
+In total, he covers a distance of 0 + 15 + 120 = 135 miles.
+Therefore, at the end of the 4 hours, he is 180 - 135 = 45 miles from home.
+The answer is: 45",45.0,True,False,True,93,2.752688172043011,8,761.4091200828552,5.474304009228945,4118.948539733887,83.27247989177704,21.05848,262.649856,2.28,63.13978494623656,11.3032,0,5.002693891059607,2.824793815612793,11.745759010314941,True,True
+K5_dual_thr0.9_int4,gsm8k_0008,math,138,dual,threshold,0.9,int4_group,45,"John drives for 3 hours at a speed of 60 mph, so he covers a distance of 3 * 60 = 180 miles.
+He then turns around and tries to get home in 4 hours.
+In the first 2 hours in standstill traffic, he covers no distance.
+In the next half-hour, he drives at a speed of 30 mph, so he covers a distance of 0.5 * 30 = 15 miles.
+In the remaining 1.5 hours, he drives at a speed of 80 mph, so he covers a distance of 1.5 * 80 = 120 miles.
+In total, he covers a distance of 0 + 15 + 120 = 135 miles.
+Therefore, at the end of the 4 hours, he is 180 - 135 = 45 miles from home.
+The answer is: 45",45.0,True,False,False,91,2.8131868131868134,8,741.8322234153748,5.281791936606169,4045.7945289611816,82.27971214056015,10.73464,257.001472,2.264,63.824175824175825,5.825024,0,4.908276601927355,2.824793815612793,11.745759010314941,True,True
+F0_nocache_fixed,gsm8k_0009,math,94,none,fixed,,bf16,460,"Eliza's rate per hour for the first 40 hours is $10, so her earnings for the first 40 hours is $10 x 40 = $400.
+She worked for 45 hours this week, so she worked 45 - 40 = 5 hours of overtime.
+Her overtime pay is 1.2 times her regular hourly rate, which is 1.2 x $10 = $12 per hour.
+Her earnings for the overtime hours is $12 x 5 = $60.
+Therefore, her total earnings for this week is $400 + $60 = $460.
+The answer is: 460",460.0,True,True,False,256,1.0,256,2495.187770843506,0.6604800131171942,14008.997188568115,427.75084817409515,642.256896,642.2528,3.584,350.0,642.256896,0,17.08825363102369,2.8125109672546387,11.774809837341309,True,True
+K2_dual_thr0.9,gsm8k_0009,math,94,dual,threshold,0.9,bf16,460,"Eliza's rate per hour for the first 40 hours is $10, so her earnings for the first 40 hours is $10 x 40 = $400.
+She worked for 45 hours this week, so she worked 45 - 40 = 5 hours of overtime.
+Her overtime pay is 1.2 times her regular hourly rate, which is 1.2 x $10 = $12 per hour.
+Her earnings for the overtime hours is $12 x 5 = $60.
+Therefore, Eliza's total earnings for this week is $400 + $60 = $460.
+The answer is: 460",460.0,True,False,True,85,3.011764705882353,8,705.487295627594,0.27340800291858613,3783.229965209961,79.07078355550766,37.733712,213.248,2.216,61.92941176470588,20.070528,0,4.5996877839788795,2.817852020263672,11.716782569885254,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0009,math,94,dual,threshold,0.9,int8_abs,460,"Eliza's earnings for the first 40 hours is $10 x 40 = $400.
+For the remaining 5 hours, she earns $10 x 1.2 = $12 per hour.
+So, her earnings for the overtime hours is $12 x 5 = $60.
+Therefore, Eliza's total earnings for the week is $400 + $60 = $460.
+The answer is: 460",460.0,True,False,False,63,4.063492063492063,8,632.1428508758545,10.080256052315235,3079.4332847595215,123.53625631332397,16.353168,158.0544,2.04,72.38095238095238,10.040928,0,3.8751491371076554,2.817852020263672,11.716782569885254,True,True
+K5_dual_thr0.9_int4,gsm8k_0009,math,94,dual,threshold,0.9,int4_group,460,"Eliza's rate per hour for the first 40 hours is $10, so her earnings for the first 40 hours is $10 x 40 = $400.
+She worked for 45 hours this week, so she worked 45 - 40 = 5 hours of overtime.
+Her overtime pay is 1.2 times her regular hourly rate, which is 1.2 x $10 = $12 per hour.
+Her earnings for the overtime hours is $12 x 5 = $60.
+Her total earnings for the week is $400 + $60 = $460.
+The answer is: 460",460.0,True,False,False,82,3.1219512195121952,8,659.5677132606506,6.152191944420338,3594.73966217041,74.73478424549103,9.551776,205.7216,2.192,63.02439024390244,5.174528,0,4.367103288881481,2.817852020263672,11.716782569885254,True,True
+F0_nocache_fixed,gsm8k_0010,math,94,none,fixed,,bf16,366,"In the second month, the number of downloads was three times as many as the downloads in the first month, so it was 60 * 3 = 180 downloads.
+In the third month, the number of downloads reduced by 30%, so it was 180 - (180 * 30/100) = 180 - 54 = 126 downloads.
+The total number of downloads over the three months is 60 + 180 + 126 = 366 downloads.
+The answer is: 366.",366.0,True,True,False,256,1.0,256,2488.7151956558228,0.6635520129930228,14003.17971420288,420.55024123191833,642.256896,642.2528,3.584,350.0,642.256896,0,17.072579215979204,2.8125109672546387,11.774809837341309,True,True
+K2_dual_thr0.9,gsm8k_0010,math,94,dual,threshold,0.9,bf16,366,"In the second month, the number of downloads was three times as many as the first month, so it was 60 * 3 = 180 downloads.
+In the third month, the number of downloads reduced by 30%, so it was 180 - (180 * 30/100) = 180 - 54 = 126 downloads.
+The total number of downloads over the three months is 60 + 180 + 126 = 366 downloads.
+The answer is: 366.",366.0,True,False,True,59,4.338983050847458,8,482.9447703361511,0.14950400264933705,2587.362106323242,55.89705604314804,31.76952,148.0192,2.008,75.11864406779661,20.070528,0,3.150083541870117,2.817852020263672,11.716782569885254,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0010,math,94,dual,threshold,0.9,int8_abs,366,"In the second month, the number of downloads was three times as many as the first month, so it was 60 * 3 = 180 downloads.
+In the third month, the number of downloads reduced by 30%, so it was 180 - (180 * 30/100) = 180 - 54 = 126 downloads.
+The total number of downloads over the three months is 60 + 180 + 126 = 366 downloads.
+The answer is: 366.",366.0,True,False,True,61,4.19672131147541,8,499.7907829284668,4.166655980050564,2709.262306213379,57.5230398774147,16.123632,153.0368,2.024,73.70491803278688,10.040928,0,3.295097580179572,2.817852020263672,11.716782569885254,True,True
+K5_dual_thr0.9_int4,gsm8k_0010,math,94,dual,threshold,0.9,int4_group,366,"In the second month, the number of downloads was three times as many as the first month, so it was 60 * 3 = 180 downloads.
+In the third month, the number of downloads reduced by 30%, so it was 180 - (180 * 30/100) = 180 - 54 = 126 downloads.
+The total number of downloads over the three months is 60 + 180 + 126 = 366 downloads.
+The answer is: 366.",366.0,True,False,True,62,4.129032258064516,8,499.8434228897095,3.4611199870705605,2665.6662635803223,57.378783881664276,8.368736,155.5456,2.032,73.03225806451613,5.174528,0,3.2505747370887548,2.817852020263672,11.716782569885254,True,True
+F0_nocache_fixed,gsm8k_0011,math,99,none,fixed,,bf16,694,"Toula bought 3 dozen donuts which cost $68 per dozen, so the total cost for donuts is 3 * $68 = $204.
+She also bought 2 dozen mini cupcakes which cost $80 per dozen, so the total cost for mini cupcakes is 2 * $80 = $160.
+And she bought 6 dozen mini cheesecakes for $55 per dozen, so the total cost for mini cheesecakes is 6 * $55 = $330.
+The total cost for all the pastries is $204 + $160 + $330 = $694.
+The answer is: 694.",694.0,True,True,False,256,1.0,256,2511.82630443573,0.6604800124187022,14121.121490478516,428.29132866859436,651.431936,651.42784,3.584,355.0,651.431936,0,17.221041535027325,2.813143253326416,11.779061317443848,True,True
+K2_dual_thr0.9,gsm8k_0011,math,99,dual,threshold,0.9,bf16,694,"The cost of 3 dozen donuts is 3 * $68 = $204.
+The cost of 2 dozen mini cupcakes is 2 * $80 = $160.
+The cost of 6 dozen mini cheesecakes is 6 * $55 = $330.
+The total cost is $204 + $160 + $330 = $694.
+The answer is: 694",694.0,True,False,True,35,7.314285714285714,8,292.39980840682983,0.08704000152647495,1575.1954193115234,37.085184037685394,26.550832,89.0624,1.816,105.82857142857142,20.357248,0,1.9225105298683047,2.8185606002807617,11.720075607299805,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0011,math,99,dual,threshold,0.9,int8_abs,694,"The cost of 3 dozen donuts is 3 * $68 = $204.
+The cost of 2 dozen mini cupcakes is 2 * $80 = $160.
+The cost of 6 dozen mini cheesecakes is 6 * $55 = $330.
+The total cost is $204 + $160 + $330 = $694.
+The answer is: 694",694.0,True,False,True,35,7.314285714285714,8,294.9435839653015,2.5200640112161636,1581.6623268127441,36.440480053424835,13.283104,89.0624,1.816,105.82857142857142,10.184368,0,1.9311915719881654,2.8185606002807617,11.720075607299805,True,True
+K5_dual_thr0.9_int4,gsm8k_0011,math,99,dual,threshold,0.9,int4_group,694,"The cost of 3 dozen donuts is 3 * $68 = $204.
+The cost of 2 dozen mini cupcakes is 2 * $80 = $160.
+The cost of 6 dozen mini cheesecakes is 6 * $55 = $330.
+The total cost is $204 + $160 + $330 = $694.
+The answer is: 694",694.0,True,False,True,35,7.314285714285714,8,304.1360011100769,2.9767679683864117,1623.478530883789,36.976607978343964,6.845552,89.0624,1.816,105.82857142857142,5.248448,0,1.9840912111103535,2.8185606002807617,11.720075607299805,True,True
+F0_nocache_fixed,gsm8k_0012,math,101,none,fixed,,bf16,13,"Each year, Carlos can sell 7 lemons for $1.5 each, so he earns 7 * $1.5 = $10.50 per year.
+It costs $3 a year to water and feed the tree, so his net earnings per year are $10.50 - $3 = $7.50.
+To break even, Carlos needs to earn $90, so it will take him $90 / $7.50 = 12 years to break even.
+Therefore, it will take Carlos 12 years to start earning money on the lemon tree.
+The answer is: 12",12.0,False,True,False,256,1.0,256,2852.753125190735,0.764928012387827,14431.600528717041,638.2935672998428,655.101952,655.097856,3.584,357.0,655.101952,0,18.096576836891472,2.8133959770202637,11.782097816467285,False,False
+K2_dual_thr0.9,gsm8k_0012,math,101,dual,threshold,0.9,bf16,13,"Each year, Carlos can sell 7 lemons for $1.5 each, so he earns 7 * $1.5 = $10.50 per year.
+It costs $3 per year to water and feed the tree, so his net earnings per year is $10.50 - $3 = $7.50.
+To break even, Carlos needs to earn at least $90, the cost of planting the tree.
+It will take him $90 / $7.50 = 12 years to earn enough money to break even.
+Therefore, it will take him 12 years to start earning money on the lemon tree.
+The answer is: 12",12.0,False,False,True,106,2.4150943396226414,8,838.1644172668457,0.2590720041189343,4456.917465209961,95.71807986497879,42.952352,271.251456,2.384,56.528301886792455,20.471936,0,5.428203555988148,2.8188438415527344,11.722283363342285,False,False
+K4_dual_thr0.9_int8abs,gsm8k_0012,math,101,dual,threshold,0.9,int8_abs,13,"Each year, Carlos can sell 7 lemons for $1.5 each, so he earns 7 * $1.5 = $10.50 per year from selling lemons.
+It costs $3 per year to water and feed the tree, so his net earnings per year are $10.50 - $3 = $7.50.
+To determine how many years it takes for Carlos to start earning money, we need to find the number of years it takes for his net earnings to cover the initial cost of $90.
+We can divide the initial cost by the net earnings per year: $90 / $7.50 = 12 years.
+Therefore, it will take approximately 12 years for Carlos to start earning money on the lemon tree.
+The answer is: 12",12.0,False,False,False,109,2.3486238532110093,8,869.8266220092773,6.068224050104618,4668.680046081543,97.6836479306221,21.833312,278.928384,2.408,55.85321100917431,10.241744,0,5.681162426015362,2.8188438415527344,11.722283363342285,False,False
+K5_dual_thr0.9_int4,gsm8k_0012,math,101,dual,threshold,0.9,int4_group,13,"Each year, Carlos can sell 7 lemons for $1.5 each, so he earns 7 * $1.5 = $10.50 per year from selling lemons.
+It costs $3 per year to water and feed the tree, so his net earnings per year are $10.50 - $3 = $7.50.
+To determine how many years it will take before he starts earning money, we need to find the number of years it will take for his net earnings to equal the initial cost of $90.
+We can set up the equation: $7.50 * x = $90, where x is the number of years.
+Dividing both sides by $7.50, we get x = $90 / $7.50 = 12.
+Therefore, it will take 12 years for Carlos to start earning money on the lemon tree.
+The answer is: 12",12.0,False,False,False,120,2.1333333333333333,8,979.9705581665039,6.978559914976358,5243.553726196289,109.59264022111893,11.90304,307.07712,2.496,53.666666666666664,5.278016,0,6.385432115988806,2.8188438415527344,11.722283363342285,False,False
+F0_nocache_fixed,gsm8k_0013,math,92,none,fixed,,bf16,18,"Let's assume Melanie started with x vacuum cleaners.
+She sold a third of them at the green house, so she sold x/3.
+After selling at the green house, she had x - x/3 = 2x/3 left.
+She sold 2 more to the red house, so she had 2x/3 - 2 left.
+She sold half of what was left at the orange house, so she sold (2x/3 - 2)/2 = x/3 - 1.
+After selling at the orange house, she had 2x/3 - 2 - x/3 + 1 = x/3 - 1 left.
+We know she has 5 vacuum cleaners left, so we can set up the equation x/3 - 1 = 5.
+Adding 1 to both sides, we get x/3 = 6.
+Multiplying both sides by 3, we get x = 18.
+Therefore, Melanie started with 18 vacuum cleaners.
+The answer is: 18",18.0,True,True,False,256,1.0,256,2502.5376319885254,0.6553600123152137,13996.635078430176,438.37993609905243,638.58688,638.582784,3.584,348.0,638.58688,0,17.09493853384629,2.812258243560791,11.773109436035156,True,True
+K2_dual_thr0.9,gsm8k_0013,math,92,dual,threshold,0.9,bf16,18,"Let's call the number of vacuum cleaners Melanie started with x.
+Melanie sold a third of her vacuum cleaners at the green house, so she sold x/3.
+She then sold 2 more to the red house, so she sold a total of x/3 + 2.
+After selling to the green and red houses, Melanie had x - (x/3 + 2) = 2x/3 - 2 left.
+She then sold half of what was left at the orange house, so she sold (2x/3 - 2)/2 = x/3 - 1.
+After selling to the orange house, Melanie had (2x/3 - 2) - (x/3 - 1) = x/3 - 1 left.
+We know that Melanie has 5 vacuum cleaners left, so we can set up the equation x/3 - 1 = 5.
+Solving for x, we get x/3 = 6, so x = 18.
+Melanie started with 18 vacuum cleaners.
+The answer is: 18",18.0,True,False,True,106,2.4150943396226414,8,831.0775051116943,0.2713600052520633,4468.634994506836,93.6270399093628,42.436256,264.413184,2.384,55.84905660377358,19.95584,0,5.430383895989507,2.817568778991699,11.715465545654297,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0013,math,92,dual,threshold,0.9,int8_abs,18,"Let's assume Melanie started with x vacuum cleaners.
+She sold a third of them at the green house, so she sold x/3 vacuum cleaners.
+After selling at the green house, she had x - x/3 = 2x/3 vacuum cleaners left.
+She sold 2 more to the red house, so she had 2x/3 - 2 vacuum cleaners left.
+After selling at the red house, she had (2x/3 - 2) - 2 = 2x/3 - 4 vacuum cleaners left.
+She sold half of what was left at the orange house, so she sold (2x/3 - 4)/2 = x/3 - 2 vacuum cleaners.
+After selling at the orange house, she had (2x/3 - 4) - (x/3 - 2) = x/3 - 2 vacuum cleaners left.
+We know that Melanie has 5 vacuum cleaners left, so we can set up the equation x/3 - 2 = 5.
+Solving for x, we get x = 21.
+Therefore, Melanie started with x * 3 = 21 vacuum cleaners.
+#### 21
+The answer is: 21",21.0,False,False,False,111,2.3063063063063063,8,859.3309760093689,5.60742400214076,4631.530132293701,94.91350376605988,21.804656,276.885504,2.424,54.77477477477478,9.983552,0,5.627924023196101,2.817568778991699,11.715465545654297,True,True
+K5_dual_thr0.9_int4,gsm8k_0013,math,92,dual,threshold,0.9,int4_group,18,"Let's assume Melanie started with x vacuum cleaners.
+She sold a third of them at the green house, so she sold x/3.
+She sold 2 more to the red house, so she sold x/3 + 2.
+She sold half of what was left at the orange house, so she sold (x/3 + 2)/2.
+If Melanie has 5 vacuum cleaners left, then she sold x/3 + 2 + (x/3 + 2)/2 = 5.
+Simplifying the equation, we get 2x/3 + 2 + x/3 + 2 = 5.
+Combining like terms, we get 3x/3 + 4 = 5.
+Subtracting 4 from both sides, we get 3x/3 = 1.
+Multiplying both sides by 3, we get x = 3.
+Therefore, Melanie started with 3 vacuum cleaners.
+The answer is: 3",3.0,False,False,False,120,2.1333333333333333,8,923.3953309059143,5.9668479561805725,4986.696350097656,101.92217552661896,11.769984,299.33568,2.496,53.06666666666667,5.14496,0,6.057452115928754,2.817568778991699,11.715465545654297,True,True
+F0_nocache_fixed,gsm8k_0014,math,86,none,fixed,,bf16,60,"First, we find the number of students who enrolled in contemporary dance. 20% of 20 students is 20/100 * 20 = 4 students.
+Next, we find the number of students who enrolled in jazz dance. 25% of the remaining 16 students is 25/100 * 16 = 4 students.
+Finally, we find the number of students who enrolled in hip-hop dance. The remaining students are 20 - 4 - 4 = 12 students.
+To find the percentage of students who enrolled in hip-hop dance, we divide the number of students who enrolled in hip-hop dance by the total number of students and multiply by 100. 12/20 * 100 = 60%.
+Therefore, 60% of the entire students enrolled in hip-hop dance.
+The answer is: 60",60.0,True,True,False,256,1.0,256,2833.1265230178833,0.6594560120720416,14121.588520050049,638.2899831533432,627.576832,627.572736,3.584,342.0,627.576832,0,17.767108431085944,2.811500072479248,11.7680082321167,True,True
+K2_dual_thr0.9,gsm8k_0014,math,86,dual,threshold,0.9,bf16,60,"First, let's find the number of students who enrolled in contemporary dance. 20% of 20 students is 0.2 * 20 = 4 students.
+Next, let's find the number of students who enrolled in jazz dance. There are 20 - 4 = 16 students remaining. 25% of 16 students is 0.25 * 16 = 4 students.
+Now, let's find the number of students who enrolled in hip-hop dance. There are 20 - 4 - 4 = 12 students remaining.
+To find the percentage of students who enrolled in hip-hop dance, we divide the number of students who enrolled in hip-hop dance by the total number of students and multiply by 100: (12 / 20) * 100 = 60%.
+Therefore, 60% of the entire students enrolled in hip-hop dance.
+The answer is: 60",60.0,True,False,True,106,2.4150943396226414,8,1437.2677164077759,2.5774080047849566,6987.354228973389,180.61295968294144,42.092192,259.854336,2.384,55.39622641509434,19.611776,0,8.691746355034411,2.8167190551757812,11.711514472961426,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0014,math,86,dual,threshold,0.9,int8_abs,60,"First, let's find the number of students who enrolled in contemporary dance. 20% of 20 students is 0.2 * 20 = 4 students.
+Next, let's find the number of students who enrolled in jazz dance. There are 20 - 4 = 16 students remaining. 25% of 16 students is 0.25 * 16 = 4 students.
+Now, let's find the number of students who enrolled in hip-hop dance. There are 20 - 4 - 4 = 12 students remaining.
+Finally, let's find the percentage of students who enrolled in hip-hop dance. 12 students out of 20 is (12/20) * 100 = 60%.
+The answer is: 60",60.0,True,False,False,107,2.392523364485981,8,1149.2242555618286,32.8161281272769,5706.984127044678,133.45859187841415,21.173456,262.305792,2.392,55.177570093457945,9.811424,0,7.0820939359255135,2.8167190551757812,11.711514472961426,True,True
+K5_dual_thr0.9_int4,gsm8k_0014,math,86,dual,threshold,0.9,int4_group,60,"First, calculate the number of students who enrolled in contemporary dance: 20% of 20 students is 0.2 * 20 = 4 students.
+Next, calculate the number of students who enrolled in jazz dance: 25% of the remaining 16 students is 0.25 * 16 = 4 students.
+Finally, calculate the number of students who enrolled in hip-hop dance: 20 - 4 - 4 = 12 students.
+Now, calculate the percentage of students who enrolled in hip-hop dance: 12 students out of 20 is (12 / 20) * 100 = 60%.
+The final answer: 60",60.0,True,False,False,98,2.6122448979591835,8,787.9487977027893,6.69286397844553,4224.062328338623,87.8756160736084,10.379936,240.242688,2.32,57.30612244897959,5.056256,0,5.143886785954237,2.8167190551757812,11.711514472961426,True,True
+F0_nocache_fixed,gsm8k_0015,math,128,none,fixed,,bf16,125,"First, let's calculate the potential increase in value for the jewelry market. If the jewelry market goes up 2.5%, the potential increase in value is $5,000 * 0.025 = $125.
+Next, let's calculate the potential increase in value for the electronic gadgets market. If the electronic gadgets market goes up 1.2%, the potential increase in value is $8,000 * 0.012 = $96.
+To maximize profit, the merchant should choose the market with the higher potential increase in value. In this case, the jewelry market has a higher potential increase in value, so the merchant should choose the jewelry market.
+Finally, let's calculate the profit. If the merchant chooses the jewelry market, the profit would be $125.
+The answer is: 125",125.0,True,True,False,256,1.0,256,2601.5649518966675,0.6625280126463622,14645.481918334961,452.7945601940155,704.647168,704.643072,3.584,384.0,704.647168,0,17.866301188012585,2.818027973175049,11.803716659545898,True,False
+K2_dual_thr0.9,gsm8k_0015,math,128,dual,threshold,0.9,bf16,125,"First, let's calculate the future value of the jewelry purchase plan. The jewelry market will go up 2.5%, so the future value of the jewelry will be $5,000 * (1 + 0.025) = $5,125.
+Next, let's calculate the future value of the electronic gadgets purchase plan. The electronic gadgets market will rise 1.2%, so the future value of the electronic gadgets will be $8,000 * (1 + 0.012) = $8,096.
+To maximize profit, the merchant should choose the purchase plan with the higher future value. In this case, the electronic gadgets purchase plan has a higher future value, so the merchant should choose to purchase the electronic gadgets.
+The profit will be the difference between the future value of the electronic gadgets and the initial cost of the purchase plan. So, the profit will be $8,096 - $8,000 = $96.
+Therefore, the merchant will make a profit of $96 by choosing to purchase the electronic gadgets.
+The answer is: 96",96.0,False,False,True,129,1.9844961240310077,8,1020.6615672111511,0.32870400650426745,5427.367321014404,112.77232003211975,49.776656,355.074048,2.568,53.82945736434109,22.020224,0,6.605392282828689,2.823887825012207,11.739171981811523,True,False
+K4_dual_thr0.9_int8abs,gsm8k_0015,math,128,dual,threshold,0.9,int8_abs,125,"First, let's calculate the expected increase in the jewelry market value: $5,000 * 2.5% = $125.
+Next, let's calculate the expected increase in the electronic gadgets market value: $8,000 * 1.2% = $96.
+To maximize the profit, the merchant should choose the option with the higher expected increase. In this case, the jewelry market has a higher expected increase, so the merchant should choose to purchase the jewelry.
+The answer is: 125",125.0,True,False,False,87,2.942528735632184,8,720.907744884491,5.381119977682829,3838.689079284668,82.76051205396652,20.082992,239.468544,2.232,64.36781609195403,11.01632,0,4.682719100965187,2.823887825012207,11.739171981811523,True,False
+K5_dual_thr0.9_int4,gsm8k_0015,math,128,dual,threshold,0.9,int4_group,125,"The merchant wants to maximize his profit by choosing the purchase plan that will give him the highest value at the end of the month.
+Let's calculate the value of each purchase plan at the end of the month:
+The jewelry market will go up 2.5%, so the value of the jewelry at the end of the month will be $5,000 * (1 + 0.025) = $5,125.
+The electronic gadgets market will rise 1.2%, so the value of the electronic gadgets at the end of the month will be $8,000 * (1 + 0.012) = $8,096.
+Comparing the values, the value of the electronic gadgets is higher than the value of the jewelry.
+Therefore, the merchant should choose to purchase the electronic gadgets.
+The profit will be the difference between the value of the electronic gadgets and the cost of purchasing them, which is $8,096 - $8,000 = $96.
+So, the merchant will make a profit of $96.
+The answer is: 96",96.0,False,False,False,144,1.7777777777777777,8,1124.0208678245544,16.40550361573696,6068.980808258057,124.95337575674057,13.721856,396.361728,2.688,51.55555555555556,5.677184,0,7.382506428053603,2.823887825012207,11.739171981811523,True,False
+F0_nocache_fixed,gsm8k_0016,math,87,none,fixed,,bf16,230,"The trains travel 80 miles each on the first day, so the total distance covered is 80 * 2 = 160 miles.
+On the second day, they travel 150 miles each, so the total distance covered is 150 * 2 = 300 miles.
+The total distance covered by each train in the two days is 160 + 300 = 460 miles.
+#### 460
+The answer is: 460",460.0,False,True,False,256,1.0,256,2592.736930847168,0.6604800128843635,14086.187816619873,464.64857625961304,629.41184,629.407744,3.584,343.0,629.41184,0,17.304709486896172,2.81162691116333,11.768858909606934,False,True
+K2_dual_thr0.9,gsm8k_0016,math,87,dual,threshold,0.9,bf16,230,"The trains travel westward for 80 miles each, so the distance covered by each train on the first day is 80 miles.
+On the second day, they travel northwards for 150 miles each, so the distance covered by each train on the second day is 150 miles.
+Therefore, the total distance covered by each train in the two days is 80 + 150 = 230 miles.
+The final answer: 230",230.0,True,False,True,52,4.923076923076923,8,767.8943347930908,1.4970879999455065,3582.3867378234863,94.6781438589096,29.762368,127.848448,1.952,79.84615384615384,19.66912,0,4.492771591991186,2.816861152648926,11.712173461914062,False,True
+K4_dual_thr0.9_int8abs,gsm8k_0016,math,87,dual,threshold,0.9,int8_abs,230,"The trains travel westward for 80 miles each, so the distance covered by each train on the first day is 80 miles.
+On the second day, they travel northwards for 150 miles each, so the distance covered by each train on the second day is 150 miles.
+Therefore, the total distance covered by each train in the two days is 80 + 150 = 230 miles.
+The final answer: 230",230.0,True,False,True,53,4.830188679245283,8,672.131326675415,23.51718396693468,3219.4525566101074,93.65062403678894,15.004672,130.307072,1.96,78.94339622641509,9.840112,0,4.0491898390464485,2.816861152648926,11.712173461914062,False,True
+K5_dual_thr0.9_int4,gsm8k_0016,math,87,dual,threshold,0.9,int4_group,230,"The trains travel westward for 80 miles each, so the distance covered by each train on the first day is 80 miles.
+On the second day, they travel northwards for 150 miles each, so the distance covered by each train on the second day is 150 miles.
+The total distance covered by each train in the two days is 80 miles + 150 miles = 230 miles.
+Therefore, the distance covered by each train in the two days is 230 miles.
+The answer is: 230",230.0,True,False,False,55,4.654545454545454,8,771.8037452697754,31.39379195123911,3604.859676361084,102.06332784891129,7.851184,135.22432,1.976,77.23636363636363,5.07104,0,4.554614334134385,2.816861152648926,11.712173461914062,False,True
+F0_nocache_fixed,gsm8k_0017,math,92,none,fixed,,bf16,57500,"Jill earns $20 per hour as a teacher, so she earns 20 * 35 = $700 per week as a teacher.
+She earns $30 per hour as a coach, so she earns 30 * 15 = $450 per week as a coach.
+Her total weekly earnings are 700 + 450 = $1150.
+Since she works 50 weeks a year, her annual salary is 1150 * 50 = $57500.
+#### 57,500
+The answer is: 57,500",57500.0,True,True,False,256,1.0,256,2557.6174116134644,0.6533120116218925,14106.933197021484,460.7594233751297,638.58688,638.582784,3.584,348.0,638.58688,0,17.286645923973992,2.812258243560791,11.773109436035156,True,True
+K2_dual_thr0.9,gsm8k_0017,math,92,dual,threshold,0.9,bf16,57500,"Jill earns $20 per hour as a teacher, so her weekly earnings as a teacher are $20 * 35 = $700.
+Jill earns $30 per hour as a cheerleading coach, so her weekly earnings as a coach are $30 * 15 = $450.
+Jill's weekly earnings are $700 + $450 = $1150.
+Jill works 50 weeks a year, so her annual salary is $1150 * 50 = $57,500.
+The answer is: 57500",57500.0,True,False,True,67,3.8208955223880596,8,540.9460487365723,0.16588800260797143,2896.3670921325684,61.615904092788696,33.489968,167.129088,2.072,69.73134328358209,19.95584,0,3.526353704975918,2.817568778991699,11.715465545654297,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0017,math,92,dual,threshold,0.9,int8_abs,57500,"Jill earns $20 per hour as a teacher, so her weekly earnings as a teacher are $20 * 35 = $700.
+Jill earns $30 per hour as a cheerleading coach, so her weekly earnings as a coach are $30 * 15 = $450.
+Jill's weekly earnings are $700 + $450 = $1150.
+Jill works 50 weeks a year, so her annual salary is $1150 * 50 = $57,500.
+The answer is: 57500",57500.0,True,False,True,67,3.8208955223880596,8,523.197633266449,3.5973120033740997,2854.0362854003906,60.25801604986191,16.754864,167.129088,2.072,69.73134328358209,9.983552,0,3.4646096960641444,2.817568778991699,11.715465545654297,True,True
+K5_dual_thr0.9_int4,gsm8k_0017,math,92,dual,threshold,0.9,int4_group,57500,"Jill earns $20 per hour as a teacher, so her weekly earnings as a teacher are $20 * 35 = $700.
+Jill earns $30 per hour as a coach, so her weekly earnings as a coach are $30 * 15 = $450.
+Jill's total weekly earnings are $700 + $450 = $1150.
+Jill works 50 weeks a year, so her annual salary is $1150 * 50 = $57500.
+The answer is: 57500",57500.0,True,False,False,67,3.8208955223880596,8,534.8639664649963,3.733503997325897,2874.679618835449,61.54825586080551,8.634928,167.129088,2.072,69.73134328358209,5.14496,0,3.4998017991892993,2.817568778991699,11.715465545654297,True,True
+F0_nocache_fixed,gsm8k_0018,math,63,none,fixed,,bf16,7,"Claire makes a 3 egg omelet every morning, so she eats 3 eggs per day.
+There are 7 days in a week, so she eats 3 * 7 = 21 eggs per week.
+In 4 weeks, she will eat 21 * 4 = 84 eggs.
+There are 12 eggs in a dozen, so she will eat 84 / 12 = 7 dozens of eggs.
+The answer is: 7",7.0,True,True,False,256,1.0,256,2423.1037731170654,0.667648013215512,13502.685874938965,413.7033277750015,585.371648,585.367552,3.584,319.0,585.371648,0,16.488177685067058,2.809487819671631,11.748452186584473,True,True
+K2_dual_thr0.9,gsm8k_0018,math,63,dual,threshold,0.9,bf16,7,"Claire makes a 3 egg omelet every morning, so she eats 3 eggs per day.
+There are 7 days in a week, so in one week, she eats 3 * 7 = 21 eggs.
+In 4 weeks, she will eat 21 * 4 = 84 eggs.
+Since 1 dozen is equal to 12 eggs, she will eat 84 / 12 = 7 dozens of eggs.
+The answer is: 7",7.0,True,False,True,69,3.710144927536232,8,558.4493432044983,0.1761280035134405,2960.7890243530273,64.05561596155167,32.285776,157.774848,2.088,65.27536231884058,18.292864,0,3.6102255468722433,2.8134613037109375,11.696367263793945,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0018,math,63,dual,threshold,0.9,int8_abs,7,"Claire makes a 3 egg omelet every morning, so she eats 3 eggs per day.
+There are 7 days in a week, so in one week, she eats 3 * 7 = 21 eggs.
+In 4 weeks, she will eat 21 * 4 = 84 eggs.
+Since 1 dozen is equal to 12 eggs, she will eat 84 / 12 = 7 dozens of eggs.
+The answer is: 7",7.0,True,False,True,69,3.710144927536232,8,554.3469104766846,3.9055359959602356,2963.485939025879,64.3270400762558,16.152448,157.774848,2.088,65.27536231884058,9.1516,0,3.611921272939071,2.8134613037109375,11.696367263793945,True,True
+K5_dual_thr0.9_int4,gsm8k_0018,math,63,dual,threshold,0.9,int4_group,7,"Claire makes a 3 egg omelet every morning, so she eats 3 eggs per day.
+There are 7 days in a week, so in one week, she eats 3 * 7 = 21 eggs.
+In 4 weeks, she will eat 21 * 4 = 84 eggs.
+Since 1 dozen is equal to 12 eggs, she will eat 84 / 12 = 7 dozens of eggs.
+The answer is: 7.",7.0,True,False,False,69,3.710144927536232,8,564.9739503860474,4.290559954941273,3055.000171661377,64.08563202619553,8.324496,157.774848,2.088,65.27536231884058,4.716224,0,3.7153632428962737,2.8134613037109375,11.696367263793945,True,True
+F0_nocache_fixed,gsm8k_0019,math,99,none,fixed,,bf16,6,"Marissa has walked a total of 4 + 2 = 6 miles so far.
+She has 12 - 6 = 6 miles left to walk.
+She wants her average speed to be 4 miles per hour, so she needs to walk the remaining distance in 12 / 4 = 3 hours.
+She has already walked for 2 hours, so she needs to walk the remaining distance in 3 - 2 = 1 hour.
+Therefore, she needs to walk the remaining distance at a speed of 6 / 1 = 6 miles per hour.
+The answer is: 6",6.0,True,True,False,256,1.0,256,2572.5682229995728,0.6615040118340403,14391.815902709961,551.1947197914124,651.431936,651.42784,3.584,355.0,651.431936,0,17.676249941810966,2.813143253326416,11.779061317443848,True,True
+K2_dual_thr0.9,gsm8k_0019,math,99,dual,threshold,0.9,bf16,6,"Marissa has walked a total of 4 + 2 = 6 miles so far.
+She has 12 - 6 = 6 miles left to walk.
+She wants her average speed to be 4 miles per hour, so she needs to walk the remaining 6 miles in 12 / 4 = 3 hours.
+She has already walked for 2 hours, so she needs to walk the remaining 6 miles in 3 - 2 = 1 hour.
+Therefore, she needs to walk the remaining 6 miles at a speed of 6 / 1 = 6 miles per hour.
+The final answer: 6.",6.0,True,False,True,77,3.324675324675325,8,622.8159689903259,0.20070400438271463,3350.142807006836,71.57798379659653,36.185296,195.93728,2.152,65.55844155844156,20.357248,0,4.074645205866545,2.8185606002807617,11.720075607299805,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0019,math,99,dual,threshold,0.9,int8_abs,6,"Marissa has walked a total of 4 + 2 = 6 miles so far.
+She has 12 - 6 = 6 miles left to walk.
+She wants her average speed to be 4 miles per hour, so she needs to walk the remaining distance in 12 / 4 = 3 hours.
+She has already walked for 2 hours, so she needs to walk the remaining distance in 3 - 2 = 1 hour.
+Therefore, she needs to walk the remaining distance at a speed of 6 / 1 = 6 miles per hour.
+The answer is: 6",6.0,True,True,False,75,3.4133333333333336,8,609.0949091911316,4.832256034016609,3261.0681648254395,69.65113615989685,17.873824,190.848,2.136,66.45333333333333,10.184368,0,3.97338925790973,2.8185606002807617,11.720075607299805,True,True
+K5_dual_thr0.9_int4,gsm8k_0019,math,99,dual,threshold,0.9,int4_group,6,"Marissa has walked a total of 4 + 2 = 6 miles so far.
+She has walked a total of 1 + 1 = 2 hours so far.
+She needs to walk a total of 12 - 6 = 6 miles to complete the trail.
+She wants her average speed to be 4 miles per hour, so she needs to walk the remaining distance in 12 / 4 = 3 hours.
+She has already walked for 2 hours, so she needs to walk the remaining distance in 3 - 2 = 1 hour.
+Therefore, she needs to walk the remaining distance at a speed of 6 / 1 = 6 miles per hour.
+The answer is: 6",6.0,True,False,False,90,2.8444444444444446,8,700.977056980133,4.822015952318907,3844.2809295654297,76.82019186019897,10.098912,229.0176,2.256,60.71111111111111,5.248448,0,4.657874064985663,2.8185606002807617,11.720075607299805,True,True
+F0_nocache_fixed,gsm8k_0020,math,97,none,fixed,,bf16,15,"The orange drink is two-thirds water, so it contains 2/3 * 10 = 6.67 liters of water.
+The pineapple drink is three-fifths water, so it contains 3/5 * 15 = 9 liters of water.
+The total amount of water in the two drinks is 6.67 + 9 = 15.67 liters.
+If I spill one liter of the orange drink, I am left with 10 - 1 = 9 liters of orange drink.
+The remaining amount of water in the orange drink is 2/3 * 9 = 6 liters.
+The remaining amount of water in the pineapple drink is 3/5 * 15 = 9 liters.
+The total amount of water in the two drinks after spilling is 6 + 9 = 15 liters.
+If I mix the two drinks together, the total amount of water is 15 + 9 = 24 liters.
+Therefore, the amount of water in the remaining 24 liters is 15 liters.
+The answer is: 15",15.0,True,True,False,256,1.0,256,2484.223901748657,0.6717440136708319,14084.571186065674,415.1263999938965,647.76192,647.757824,3.584,353.0,647.76192,0,17.141273505054414,2.8128905296325684,11.777360916137695,True,False
+K2_dual_thr0.9,gsm8k_0020,math,97,dual,threshold,0.9,bf16,15,"The orange drink is two-thirds water, so it contains 2/3 * 10 = 6.67 liters of water.
+The pineapple drink is three-fifths water, so it contains 3/5 * 15 = 9 liters of water.
+If I spill one liter of orange drink, then the remaining orange drink is 10 - 1 = 9 liters.
+The total amount of water in the remaining orange drink is 6.67 - 1 = 5.67 liters.
+The total amount of water in the pineapple drink is 9 liters.
+The total amount of water in the remaining mixture is 5.67 + 9 = 14.67 liters.
+Therefore, the amount of water in the remaining 24 liters is 14.67 liters.
+The answer is: 14.67",14.67,False,False,True,101,2.5346534653465347,8,811.8245115280151,0.2488320041447878,4308.3504066467285,90.23097586631775,41.576016,255.560704,2.344,57.42574257425743,20.24256,0,5.247014550026506,2.818277359008789,11.718758583068848,True,False
+K4_dual_thr0.9_int8abs,gsm8k_0020,math,97,dual,threshold,0.9,int8_abs,15,"The orange drink is two-thirds water, so it contains 2/3 * 10 = 6.67 liters of water.
+The pineapple drink is three-fifths water, so it contains 3/5 * 15 = 9 liters of water.
+If I spill one liter of orange drink, then the remaining orange drink is 10 - 1 = 9 liters.
+The total amount of water in the remaining orange drink is 6.67 - 1 = 5.67 liters.
+The total amount of water in the pineapple drink is 9 liters.
+The total amount of water in the final mixture is 5.67 + 9 = 14.67 liters.
+Therefore, the amount of water in the remaining 24 liters is 14.67 liters.
+The answer is: 14.67",14.67,False,False,False,102,2.5098039215686274,8,847.9003481864929,6.462464042007923,4511.646739959717,95.8020476102829,20.915184,258.091008,2.352,57.1764705882353,10.126992,0,5.502830653917044,2.818277359008789,11.718758583068848,True,False
+K5_dual_thr0.9_int4,gsm8k_0020,math,97,dual,threshold,0.9,int4_group,15,"First, let's calculate the amount of water in the orange drink. Since the orange drink is two-thirds water, the amount of water is (2/3) * 10 liters = 6.67 liters.
+Next, let's calculate the amount of water in the pineapple drink. Since the pineapple drink is three-fifths water, the amount of water is (3/5) * 15 liters = 9 liters.
+Now, let's add the amount of water in the orange drink and the pineapple drink to find the total amount of water. The total amount of water is 6.67 liters + 9 liters = 15.67 liters.
+However, we spilled one liter of the orange drink, so we need to subtract that from the total amount of water. The remaining amount of water is 15.67 liters - 1 liter = 14.67 liters.
+Therefore, the remaining 24 liters of drink contains 14.67 liters of water.
+The answer is: 14.67",14.67,False,False,False,97,2.6391752577319587,8,762.6465258598328,4.867071960121393,4120.315162658691,86.443039894104,10.483408,245.439488,2.312,58.47422680412371,5.21888,0,5.009611672954634,2.818277359008789,11.718758583068848,True,False
+F0_nocache_fixed,gsm8k_0021,math,80,none,fixed,,bf16,14,"If Samantha is now 31, and Raymond was born 6 years before Samantha, then Raymond is 31 - 6 = 25 years old.
+Raymond had a son at the age of 23, so his son was born 25 - 23 = 2 years ago.
+The answer is: 2.",2.0,False,True,False,256,1.0,256,2582.33154296875,0.6574080132413656,13861.641918182373,537.6227850914001,616.566784,616.562688,3.584,336.0,616.566784,0,17.143197016092017,2.81095552444458,11.762907028198242,False,False
+K2_dual_thr0.9,gsm8k_0021,math,80,dual,threshold,0.9,bf16,14,"Raymond was born 6 years before Samantha, so if Samantha is now 31, Raymond is now 31 - 6 = 25 years old.
+Raymond had a son at the age of 23, so Raymond's son was born 25 - 23 = 2 years ago.
+The answer is: 2",2.0,False,False,True,52,4.923076923076923,8,425.84675216674805,0.13312000245787203,2257.046806335449,51.51673597097397,29.36096,125.239296,1.952,78.76923076923077,19.267712,0,2.7567723798565567,2.8158693313598633,11.707563400268555,False,False
+K4_dual_thr0.9_int8abs,gsm8k_0021,math,80,dual,threshold,0.9,int8_abs,14,"Raymond was born 6 years before Samantha, so if Samantha is now 31, Raymond is now 31 - 6 = 25 years old.
+Raymond had a son at the age of 23, so Raymond's son was born 25 - 23 = 2 years ago.
+The answer is: 2",2.0,False,False,True,52,4.923076923076923,8,442.40211391448975,3.7980160117149353,2338.691509246826,52.3759999871254,14.689088,125.239296,1.952,78.76923076923077,9.639296,0,2.859523290069774,2.8158693313598633,11.707563400268555,False,False
+K5_dual_thr0.9_int4,gsm8k_0021,math,80,dual,threshold,0.9,int4_group,14,"Raymond was born 6 years before Samantha, so if Samantha is now 31, Raymond is now 31 - 6 = 25 years old.
+Raymond had a son at the age of 23, so Raymond's son was born 25 - 23 = 2 years ago.
+Therefore, Raymond's son was born 2 years ago.
+The answer is: 2",2.0,False,False,False,49,5.224489795918367,8,411.1262397766113,4.079615995287895,2198.9017295837402,49.02022397518158,7.392784,118.013952,1.928,81.63265306122449,4.967552,0,2.684257954824716,2.8158693313598633,11.707563400268555,False,False
+F0_nocache_fixed,gsm8k_0022,math,89,none,fixed,,bf16,7,"The first 3 customers buy one DVD each, so they buy 3 * 1 = 3 DVDs.
+The next 2 customers buy 2 DVDs each, so they buy 2 * 2 = 4 DVDs.
+The last 3 customers don't buy any DVDs, so they buy 0 DVDs.
+In total, Billy sells 3 + 4 + 0 = 7 DVDs.
+The final answer: 7.",7.0,True,True,False,256,1.0,256,2470.824549674988,0.6502400110475719,13933.171474456787,415.7743046283722,633.081856,633.07776,3.584,345.0,633.081856,0,16.976864652941003,2.8118796348571777,11.770559310913086,True,True
+K2_dual_thr0.9,gsm8k_0022,math,89,dual,threshold,0.9,bf16,7,"Billy's first 3 customers buy one DVD each, so he sells 3 * 1 = 3 DVDs to these customers.
+His next 2 customers buy 2 DVDs each, so he sells 2 * 2 = 4 DVDs to these customers.
+His last 3 customers don't buy any DVDs, so he sells 0 DVDs to these customers.
+In total, Billy sells 3 + 4 + 0 = 7 DVDs on Tuesday.
+#### 7
+The answer is: 7",7.0,True,False,True,47,5.446808510638298,8,391.6903691291809,0.11878400202840567,2061.877166748047,46.93980813026428,28.730096,116.22912,1.912,85.27659574468085,19.783808,0,2.523468484170735,2.8171443939208984,11.71349048614502,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0022,math,89,dual,threshold,0.9,int8_abs,7,"Billy's first 3 customers buy one DVD each, so he sells 3 * 1 = 3 DVDs to these customers.
+His next 2 customers buy 2 DVDs each, so he sells 2 * 2 = 4 DVDs to these customers.
+His last 3 customers don't buy any DVDs, so he sells 0 DVDs to these customers.
+In total, Billy sells 3 + 4 + 0 = 7 DVDs on Tuesday.
+#### 7
+The answer is: 7",7.0,True,False,True,48,5.333333333333333,8,388.2378878593445,2.9368320144712925,2102.0934410095215,44.854207932949066,14.488208,118.70208,1.92,84.16666666666667,9.897488,0,2.556719072861597,2.8171443939208984,11.71349048614502,True,True
+K5_dual_thr0.9_int4,gsm8k_0022,math,89,dual,threshold,0.9,int4_group,7,"Billy's first 3 customers buy one DVD each, so he sells 3 DVDs to these customers.
+His next 2 customers buy 2 DVDs each, so he sells 2 * 2 = 4 DVDs to these customers.
+His last 3 customers don't buy any DVDs, so he sells 0 DVDs to these customers.
+In total, Billy sells 3 + 4 + 0 = 7 DVDs on Tuesday.
+The answer is: 7",7.0,True,False,False,50,5.12,8,402.85097455978394,2.9655039869248867,2173.5245780944824,47.754975855350494,7.584992,123.648,1.936,82.08,5.100608,0,2.646331461844966,2.8171443939208984,11.71349048614502,True,True
+F0_nocache_fixed,gsm8k_0023,math,74,none,fixed,,bf16,8,"The candle melts by 2 centimeters every hour that it burns.
+It burns from 1:00 PM to 5:00 PM, which is a total of 4 hours.
+So, the candle will be 2 * 4 = 8 centimeters shorter after burning from 1:00 PM to 5:00 PM.
+The answer is: 8",8.0,True,True,False,256,1.0,256,2432.02117729187,0.6502400108147413,13710.85763168335,398.58963227272034,605.556736,605.55264,3.584,330.0,605.556736,0,16.69235479691997,2.8104376792907715,11.757805824279785,True,True
+K2_dual_thr0.9,gsm8k_0023,math,74,dual,threshold,0.9,bf16,8,"The candle burns from 1:00 PM to 5:00 PM, which is a total of 4 hours.
+Since the candle melts by 2 centimeters every hour, it will melt by 2 * 4 = 8 centimeters in total.
+Therefore, the candle will be 8 centimeters shorter after burning from 1:00 PM to 5:00 PM.
+The answer is: 8",8.0,True,False,True,51,5.019607843137255,8,408.65452814102173,0.13312000292353332,2201.849765777588,47.03494417667389,28.787504,120.63744,1.944,78.74509803921569,18.923648,0,2.6781921260990202,2.8150196075439453,11.703612327575684,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0023,math,74,dual,threshold,0.9,int8_abs,8,"The candle burns from 1:00 PM to 5:00 PM, which is a total of 4 hours.
+Since the candle melts by 2 centimeters every hour, it will melt by 2 * 4 = 8 centimeters in total.
+Therefore, the candle will be 8 centimeters shorter after burning from 1:00 PM to 5:00 PM.
+The answer is: 8",8.0,True,False,True,50,5.12,8,398.3387522697449,2.7811840139329433,2162.723304748535,44.60915184020996,14.287424,118.272,1.936,79.68,9.467168,0,2.627172227948904,2.8150196075439453,11.703612327575684,True,True
+K5_dual_thr0.9_int4,gsm8k_0023,math,74,dual,threshold,0.9,int4_group,8,"The candle burns from 1:00 PM to 5:00 PM, which is a total of 4 hours.
+Since the candle melts by 2 centimeters every hour, it will be 2 * 4 = 8 centimeters shorter after burning for 4 hours.
+Therefore, the candle will be 8 centimeters shorter after burning from 1:00 PM to 5:00 PM.
+The answer is: 8",8.0,True,False,False,50,5.12,8,399.3602876663208,3.243007980287075,2154.336669921875,47.33926373720169,7.363232,118.272,1.936,79.68,4.878848,0,2.6233123410493135,2.8150196075439453,11.703612327575684,True,True
+F0_nocache_fixed,gsm8k_0024,math,73,none,fixed,,bf16,26,"Let's assume the original price of the book is $x.
+The discount is 25% of the original price, so the discount amount is 0.25x.
+The price Kyle paid is the original price minus the discount, which is x - 0.25x = 0.75x.
+We know that Kyle paid $19.50, so we can set up the equation 0.75x = 19.50.
+To solve for x, we divide both sides of the equation by 0.75: x = 19.50 / 0.75.
+x = 26.
+The answer is: 26",26.0,True,True,False,256,1.0,256,2878.15078830719,0.6594560134690255,13729.405281066895,934.8467814922333,603.721728,603.717632,3.584,329.0,603.721728,0,17.722724938066676,2.810351848602295,11.756956100463867,True,True
+K2_dual_thr0.9,gsm8k_0024,math,73,dual,threshold,0.9,bf16,26,"Let's assume the original price of the book is $x.
+The discount is 25% of the original price, so the discount amount is 0.25x.
+The sale price of the book is the original price minus the discount, so $19.50 = x - 0.25x.
+Simplifying the equation, we get $19.50 = 0.75x.
+Dividing both sides by 0.75, we get x = $19.50 / 0.75.
+Therefore, the original price of the book is $26.
+The answer is: 26",26.0,True,False,True,85,3.011764705882353,8,953.2684440612793,0.7424000010360032,4652.696975708008,130.17385590076447,36.529488,200.45312,2.216,59.95294117647059,18.866304,0,5.7875348788220435,2.814878463745117,11.702954292297363,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0024,math,73,dual,threshold,0.9,int8_abs,26,"Let's assume the original price of the book is $x.
+The discount is 25% of the original price, so the discount amount is 0.25x.
+The sale price of the book is the original price minus the discount, so $19.50 = x - 0.25x.
+Simplifying the equation, we get $19.50 = 0.75x.
+Dividing both sides by 0.75, we get x = $19.50 / 0.75.
+Therefore, the original price of the book is $26.
+The answer is: 26",26.0,True,False,True,85,3.011764705882353,8,918.6631345748901,31.64057596027851,4411.658359527588,127.05670434236526,18.275616,200.45312,2.216,59.95294117647059,9.43848,0,5.542621214874089,2.814878463745117,11.702954292297363,True,True
+K5_dual_thr0.9_int4,gsm8k_0024,math,73,dual,threshold,0.9,int4_group,26,"Let's assume the original price of the book is $x.
+The discount is 25% of the original price, so the discount amount is 0.25x.
+The final price Kyle paid is the original price minus the discount, so $19.50 = x - 0.25x.
+Simplifying the equation, we get $19.50 = 0.75x.
+Dividing both sides by 0.75, we get x = $26.
+Therefore, the original price of the book was $26.
+The answer is: 26",26.0,True,False,False,76,3.3684210526315788,8,1182.9218912124634,43.63775988668203,5614.225242614746,210.37500828504562,8.8864,179.228672,2.144,63.26315789473684,4.864064,0,7.118402236839756,2.814878463745117,11.702954292297363,True,True
+F0_nocache_fixed,gsm8k_0025,math,102,none,fixed,,bf16,2,"First, let's calculate the total cost of the chicken meal, milk, and apples.
+The cost of the chicken meal is $12.
+The cost of 5 packs of milk is 5 * $3 = $15.
+The cost of 4 apples is 4 * $1.50 = $6.
+The total cost of the chicken meal, milk, and apples is $12 + $15 + $6 = $33.
+Marie paid a total of $50, so the cost of the boxes of pizza is $50 - $33 = $17.
+Since each box of pizza costs $8.50, the number of boxes of pizza Marie ordered is $17 / $8.50 = 2.
+Therefore, Marie ordered 2 boxes of pizza.
+The answer is: 2",2.0,True,True,False,256,1.0,256,2518.410234451294,0.6584320126567036,14169.68970489502,428.58207964897156,656.93696,656.932864,3.584,358.0,656.93696,0,17.276540729915723,2.8135218620300293,11.782097816467285,True,True
+K2_dual_thr0.9,gsm8k_0025,math,102,dual,threshold,0.9,bf16,2,"First, let's calculate the total cost of the chicken meal, milk, and apples.
+The chicken meal costs $12.
+The cost of 5 packs of milk is 5 * $3 = $15.
+The cost of 4 apples is 4 * $1.50 = $6.
+So the total cost of the chicken meal, milk, and apples is $12 + $15 + $6 = $33.
+Marie paid a total of $50, so the cost of the pizza is $50 - $33 = $17.
+Each box of pizza costs $8.50, so the number of boxes of pizza Marie ordered is $17 / $8.50 = 2.
+Therefore, Marie ordered 2 boxes of pizza.
+The answer is: 2",2.0,True,False,True,70,3.657142857142857,8,585.5831694602966,0.1843200041912496,3069.0211906433105,68.41468793153763,34.751584,179.63008,2.096,69.25714285714285,20.52928,0,3.7514721238985658,2.8189849853515625,11.72237491607666,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0025,math,102,dual,threshold,0.9,int8_abs,2,"First, let's calculate the total cost of the chicken meal, milk, and apples.
+The chicken meal costs $12.
+The cost of 5 packs of milk is 5 * $3 = $15.
+The cost of 4 apples is 4 * $1.50 = $6.
+So the total cost of the chicken meal, milk, and apples is $12 + $15 + $6 = $33.
+Marie paid a total of $50, so the cost of the pizza is $50 - $33 = $17.
+Each box of pizza costs $8.50, so the number of boxes of pizza Marie ordered is $17 / $8.50 = 2.
+Therefore, Marie ordered 2 boxes of pizza.
+The answer is: 2",2.0,True,False,True,71,3.6056338028169015,8,574.2323822975159,4.445184044539928,3089.015151977539,63.763296008110046,17.500816,182.196224,2.104,68.73239436619718,10.270432,0,3.7574627241119742,2.8189849853515625,11.72237491607666,True,True
+K5_dual_thr0.9_int4,gsm8k_0025,math,102,dual,threshold,0.9,int4_group,2,"First, let's calculate the total cost of the chicken meal, milk, and apples.
+The chicken meal costs $12.
+The cost of 5 packs of milk is 5 * $3 = $15.
+The cost of 4 apples is 4 * $1.50 = $6.
+The total cost of the chicken meal, milk, and apples is $12 + $15 + $6 = $33.
+Marie paid a total of $50, so the cost of the pizza is $50 - $33 = $17.
+Each box of pizza costs $8.50, so the number of boxes of pizza Marie ordered is $17 / $8.50 = 2.
+Therefore, Marie ordered 2 boxes of pizza.
+The answer is: 2",2.0,True,False,False,72,3.5555555555555554,8,609.3982071876526,5.603328004479408,3220.552803039551,70.55068814754486,9.078528,184.762368,2.112,68.22222222222223,5.2928,0,3.9366648979485035,2.8189849853515625,11.72237491607666,True,True
+F0_nocache_fixed,gsm8k_0026,math,103,none,fixed,,bf16,243,"Mishka bought 3 pairs of shorts, so the total cost of shorts is 3 * $16.50 = $49.50.
+Mishka bought 3 pairs of pants, so the total cost of pants is 3 * $22.50 = $67.50.
+Mishka bought 3 pairs of shoes, so the total cost of shoes is 3 * $42 = $126.
+The total cost of all the clothing items is $49.50 + $67.50 + $126 = $243.
+The answer is: 243.",243.0,True,True,False,256,1.0,256,2520.14844417572,0.6461440110579133,14196.307689666748,426.7703034877777,658.771968,658.767872,3.584,359.0,658.771968,0,17.302702139830217,2.8136487007141113,11.782462120056152,True,True
+K2_dual_thr0.9,gsm8k_0026,math,103,dual,threshold,0.9,bf16,243,"Mishka bought 3 pairs of shorts, so the total cost of shorts is 3 * $16.50 = $49.50.
+Mishka bought 3 pairs of pants, so the total cost of pants is 3 * $22.50 = $67.50.
+Mishka bought 3 pairs of shoes, so the total cost of shoes is 3 * $42 = $126.
+The total cost of all the clothing items is $49.50 + $67.50 + $126 = $243.
+So Mishka spent $243 on all the clothing items.
+The answer is: 243",243.0,True,False,True,45,5.688888888888889,8,380.1920328140259,0.11468800227157772,2005.420166015625,43.851744055747986,29.074128,115.79904,1.896,90.13333333333334,20.586624,0,2.4509338547941297,2.819127082824707,11.722709655761719,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0026,math,103,dual,threshold,0.9,int8_abs,243,"Mishka bought 3 pairs of shorts, so the total cost of shorts is 3 * $16.50 = $49.50.
+Mishka bought 3 pairs of pants, so the total cost of pants is 3 * $22.50 = $67.50.
+Mishka bought 3 pairs of shoes, so the total cost of shoes is 3 * $42 = $126.
+The total cost of all the clothing items is $49.50 + $67.50 + $126 = $243.
+Mishka spent $243 on all the clothing items.
+The answer is: 243",243.0,True,False,False,46,5.565217391304348,8,378.2354578971863,2.723839994519949,2035.2272300720215,44.980127930641174,14.660304,118.372352,1.904,88.8695652173913,10.29912,0,2.4797790760640055,2.819127082824707,11.722709655761719,True,True
+K5_dual_thr0.9_int4,gsm8k_0026,math,103,dual,threshold,0.9,int4_group,243,"Mishka bought 3 pairs of shorts, so the total cost of shorts is 3 * $16.50 = $49.50.
+Mishka bought 3 pairs of pants, so the total cost of pants is 3 * $22.50 = $67.50.
+Mishka bought 3 pairs of shoes, so the total cost of shoes is 3 * $42 = $126.
+The total cost of all the clothing items is $49.50 + $67.50 + $126 = $243.
+So Mishka spent $243 on all the clothing items.
+The answer is: 243",243.0,True,False,True,47,5.446808510638298,8,391.4837417602539,3.0392319671809673,2106.5359840393066,47.54025596380234,7.614512,120.945664,1.912,87.65957446808511,5.307584,0,2.568992093903944,2.819127082824707,11.722709655761719,True,True
+F0_nocache_fixed,gsm8k_0027,math,93,none,fixed,,bf16,16,"Cynthia eats one serving of ice cream every night, so in 60 days, she will eat 60 servings of ice cream.
+Each carton of ice cream has 15 servings, so she will need 60 / 15 = 4 cartons of ice cream.
+Each carton costs $4.00, so she will spend 4 * $4.00 = $16.00 on ice cream.
+Therefore, Cynthia will spend $16.00 on ice cream.
+The answer is: 16",16.0,True,True,False,256,1.0,256,2816.5638761520386,0.658432011725381,14076.736240386963,703.3125447034836,640.421888,640.417792,3.584,349.0,640.421888,0,17.77048999001272,2.812385082244873,11.77396011352539,True,True
+K2_dual_thr0.9,gsm8k_0027,math,93,dual,threshold,0.9,bf16,16,"Cynthia eats one serving of ice cream every night, so she eats 60 servings of ice cream in 60 days.
+Each carton of ice cream has 15 servings, so she needs to buy 60/15 = 4 cartons of ice cream.
+Each carton costs $4.00, so she will spend 4 * $4.00 = $16.00 on ice cream.
+The answer is: 16",16.0,True,False,True,58,4.413793103448276,8,820.5368032455444,1.6322560121770948,3822.0195388793945,97.87590390443802,31.482784,145.094656,2.0,75.72413793103448,20.013184,0,4.789124246919528,2.8177108764648438,11.716124534606934,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0027,math,93,dual,threshold,0.9,int8_abs,16,"Cynthia eats one serving of ice cream every night, so she eats 60 servings of ice cream in 60 days.
+Each carton of ice cream has 15 servings, so she needs to buy 60/15 = 4 cartons of ice cream.
+Each carton costs $4.00, so she will spend 4 * $4.00 = $16.00 on ice cream.
+The answer is: 16",16.0,True,False,True,57,4.491228070175438,8,656.6248617172241,23.69740778207779,3244.765552520752,94.42428839206696,15.635872,142.593024,1.992,76.49122807017544,10.01224,0,4.061186702921987,2.8177108764648438,11.716124534606934,True,True
+K5_dual_thr0.9_int4,gsm8k_0027,math,93,dual,threshold,0.9,int4_group,16,"Cynthia eats one serving of ice cream every night, so she eats 60 servings of ice cream in 60 days.
+Each carton of ice cream has 15 servings, so she needs 60/15 = 4 cartons of ice cream.
+Each carton costs $4.00, so she will spend 4 * $4.00 = $16.00 on ice cream.
+The answer is: 16",16.0,True,False,False,55,4.654545454545454,8,798.5707855224609,36.58649592101574,3827.3486099243164,104.83075213432312,7.939888,137.58976,1.976,78.10909090909091,5.159744,0,4.815501577919349,2.8177108764648438,11.716124534606934,True,True
+F0_nocache_fixed,gsm8k_0028,math,84,none,fixed,,bf16,25,"Henry first stopped after 20 miles, so he traveled 20 miles before his first stop.
+His second stop was 15 miles before the end of the trip, so he traveled 60 - 15 = 45 miles after his second stop.
+Therefore, the distance he traveled between his first and second stops is 45 - 20 = 25 miles.
+The answer is: 25",25.0,True,True,False,256,1.0,256,3301.6037817001343,0.6645760131068528,14339.823955535889,972.1181797981262,623.906816,623.90272,3.584,340.0,623.906816,0,18.81251976895146,2.811300754547119,11.766307830810547,True,True
+K2_dual_thr0.9,gsm8k_0028,math,84,dual,threshold,0.9,bf16,25,"Henry stopped after 20 miles, so he traveled 20 miles before his first stop.
+His second stop was 15 miles before the end of the trip, so he traveled 60 - 15 = 45 miles before his second stop.
+To find the distance between his first and second stops, we subtract the distance he traveled before his first stop from the distance he traveled before his second stop: 45 - 20 = 25 miles.
+Therefore, Henry traveled 25 miles between his first and second stops.
+The answer is: 25",25.0,True,False,True,63,4.063492063492063,8,799.4137258529663,0.7679999987594783,3838.156234741211,104.51654398441315,32.113648,153.53856,2.04,71.11111111111111,19.497088,0,4.7902769250795245,2.8164358139038086,11.710197448730469,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0028,math,84,dual,threshold,0.9,int8_abs,25,"Henry's first stop was after 20 miles, so he traveled 20 miles before his first stop.
+His second stop was 15 miles before the end of the trip, so he traveled 60 - 15 = 45 miles before his second stop.
+To find the distance between his first and second stops, we subtract the distance he traveled before his first stop from the distance he traveled before his second stop: 45 - 20 = 25 miles.
+Therefore, Henry traveled 25 miles between his first and second stops.
+The answer is: 25",25.0,True,False,False,60,4.266666666666667,8,726.6596784591675,25.847808063030243,3603.639392852783,98.8043841123581,15.721984,146.2272,2.016,73.06666666666666,9.754048,0,4.499306426150724,2.8164358139038086,11.710197448730469,True,True
+K5_dual_thr0.9_int4,gsm8k_0028,math,84,dual,threshold,0.9,int4_group,25,"Henry stopped after 20 miles, so he traveled 20 miles before his first stop.
+His second stop was 15 miles before the end of the trip, so he traveled 60 - 15 = 45 miles before his second stop.
+To find the distance between his first and second stops, we subtract the distance he traveled before his first stop from the distance he traveled before his second stop: 45 - 20 = 25 miles.
+Therefore, Henry traveled 25 miles between his first and second stops.
+The answer is: 25",25.0,True,False,True,60,4.266666666666667,8,756.9347543716431,33.251327849924564,3896.993766784668,99.60975980758667,8.102592,146.2272,2.016,73.06666666666666,5.026688,0,4.831770685035735,2.8164358139038086,11.710197448730469,True,True
+F0_nocache_fixed,gsm8k_0029,math,103,none,fixed,,bf16,104,"Let's assume the cost of the boots is x dollars.
+The cost of one pair of heels is $33.
+The cost of the other pair of heels is twice as much, so it is 2 * $33 = $66.
+The total cost of the two pairs of heels is $33 + $66 = $99.
+According to the problem, the total cost of the two pairs of heels is five dollars less than the cost of the boots.
+So, we can set up the equation: $99 = x - $5.
+Adding $5 to both sides of the equation, we get: $104 = x.
+Therefore, the cost of the boots is $104.
+#### 104
+The answer is: 104",104.0,True,True,False,256,1.0,256,3517.970944404602,0.9431040133349597,15332.596126556396,1277.7079051733017,658.771968,658.767872,3.584,359.0,658.771968,0,20.359739956911653,2.8136487007141113,11.782462120056152,True,True
+K2_dual_thr0.9,gsm8k_0029,math,103,dual,threshold,0.9,bf16,104,"Let's denote the price of the boots as B.
+The price of the first pair of heels is $33.
+The price of the second pair of heels is twice as much as the first pair, so it is 2 * $33 = $66.
+The total cost of the two pairs of heels is $33 + $66 = $99.
+According to the problem, the total cost of the two pairs of heels is five dollars less than the price of the boots.
+So we can write the equation: $99 = B - $5.
+Solving for B, we get: B = $99 + $5 = $104.
+Therefore, the boots cost $104.
+The answer is: 104",104.0,True,False,True,96,2.6666666666666665,8,1408.932318687439,2.4053759751841426,6792.585018157959,232.85951900482178,40.77312,247.037952,2.304,59.25,20.586624,0,8.51512543996796,2.819127082824707,11.722709655761719,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0029,math,103,dual,threshold,0.9,int8_abs,104,"Let's denote the price of the boots as B.
+The price of the first pair of heels is $33.
+The price of the second pair of heels is twice as much as the first pair, so it is 2 * $33 = $66.
+The total cost of the two pairs of heels is $33 + $66 = $99.
+According to the problem, the total cost of the two pairs of heels is five dollars less than the price of the boots.
+So we can write the equation: $99 = B - $5.
+Solving for B, we get: B = $99 + $5 = $104.
+Therefore, the boots cost $104.
+The answer is: 104",104.0,True,False,True,93,2.752688172043011,8,1374.850375175476,69.71596838533878,6800.020523071289,162.50348830223083,20.0544,239.318016,2.28,60.12903225806452,10.29912,0,8.488607411971316,2.819127082824707,11.722709655761719,True,True
+K5_dual_thr0.9_int4,gsm8k_0029,math,103,dual,threshold,0.9,int4_group,104,"Let's denote the price of the boots as B.
+The price of the first pair of heels is $33.
+The price of the second pair of heels is twice as much as the first pair, so it is 2 * $33 = $66.
+The total cost of the two pairs of heels is $33 + $66 = $99.
+According to the problem, the total cost of the two pairs of heels is five dollars less than the price of the boots.
+So we can write the equation: $99 = B - $5.
+Solving for B, we get: B = $99 + $5 = $104.
+Therefore, the boots cost $104.
+The answer is: 104",104.0,True,False,True,96,2.6666666666666665,8,1449.3338613510132,71.1342081129551,6487.732929229736,149.184992313385,10.51296,247.037952,2.304,59.25,5.307584,0,8.227885129163042,2.819127082824707,11.722709655761719,True,True

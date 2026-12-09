@@ -1,0 +1,2347 @@
+variant,case_id,task,prompt_tokens,cache,decode,threshold,encoding,gold_answer,text,extracted,ok,same_as_ref,same_as_cache_ref,n_steps,tokens_per_step,block_start_steps,edge_ms,encode_ms,cloud_ms,sample_ms,up_mb,full_mb,down_kb,mean_rows_sent,block_start_mb,rows_reused,wall_s,edge_peak_gib,cloud_peak_gib,ref_ok,cache_ref_ok
+F0_nocache_fixed,gsm8k_0000,math,92,none,fixed,,bf16,18,"To determine how much Janet makes every day at the farmers' market, we need to follow these steps:
+
+1. **Calculate the total number of eggs laid per day:**
+   Janet's ducks lay 16 eggs per day.
+
+2. **Calculate the number of eggs used for breakfast and baking:**
+   - She eats 3 eggs for breakfast.
+   - She bakes 4 eggs for her friends.
+   - Total eggs used for breakfast and baking: \( 3 + 4 = 7 \) eggs.
+
+3. **Calculate the number of eggs sold:**
+   - Total eggs laid per day: 16
+   - Eggs used for breakfast and baking: 7
+   - Eggs sold: \( 16 - 7 = 9 \) eggs.
+
+4. **Calculate the revenue from selling the eggs:**
+   - She sells each egg for $2.
+   - Total eggs sold: 9
+   - Revenue from selling eggs: \( 9 \times 2 = 18 \) dollars.
+
+Therefore, Janet makes $18 every day at the farmers' market.
+
+#### Janet makes $18 daily at the farmers' market.",18.0,True,True,False,256,1.0,256,2725.995551109314,0.7147520184516907,18285.731727600098,798.7674875259399,729.812992,729.808896,3.584,348.0,729.812992,0,21.956095685018227,2.6457438468933105,12.518844604492188,True,True
+K2_dual_thr0.9,gsm8k_0000,math,92,dual,threshold,0.9,bf16,18,"To determine how much Janet makes every day at the farmers' market, we need to follow these steps:
+
+1. **Calculate the total number of eggs laid by the ducks per day:**
+   Janet's ducks lay 16 eggs per day.
+
+2. **Determine how many eggs Janet uses for breakfast and baking:**
+   - She eats 3 eggs for breakfast.
+   - She bakes 4 eggs for her friends.
+   - Total eggs used for breakfast and baking = 3 + 4 = 7 eggs.
+
+3. **Calculate the number of eggs remaining to be sold:**
+   - Total eggs laid per day = 16 eggs.
+   - Eggs used for breakfast and baking = 7 eggs.
+   - Eggs remaining to be sold = 16 - 7 = 9 eggs.
+
+4. **Calculate the revenue from selling the remaining eggs:**
+   - Janet sells each egg for $2.
+   - Eggs remaining to be sold = 9 eggs.
+   - Revenue from selling eggs = 9 eggs * $2/egg = $18.
+
+Therefore, Janet makes **$18** every day at the farmers' market.",18.0,True,False,True,102,2.5098039215686274,8,919.4374394416809,0.37376000895164907,5883.312744140625,256.4241921901703,47.449696,290.783232,2.352,56.78431372549019,22.806656,0,7.097806491190568,2.6848068237304688,12.747940063476562,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0000,math,92,dual,threshold,0.9,int8_abs,18,"To determine how much Janet makes every day at the farmers' market, we need to follow these steps:
+
+1. **Calculate the total number of eggs laid by the ducks per day:**
+   Janet's ducks lay 16 eggs per day.
+
+2. **Determine how many eggs Janet uses for breakfast and baking:**
+   - She eats 3 eggs for breakfast.
+   - She bakes 4 eggs for her friends.
+   - Total eggs used for breakfast and baking = 3 + 4 = 7 eggs.
+
+3. **Calculate the number of eggs remaining to be sold:**
+   - Total eggs laid per day = 16 eggs.
+   - Eggs used for breakfast and baking = 7 eggs.
+   - Eggs remaining to be sold = 16 - 7 = 9 eggs.
+
+4. **Calculate the revenue from selling the remaining eggs:**
+   - Janet sells each egg for $2.
+   - Eggs remaining to be sold = 9 eggs.
+   - Revenue from selling eggs = 9 eggs * $2/egg = $18.
+
+Therefore, Janet makes **$18** every day at the farmers' market.",18.0,True,False,True,103,2.4854368932038833,8,911.5257296562195,34.39206335321069,5957.292320251465,257.51251220703125,23.8684,293.634048,2.36,56.54368932038835,11.40896,0,7.201619275845587,2.6848068237304688,12.747940063476562,True,True
+K5_dual_thr0.9_int4,gsm8k_0000,math,92,dual,threshold,0.9,int4_group,18,"To determine how much Janet makes every day at the farmers' market, we need to follow these steps:
+
+1. **Calculate the total number of eggs laid by the ducks per day:**
+   Janet's ducks lay 16 eggs per day.
+
+2. **Determine how many eggs Janet uses for breakfast and baking:**
+   - She eats 3 eggs for breakfast.
+   - She bakes 4 eggs for her friends.
+   - Total eggs used for breakfast and baking: \(3 + 4 = 7\) eggs.
+
+3. **Calculate the number of eggs remaining for sale:**
+   - Total eggs laid per day: 16 eggs.
+   - Eggs used for breakfast and baking: 7 eggs.
+   - Eggs remaining for sale: \(16 - 7 = 9\) eggs.
+
+4. **Calculate the revenue from selling the remaining eggs:**
+   - Janet sells each egg for $2.
+   - Eggs remaining for sale: 9 eggs.
+   - Revenue from selling eggs: \(9 \times 2 = 18\) dollars.
+
+Therefore, Janet makes **$18** dollars every day at the farmers' market.",18.0,True,False,False,96,2.6666666666666665,8,1121.8871688842773,36.205567970871925,7007.722064971924,294.25337505340576,11.828736,273.678336,2.304,58.333333333333336,5.879936,0,8.510603256057948,2.6848068237304688,12.747940063476562,True,True
+F0_nocache_fixed,gsm8k_0001,math,55,none,fixed,,bf16,3,"To determine the total number of bolts required for the robe, we need to consider both the blue fiber and the white fiber.
+
+1. The robe takes 2 bolts of blue fiber.
+2. The robe takes half as much white fiber as blue fiber. Since it takes 2 bolts of blue fiber, half of that is:
+   \[
+   \frac{2}{2} = 1 \text{ bolt of white fiber}
+   \]
+
+Now, we add the bolts of blue fiber and the bolts of white fiber to find the total number of bolts:
+\[
+2 \text{ bolts of blue fiber} + 1 \text{ bolt of white fiber} = 3 \text{ bolts}
+\]
+
+Therefore, the total number of bolts required for the robe is 3.
+
+####",3.0,True,True,False,256,1.0,256,3129.1488075256348,0.726016016677022,17915.619110107422,959.1388463973999,652.218368,652.214272,3.584,311.0,652.218368,0,22.15043593198061,2.6407995223999023,12.501015186309814,True,True
+K2_dual_thr0.9,gsm8k_0001,math,55,dual,threshold,0.9,bf16,3,"To determine the total number of bolts needed for the robe, we need to consider both the blue fiber and the white fiber.
+
+1. The blue fiber is 2 bolts.
+2. The white fiber is half as much as the blue fiber. Since the blue fiber is 2 bolts, half of that is \( \frac{2}{2} = 1 \) bolt.
+
+Now, we add the amount of blue fiber and the amount of white fiber to find the total number of bolts:
+
+\[ 2 \text{ bolts of blue fiber} + 1 \text{ bolt of white fiber} = 3 \text{ bolts} \]
+
+So, the total number of bolts needed for the robe is 3.
+
+####",3.0,True,False,True,81,3.1604938271604937,8,708.9272952079773,0.27238400583155453,4662.382984161377,204.63417530059814,39.519504,206.364672,2.184,59.55555555555556,20.381824,0,5.607860235031694,2.674567699432373,12.77240800857544,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0001,math,55,dual,threshold,0.9,int8_abs,3,"To determine the total number of bolts needed for the robe, we need to consider both the blue fiber and the white fiber.
+
+1. The blue fiber is 2 bolts.
+2. The white fiber is half as much as the blue fiber. Since the blue fiber is 2 bolts, half of that is \( \frac{2}{2} = 1 \) bolt.
+
+Now, we add the amount of blue fiber and the amount of white fiber to find the total number of bolts:
+
+\[ 2 \text{ bolts of blue fiber} + 1 \text{ bolt of white fiber} = 3 \text{ bolts} \]
+
+So, the total number of bolts needed for the robe is 3.
+
+####",3.0,True,False,True,83,3.0843373493975905,8,718.3400020599365,6.2044160813093185,4737.074977874756,208.23568034172058,20.032352,211.460096,2.2,58.89156626506024,10.195952,0,5.7026938979979604,2.674567699432373,12.77198839187622,True,True
+K5_dual_thr0.9_int4,gsm8k_0001,math,55,dual,threshold,0.9,int4_group,3,"To determine the total number of bolts needed for the robe, we need to consider both the blue fiber and the white fiber.
+
+1. The robe takes 2 bolts of blue fiber.
+2. The robe takes half as much white fiber as blue fiber. Since it takes 2 bolts of blue fiber, half of that is:
+   \[
+   \frac{2}{2} = 1 \text{ bolt of white fiber}
+   \]
+
+Now, we add the bolts of blue fiber and the bolts of white fiber to find the total number of bolts:
+\[
+2 \text{ bolts of blue fiber} + 1 \text{ bolt of white fiber} = 3 \text{ bolts}
+\]
+
+Therefore, the total number of bolts needed for the robe is 3.
+
+####",3.0,True,False,False,79,3.240506329113924,8,710.7097926139832,8.65689593181014,4581.076110839844,200.96585607528687,10.054384,201.269248,2.168,60.25316455696203,5.254784,0,5.534045296953991,2.674567699432373,12.77198839187622,True,True
+F0_nocache_fixed,gsm8k_0002,math,86,none,fixed,,bf16,70000,"To determine Josh's profit from flipping the house, we need to follow these steps:
+
+1. **Calculate the new value of the house after repairs:**
+   - The original value of the house is $80,000.
+   - The repairs increased the value by 150%.
+   - 150% of $80,000 is \(1.50 \times 80,000 = 120,000\).
+   - Therefore, the new value of the house is \(80,000 + 120,000 = 200,000\).
+
+2. **Determine the profit:**
+   - Profit is the difference between the new value of the house and the original purchase price.
+   - The original purchase price is $80,000.
+   - The new value is $200,000.
+   - Profit is \(200,000 - 80,000 = 120,000\).
+
+#### Josh's profit is $120,000.",120000.0,False,True,False,256,1.0,256,2690.323230743408,0.7004160173237324,18217.34831237793,798.9705295562744,717.23008,717.225984,3.584,342.0,717.23008,0,21.848244298016652,2.6440348625183105,12.515857696533203,False,False
+K2_dual_thr0.9,gsm8k_0002,math,86,dual,threshold,0.9,bf16,70000,"To determine Josh's profit from flipping the house, we need to follow these steps:
+
+1. **Calculate the new value of the house after repairs:**
+   - The original value of the house is $80,000.
+   - The repairs increased the value by 150%.
+   - 150% of $80,000 is \(1.50 \times 80,000 = 120,000\).
+   - Therefore, the new value of the house is \(120,000 + 50,000 = 170,000\).
+
+2. **Determine the total cost of the house:**
+   - Josh bought the house for $80,000.
+
+3. **Calculate the profit:**
+   - Profit is the difference between the new value of the house and the original cost.
+   - Profit = \(170,000 - 80,000 = 90,000\).
+
+So, Josh's profit from flipping the house is \(90,000\).",90000.0,False,False,True,92,2.782608695652174,8,833.3389792442322,0.38604800612665713,5366.779403686523,235.24352097511292,44.43488,257.753088,2.272,58.95652173913044,22.41344,0,6.47309781704098,2.6805648803710938,12.736017227172852,False,False
+K4_dual_thr0.9_int8abs,gsm8k_0002,math,86,dual,threshold,0.9,int8_abs,70000,"To determine Josh's profit from flipping the house, we need to follow these steps:
+
+1. **Calculate the new value of the house after repairs:**
+   - The original value of the house is $80,000.
+   - The repairs increased the value by 150%.
+   - 150% of $80,000 is \(1.50 \times 80,000 = 120,000\).
+   - Therefore, the new value of the house is \(80,000 + 120,000 = 200,000\).
+
+2. **Determine the profit:**
+   - The profit is the difference between the new value of the house and the original purchase price.
+   - The original purchase price is $80,000.
+   - Therefore, the profit is \(200,000 - 80,000 = 120,000\).
+
+So, Josh's profit is $120,000.
+
+#### 120,000",120000.0,False,False,False,86,2.9767441860465116,8,790.0914525985718,8.72550405561924,5149.084674835205,221.06601667404175,21.442112,240.943104,2.224,60.83720930232558,11.212256,0,6.2069284790195525,2.6805648803710938,12.736017227172852,False,False
+K5_dual_thr0.9_int4,gsm8k_0002,math,86,dual,threshold,0.9,int4_group,70000,"To determine Josh's profit from flipping the house, we need to follow these steps:
+
+1. **Calculate the new value of the house after repairs:**
+   - The original value of the house is $80,000.
+   - The repairs increased the value by 150%.
+   - 150% of $80,000 is calculated as \( 1.5 \times 80,000 = 120,000 \).
+   - Therefore, the new value of the house is \( 80,000 + 120,000 = 200,000 \).
+
+2. **Calculate the profit:**
+   - Profit is the difference between the new value of the house and the original purchase price.
+   - The original purchase price is $80,000.
+   - Therefore, the profit is \( 200,000 - 80,000 = 120,000 \).
+
+So, Josh's profit is:
+
+\[
+\boxed{120000}
+\]",120000.0,False,False,False,88,2.909090909090909,8,780.8255701065063,8.634368043392897,5146.538822174072,220.7743363380432,11.18656,246.546432,2.24,60.18181818181818,5.77856,0,6.195101762888953,2.6805648803710938,12.735788345336914,False,False
+F0_nocache_fixed,gsm8k_0003,math,64,none,fixed,,bf16,540,"To determine the total distance James runs in a week, we need to break down the problem into smaller steps.
+
+1. **Calculate the distance James runs in one day:**
+   - James runs 3 sprints each day.
+   - Each sprint is 60 meters.
+   - Therefore, the distance he runs in one day is:
+     \[
+     3 \text{ sprints} \times 60 \text{ meters/sprint} = 180 \text{ meters/day}
+     \]
+
+2. **Calculate the distance James runs in one week:**
+   - James runs 3 days a week.
+   - Therefore, the distance he runs in one week is:
+     \[
+     180 \text{ meters/day} \times 3 \text{ days/week} = 540 \text{ meters/week}
+     \]
+
+So, James runs a total of 540 meters a week.",540.0,True,True,False,256,1.0,256,2638.8437128067017,0.7024640173185617,17726.9608001709,797.7220799922943,671.092736,671.08864,3.584,320.0,671.092736,0,21.29859191295691,2.6423254013061523,12.505323886871338,True,True
+K2_dual_thr0.9,gsm8k_0003,math,64,dual,threshold,0.9,bf16,540,"To determine the total distance James runs in a week, we need to break down the problem into smaller steps.
+
+1. **Calculate the distance James runs in one day:**
+   - James runs 3 sprints each day.
+   - Each sprint is 60 meters.
+   - Therefore, the distance he runs in one day is:
+     \[
+     3 \text{ sprints} \times 60 \text{ meters/sprint} = 180 \text{ meters/day}
+     \]
+
+2. **Calculate the distance James runs in one week:**
+   - James runs 3 times a week.
+   - Therefore, the distance he runs in one week is:
+     \[
+     180 \text{ meters/day} \times 3 \text{ days/week} = 540 \text{ meters/week}
+     \]
+
+So, James runs a total of 540 meters a week.",540.0,True,False,True,71,3.6056338028169015,8,610.5139813423157,0.24166400427930057,4012.9624786376953,177.02761697769165,37.487728,186.12224,2.104,64.45070422535211,20.971648,0,4.828360585030168,2.6765055656433105,12.779402256011963,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0003,math,64,dual,threshold,0.9,int8_abs,540,"To determine the total distance James runs in a week, we need to break down the problem into smaller steps.
+
+1. **Calculate the distance James runs in one day:**
+   - James runs 3 sprints each day.
+   - Each sprint is 60 meters.
+   - Therefore, the distance he runs in one day is:
+     \[
+     3 \text{ sprints} \times 60 \text{ meters/sprint} = 180 \text{ meters/day}
+     \]
+
+2. **Calculate the distance James runs in one week:**
+   - James runs 3 times a week.
+   - Therefore, the distance he runs in one week is:
+     \[
+     180 \text{ meters/day} \times 3 \text{ days/week} = 540 \text{ meters/week}
+     \]
+
+So, James runs a total of 540 meters a week.",540.0,True,False,True,70,3.657142857142857,8,601.3598437309265,5.067775998264551,3967.7401008605957,175.80009531974792,18.622432,183.5008,2.096,64.91428571428571,10.491008,0,4.777669036062434,2.6765055656433105,12.711561679840088,True,True
+K5_dual_thr0.9_int4,gsm8k_0003,math,64,dual,threshold,0.9,int4_group,540,"To determine the total distance James runs in a week, we need to break down the problem into smaller steps.
+
+1. **Calculate the distance James runs in one day:**
+   - James runs 3 sprints each day.
+   - Each sprint is 60 meters.
+   - Therefore, the distance he runs in one day is:
+     \[
+     3 \text{ sprints} \times 60 \text{ meters/sprint} = 180 \text{ meters/day}
+     \]
+
+2. **Calculate the distance James runs in one week:**
+   - James runs 3 times a week.
+   - Therefore, the distance he runs in one week is:
+     \[
+     180 \text{ meters/day} \times 3 \text{ days/week} = 540 \text{ meters/week}
+     \]
+
+So, James runs a total of 540 meters in a week.",540.0,True,False,False,70,3.657142857142857,8,604.3535661697388,5.190656028687954,3949.590431213379,174.8986566066742,9.598048,183.5008,2.096,64.91428571428571,5.406848,0,4.762888997793198,2.6765055656433105,12.711775302886963,True,True
+F0_nocache_fixed,gsm8k_0004,math,139,none,fixed,,bf16,20,"To determine how many cups of feed Wendi needs to give her chickens in the final meal of the day, we can follow these steps:
+
+1. **Calculate the total amount of feed needed for the day:**
+   - Each chicken needs 3 cups of feed per day.
+   - Wendi has 20 chickens.
+   - Total feed needed for the day = 20 chickens * 3 cups/chicken = 60 cups.
+
+2. **Calculate the total amount of feed given in the first two meals:**
+   - Morning feed: 15 cups
+   - Afternoon feed: 25 cups
+   - Total feed given in the first two meals = 15 cups + 25 cups = 40 cups.
+
+3. **Calculate the amount of feed needed for the final meal:**
+   - Total feed needed for the day: 60 cups
+   - Feed given in the first two meals: 40 cups
+   - Feed needed for the final meal = 60 cups - 40 cups = 20 cups.
+
+Therefore, Wendi needs to give **20 cups** of feed in the final meal of the day.",20.0,True,True,False,256,1.0,256,2931.042179107666,0.6850560158491135,20728.25217437744,831.0392968654633,828.379136,828.37504,3.584,395.0,828.379136,0,24.64725943398662,2.6505050659179688,12.54264211654663,True,True
+K2_dual_thr0.9,gsm8k_0004,math,139,dual,threshold,0.9,bf16,20,"To determine how many cups of feed Wendi needs to give her chickens in the final meal of the day, we can follow these steps:
+
+1. **Calculate the total amount of feed needed for the day:**
+   - Each chicken needs 3 cups of feed per day.
+   - Wendi has 20 chickens.
+   - Total feed needed for the day = 20 chickens * 3 cups/chicken = 60 cups.
+
+2. **Calculate the total amount of feed given in the morning and afternoon meals:**
+   - Morning meal: 15 cups
+   - Afternoon meal: 25 cups
+   - Total feed given in morning and afternoon = 15 cups + 25 cups = 40 cups.
+
+3. **Calculate the amount of feed needed for the final meal:**
+   - Total feed needed for the day = 60 cups
+   - Total feed given in morning and afternoon = 40 cups
+   - Feed needed for the final meal = 60 cups - 40 cups = 20 cups.
+
+Therefore, Wendi needs to give **20 cups** of feed in the final meal of the day.",20.0,True,False,True,85,3.011764705882353,8,758.4232940673828,0.24371200613677502,4912.0598220825195,214.0684790611267,46.073168,275.0464,2.216,66.16470588235295,25.886848,0,5.917717830045149,2.693394184112549,12.795289516448975,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0004,math,139,dual,threshold,0.9,int8_abs,20,"To determine how many cups of feed Wendi needs to give her chickens in the final meal of the day, we can follow these steps:
+
+1. **Calculate the total amount of feed needed for the day:**
+   - Each chicken needs 3 cups of feed per day.
+   - Wendi has 20 chickens.
+   - Total feed needed per day = 20 chickens * 3 cups/chicken = 60 cups.
+
+2. **Calculate the total amount of feed given in the morning and afternoon meals:**
+   - Morning meal: 15 cups
+   - Afternoon meal: 25 cups
+   - Total feed given in morning and afternoon = 15 cups + 25 cups = 40 cups.
+
+3. **Calculate the amount of feed needed for the final meal:**
+   - Total feed needed per day = 60 cups
+   - Total feed given in morning and afternoon = 40 cups
+   - Feed needed for the final meal = 60 cups - 40 cups = 20 cups.
+
+Therefore, Wendi needs to give her chickens **20 cups** of feed in the final meal of the day.",20.0,True,False,False,81,3.1604938271604937,8,720.621503829956,6.490112043917179,4824.89376449585,203.6869444847107,22.523904,262.10304,2.184,67.85185185185185,12.949808,0,5.7883978330064565,2.693394184112549,12.795716762542725,True,True
+K5_dual_thr0.9_int4,gsm8k_0004,math,139,dual,threshold,0.9,int4_group,20,"To determine how many cups of feed Wendi needs to give her chickens in the final meal of the day, we can follow these steps:
+
+1. **Calculate the total amount of feed needed for the day:**
+   - Each chicken needs 3 cups of feed per day.
+   - Wendi has 20 chickens.
+   - Total feed needed per day = 20 chickens * 3 cups/chicken = 60 cups.
+
+2. **Calculate the total amount of feed given in the morning and afternoon meals:**
+   - Morning meal: 15 cups
+   - Afternoon meal: 25 cups
+   - Total feed given in morning and afternoon = 15 cups + 25 cups = 40 cups.
+
+3. **Calculate the amount of feed needed for the final meal:**
+   - Total feed needed per day = 60 cups
+   - Total feed given in morning and afternoon = 40 cups
+   - Feed needed for the final meal = 60 cups - 40 cups = 20 cups.
+
+Therefore, Wendi needs to give her chickens **20 cups** of feed in the final meal of the day.",20.0,True,False,False,81,3.1604938271604937,8,727.0494689941406,8.808447998017073,4784.569313049316,205.95017647743225,11.608848,262.10304,2.184,67.85185185185185,6.674048,0,5.760255035944283,2.693394184112549,12.795716762542725,True,True
+F0_nocache_fixed,gsm8k_0005,math,85,none,fixed,,bf16,64,"To determine how much Kylar needs to pay for 16 glasses, we need to consider the cost of each glass and the discount on every second glass.
+
+1. **Cost of the first glass:**
+   - The first glass costs $5.
+
+2. **Cost of every second glass:**
+   - Every second glass costs 60% of the price of the first glass.
+   - Therefore, the cost of every second glass is \( 0.6 \times 5 = 3 \) dollars.
+
+3. **Total cost for 16 glasses:**
+   - The first 8 glasses are priced at $5 each.
+   - The next 8 glasses are priced at $3 each.
+
+   - The cost for the first 8 glasses is \( 8 \times 5 = 40 \) dollars.
+   - The cost for the next 8 glasses is \( 8 \times 3 = 24 \) dollars.
+
+   - Adding these together, the total cost is \( 40 + 24 = 64 \) dollars.
+
+Therefore, Kylar needs to pay $64 for the 16 glasses.",16.0,False,True,False,256,1.0,256,2670.5371809005737,0.6819840143434703,18267.801651000977,788.5493440628052,715.132928,715.128832,3.584,341.0,715.132928,0,21.866958311991766,2.644069194793701,12.515378952026367,False,True
+K2_dual_thr0.9,gsm8k_0005,math,85,dual,threshold,0.9,bf16,64,"To determine how much Kylar needs to pay for 16 glasses, we can break down the problem into smaller steps:
+
+1. **Cost of the first glass:**
+   - The first glass costs $5.
+
+2. **Cost of every second glass:**
+   - Every second glass costs 60% of the price of the first glass.
+   - Therefore, the cost of every second glass is \(0.6 \times 5 = 3\) dollars.
+
+3. **Total cost for 16 glasses:**
+   - There are 8 pairs of glasses in 16 glasses.
+   - Each pair consists of a first glass and a second glass.
+   - The cost for each pair is \(5 + 3 = 8\) dollars.
+   - Therefore, the total cost for 8 pairs is \(8 \times 8 = 64\) dollars.
+
+#### 64",64.0,True,False,True,118,2.169491525423729,8,1009.946629524231,0.3993600083049387,6677.334720611572,292.34400033950806,51.185504,329.629696,2.48,52.94915254237288,22.347904,0,8.024662753101438,2.680492401123047,12.73505687713623,False,True
+K4_dual_thr0.9_int8abs,gsm8k_0005,math,85,dual,threshold,0.9,int8_abs,64,"To determine how much Kylar needs to pay for 16 glasses, we can break down the problem into steps:
+
+1. **Cost of the first glass:**
+   - The first glass costs $5.
+
+2. **Cost of every second glass:**
+   - Every second glass costs 60% of the price of the first glass.
+   - Therefore, the cost of every second glass is \(0.6 \times 5 = 3\) dollars.
+
+3. **Total cost for 16 glasses:**
+   - There are 8 pairs of glasses in 16 glasses.
+   - Each pair consists of a first glass and a second glass.
+   - The cost for each pair is \(5 + 3 = 8\) dollars.
+   - Therefore, the total cost for 8 pairs is \(8 \times 8 = 64\) dollars.
+
+#### 64",64.0,True,False,False,111,2.3063063063063063,8,985.9762840270996,10.37004804983735,6609.12495803833,279.3104000091553,24.688128,310.075392,2.424,54.270270270270274,11.179472,0,7.930895116878673,2.680492401123047,12.734789848327637,False,True
+K5_dual_thr0.9_int4,gsm8k_0005,math,85,dual,threshold,0.9,int4_group,64,"To determine how much Kylar needs to pay for 16 glasses, we need to consider the cost of the first glass and the discounted price for every second glass.
+
+1. **Cost of the first glass:**
+   - The first glass costs $5.
+
+2. **Cost of every second glass:**
+   - Every second glass costs 60% of the price of a regular glass.
+   - Therefore, the cost of every second glass is \(0.60 \times 5 = 3\) dollars.
+
+3. **Total cost calculation:**
+   - Kylar wants to buy 16 glasses.
+   - The first glass costs $5.
+   - The remaining 15 glasses are all $3 each.
+
+   Let's calculate the total cost:
+   - Cost of the first glass: $5
+   - Cost of the remaining 15 glasses: \(15 \times 3 = 45\) dollars
+
+   Adding these together:
+   - Total cost = \(5 + 45 = 50\) dollars
+
+Therefore, Kylar needs to pay \boxed{50} for 16 glasses.",16.0,False,False,False,124,2.064516129032258,8,1120.3233604431152,13.831167936325073,7189.645324707031,311.8342077732086,13.603264,346.390528,2.528,51.935483870967744,5.761664,0,8.687732537975535,2.680492401123047,12.734789848327637,False,True
+F0_nocache_fixed,gsm8k_0006,math,72,none,fixed,,bf16,260,"To determine the total number of sheep that Toulouse, Charleston, and Seattle have together, we will follow these steps:
+
+1. **Determine the number of sheep Charleston has:**
+   - Seattle has 20 sheep.
+   - Charleston has 4 times as many sheep as Seattle.
+   - Therefore, Charleston has \(4 \times 20 = 80\) sheep.
+
+2. **Determine the number of sheep Toulouse has:**
+   - Toulouse has twice as many sheep as Charleston.
+   - Therefore, Toulouse has \(2 \times 80 = 160\) sheep.
+
+3. **Calculate the total number of sheep:**
+   - Seattle has 20 sheep.
+   - Charleston has 80 sheep.
+   - Toulouse has 160 sheep.
+   - The total number of sheep is \(20 + 80 + 160 = 260\).
+
+Thus, the total number of sheep that Toulouse, Charleston, and Seattle have together is 260.",260.0,True,True,False,256,1.0,256,2679.7733755111694,0.7024640173185617,17942.6293258667,796.1234564781189,687.869952,687.865856,3.584,328.0,687.869952,0,21.557983156992123,2.6430773735046387,12.5091552734375,True,True
+K2_dual_thr0.9,gsm8k_0006,math,72,dual,threshold,0.9,bf16,260,"To determine the total number of sheep that Toulouse, Charleston, and Seattle have together, we will follow these steps:
+
+1. **Determine the number of sheep in Charleston:**
+   - Seattle has 20 sheep.
+   - Charleston has 4 times as many sheep as Seattle.
+   - Therefore, the number of sheep in Charleston is \( 4 \times 20 = 80 \).
+
+2. **Determine the number of sheep in Toulouse:**
+   - Toulouse has twice as many sheep as Charleston.
+   - Therefore, the number of sheep in Toulouse is \( 2 \times 80 = 160 \).
+
+3. **Calculate the total number of sheep:**
+   - Seattle has 20 sheep.
+   - Charleston has 80 sheep.
+   - Toulouse has 160 sheep.
+   - The total number of sheep is \( 20 + 80 + 160 = 260 \).
+
+Thus, the total number of sheep that Toulouse, Charleston, and Seattle have together is \( 260 \).
+
+####
+\boxed{260}\)",260.0,True,False,True,61,4.19672131147541,8,545.8791675567627,0.3317760059144348,3535.5829734802246,154.7120645046234,35.390416,163.905536,2.024,70.81967213114754,21.495936,0,4.263341740006581,2.678112030029297,12.720191955566406,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0006,math,72,dual,threshold,0.9,int8_abs,260,"To determine the total number of sheep that Toulouse, Charleston, and Seattle have together, we need to follow these steps:
+
+1. **Identify the number of sheep in each city:**
+   - Seattle has 20 sheep.
+   - Charleston has 4 times as many sheep as Seattle.
+   - Toulouse has twice as many sheep as Charleston.
+
+2. **Calculate the number of sheep in each city:**
+   - Charleston has 4 times as many sheep as Seattle:
+     \[
+     \text{Number of sheep in Charleston} = 4 \times 20 = 80
+     \]
+   - Toulouse has twice as many sheep as Charleston:
+     \[
+     \text{Number of sheep in Toulouse} = 2 \times 80 = 160
+     \]
+
+3. **Sum the number of sheep in all three cities:**
+   \[
+   \text{Total number of sheep} = 20 + 80 + 160 = 260
+   \]
+
+Therefore, the total number of sheep that Toulouse, Charleston, and Seattle have together is 260.",260.0,True,False,False,55,4.654545454545454,8,491.39222621917725,5.014528028666973,3186.1976623535156,140.31456089019775,16.917424,147.78368,1.976,75.05454545454545,10.75328,0,3.8470406921114773,2.678112030029297,12.720191955566406,True,True
+K5_dual_thr0.9_int4,gsm8k_0006,math,72,dual,threshold,0.9,int4_group,260,"To determine the total number of sheep that Toulouse, Charleston, and Seattle have together, we will follow these steps:
+
+1. **Determine the number of sheep in Charleston:**
+   - Seattle has 20 sheep.
+   - Charleston has 4 times as many sheep as Seattle.
+   - Therefore, the number of sheep in Charleston is \( 4 \times 20 = 80 \).
+
+2. **Determine the number of sheep in Toulouse:**
+   - Toulouse has twice as many sheep as Charleston.
+   - Therefore, the number of sheep in Toulouse is \( 2 \times 80 = 160 \).
+
+3. **Calculate the total number of sheep:**
+   - Seattle has 20 sheep.
+   - Charleston has 80 sheep.
+   - Toulouse has 160 sheep.
+   - The total number of sheep is \( 20 + 80 + 160 = 260 \).
+
+Thus, the total number of sheep that Toulouse, Charleston, and Seattle have together is \(\boxed{260}\).",260.0,True,False,False,60,4.266666666666667,8,522.5717449188232,4.336640004068613,3437.5882568359375,151.67391991615295,9.057216,161.21856,2.016,71.46666666666667,5.542016,0,4.141956893960014,2.678112030029297,12.720191955566406,True,True
+F0_nocache_fixed,gsm8k_0007,math,99,none,fixed,,bf16,160,"1. Carla is downloading a 200 GB file.
+2. Normally, she can download 2 GB per minute.
+3. 40% of the way through the download, she needs to restart, which takes 20 minutes.
+4. Calculate 40% of the total download time:
+   - 40% of 200 GB = 80 GB
+   - Time to download 80 GB at 2 GB/minute = 80 GB / 2 GB/minute = 40 minutes
+5. After the restart, she needs to download the remaining 60% of the file:
+   - 60% of 200 GB = 120 GB
+   - Time to download 120 GB at 2 GB/minute = 120 GB / 2 GB/minute = 60 minutes
+6. Add the restart time to the total download time:
+   - Total time = 40 minutes (first part) + 60 minutes (second part) + 20 minutes (restart) = 120 minutes
+
+#### The final answer is 120 minutes.",120.0,False,True,False,256,1.0,256,2722.665539741516,0.6891520163044333,18638.013595581055,800.9401288032532,744.493056,744.48896,3.584,355.0,744.493056,0,22.30828050803393,2.6465258598327637,12.52208137512207,False,False
+K2_dual_thr0.9,gsm8k_0007,math,99,dual,threshold,0.9,bf16,160,"1. **Calculate the time to download the first 40% of the file:**
+   - Download speed: 2 GB/minute
+   - Amount to be downloaded: 200 GB * 40% = 80 GB
+   - Time to download 80 GB: 80 GB / 2 GB/minute = 40 minutes
+
+2. **Calculate the time to download the remaining 60% of the file:**
+   - Download speed: 2 GB/minute
+   - Amount to be downloaded: 200 GB * 60% = 120 GB
+   - Time to download 120 GB: 120 GB / 2 GB/minute = 60 minutes
+
+3. **Add the time for the restart:**
+   - Time for restart: 20 minutes
+
+4. **Calculate the total download time:**
+   - Total time = Time for first part + Time for second part + Time for restart
+   - Total time = 40 minutes + 60 minutes + 20 minutes = 120 minutes
+
+#### The total download time is 120 minutes.",120.0,False,False,True,84,3.0476190476190474,8,744.1400957107544,0.29593600588850677,4906.549205780029,211.6729600429535,43.189568,244.28544,2.208,62.76190476190476,23.265408,0,5.89876622101292,2.685588836669922,12.754796028137207,False,False
+K4_dual_thr0.9_int8abs,gsm8k_0007,math,99,dual,threshold,0.9,int8_abs,160,"1. **Calculate the time to download the first 40% of the file:**
+   - Carla can download 2 GB per minute.
+   - 40% of 200 GB is 80 GB.
+   - Time to download 80 GB = 80 GB / 2 GB/minute = 40 minutes.
+
+2. **Calculate the time to download the remaining 60% of the file:**
+   - Carla can download 2 GB per minute.
+   - 60% of 200 GB is 120 GB.
+   - Time to download 120 GB = 120 GB / 2 GB/minute = 60 minutes.
+
+3. **Add the time for the restart:**
+   - The restart takes 20 minutes.
+
+4. **Calculate the total time:**
+   - Total time = Time to download the first 40% + Time to download the remaining 60% + Time for the restart
+   - Total time = 40 minutes + 60 minutes + 20 minutes = 120 minutes
+
+#### 120 minutes",120.0,False,False,False,85,3.011764705882353,8,737.6688313484192,5.709824066609144,4821.648895263672,212.2155840396881,21.737152,247.1936,2.216,62.4,11.638448,0,5.81243926496245,2.685588836669922,12.828897476196289,False,False
+K5_dual_thr0.9_int4,gsm8k_0007,math,99,dual,threshold,0.9,int4_group,160,"1. **Calculate the time to download the first 40% of the file:**
+   - Download rate: 2 GB/minute
+   - 40% of 200 GB: \( 0.4 \times 200 = 80 \) GB
+   - Time to download 80 GB: \( \frac{80}{2} = 40 \) minutes
+
+2. **Calculate the time to download the remaining 60% of the file:**
+   - Download rate: 2 GB/minute
+   - 60% of 200 GB: \( 0.6 \times 200 = 120 \) GB
+   - Time to download 120 GB: \( \frac{120}{2} = 60 \) minutes
+
+3. **Add the time for the restart:**
+   - Time for restart: 20 minutes
+
+4. **Calculate the total download time:**
+   - Total time: \( 40 + 60 + 20 = 120 \) minutes
+
+#### Therefore, it takes Carla 120 minutes to download the file.",120.0,False,False,False,88,2.909090909090909,8,739.5458245277405,5.5674879886209965,4913.571838378906,216.7039031982422,11.406208,255.91808,2.24,61.36363636363637,5.998208,0,5.912045991979539,2.685588836669922,12.829675674438477,False,False
+F0_nocache_fixed,gsm8k_0008,math,133,none,fixed,,bf16,45,"To determine how far John is from home at the end of the 4 hours, we need to calculate the distance he covers during each segment of his trip and then sum these distances.
+
+1. **First Segment:**
+   - John drives for 3 hours at a speed of 60 mph.
+   - Distance = Speed × Time = 60 mph × 3 hours = 180 miles.
+
+2. **Second Segment:**
+   - John drives for 0.5 hours at a speed of 30 mph.
+   - Distance = Speed × Time = 30 mph × 0.5 hours = 15 miles.
+
+3. **Third Segment:**
+   - John drives for 1 hour at a speed of 80 mph.
+   - Distance = Speed × Time = 80 mph × 1 hour = 80 miles.
+
+Now, we sum the distances from each segment:
+- Total Distance = 180 miles + 15 miles + 80 miles = 275 miles.
+
+Therefore, at the end of the 4 hours, John is \boxed{275} miles from home.",275.0,False,True,False,256,1.0,256,2897.021216392517,0.7229440179653466,20671.257179260254,817.6647348403931,815.796224,815.792128,3.584,389.0,815.796224,0,24.54003412486054,2.649913787841797,12.538360118865967,False,False
+K2_dual_thr0.9,gsm8k_0008,math,133,dual,threshold,0.9,bf16,45,"To determine how far John is from home at the end of the 4 hours, we need to calculate the distance he covers in each segment of his journey and then sum these distances.
+
+1. **First Segment:**
+   - John drives for 3 hours at a speed of 60 mph.
+   - Distance = Speed × Time = 60 mph × 3 hours = 180 miles.
+
+2. **Second Segment:**
+   - John drives for half an hour at a speed of 30 mph.
+   - Distance = Speed × Time = 30 mph × 0.5 hours = 15 miles.
+
+3. **Third Segment:**
+   - John drives for 1 hour at a speed of 80 mph.
+   - Distance = Speed × Time = 80 mph × 1 hour = 80 miles.
+
+Now, we sum the distances from all segments:
+- Total Distance = 180 miles + 15 miles + 80 miles = 275 miles.
+
+Therefore, John is 275 miles from home at the end of the 4 hours.
+
+####275",275.0,False,False,True,76,3.3684210526315788,8,665.9829149246216,0.2519040054176003,4386.662826538086,191.22684812545776,43.320512,242.188288,2.144,69.57894736842105,25.493632,0,5.277383674168959,2.6922497749328613,12.787601947784424,False,False
+K4_dual_thr0.9_int8abs,gsm8k_0008,math,133,dual,threshold,0.9,int8_abs,45,"To determine how far John is from home at the end of the 4 hours, we need to calculate the distance he covers during each segment of his journey and then sum these distances.
+
+1. **First Segment:**
+   - John drives for 3 hours at a speed of 60 mph.
+   - Distance = Speed × Time = 60 mph × 3 hours = 180 miles.
+
+2. **Second Segment:**
+   - John drives for half an hour at a speed of 30 mph.
+   - Distance = Speed × Time = 30 mph × 0.5 hours = 15 miles.
+
+3. **Third Segment:**
+   - John drives for 1 hour at a speed of 80 mph.
+   - Distance = Speed × Time = 80 mph × 1 hour = 80 miles.
+
+Now, we sum the distances from all segments:
+- Total Distance = 180 miles + 15 miles + 80 miles = 275 miles.
+
+Therefore, John is 275 miles from home at the end of the 4 hours.
+
+####275",275.0,False,False,False,74,3.4594594594594597,8,650.7858257293701,5.672960020601749,4298.042610168457,187.47324776649475,21.409136,235.814912,2.128,70.5945945945946,12.753104,0,5.17559023713693,2.6922497749328613,12.78721284866333,False,False
+K5_dual_thr0.9_int4,gsm8k_0008,math,133,dual,threshold,0.9,int4_group,45,"To determine how far John is from home at the end of the 4 hours, we need to calculate the distance he covers during each segment of his journey and then sum these distances.
+
+1. **First Segment:**
+   - John drives for 3 hours at a speed of 60 mph.
+   - Distance = Speed × Time = 60 mph × 3 hours = 180 miles.
+
+2. **Second Segment:**
+   - John drives for half an hour at a speed of 30 mph.
+   - Distance = Speed × Time = 30 mph × 0.5 hours = 15 miles.
+
+3. **Third Segment:**
+   - John drives for 1 hour at a speed of 80 mph.
+   - Distance = Speed × Time = 80 mph × 1 hour = 80 miles.
+
+Now, we sum the distances from all segments:
+- Total distance = 180 miles + 15 miles + 80 miles = 275 miles.
+
+Therefore, John is 275 miles from home at the end of the 4 hours.
+
+####
+
+####",4.0,False,False,False,72,3.5555555555555554,8,902.7158703804016,18.931712098419666,5698.687721252441,203.8680956363678,10.899072,229.441536,2.112,71.66666666666667,6.572672,0,6.863727803109214,2.6922497749328613,12.787327289581299,False,False
+F0_nocache_fixed,gsm8k_0009,math,88,none,fixed,,bf16,460,"To determine Eliza's earnings for the week, we need to break down her earnings into regular hours and overtime hours.
+
+1. **Regular Hours:**
+   - Eliza works the first 40 hours at her regular rate of $10 per hour.
+   - Earnings from regular hours = 40 hours * $10/hour = $400.
+
+2. **Overtime Hours:**
+   - Eliza worked a total of 45 hours this week.
+   - Overtime hours = 45 hours - 40 hours = 5 hours.
+   - Her overtime rate is 1.2 times her regular hourly rate.
+   - Overtime rate = 1.2 * $10/hour = $12/hour.
+   - Earnings from overtime hours = 5 hours * $12/hour = $60.
+
+3. **Total Earnings:**
+   - Total earnings = Earnings from regular hours + Earnings from overtime hours
+   - Total earnings = $400 + $60 = $460
+
+Therefore, Eliza's earnings for this week are $460.
+
+#### Final Answer: **$460**",460.0,True,True,False,256,1.0,256,2673.3770895004272,0.712704018689692,18319.425415039062,787.0832958221436,721.424384,721.420288,3.584,344.0,721.424384,0,21.920321424026042,2.6444201469421387,12.516815185546875,True,True
+K2_dual_thr0.9,gsm8k_0009,math,88,dual,threshold,0.9,bf16,460,"To calculate Eliza's earnings for the week, we need to break down her regular hours and overtime hours.
+
+1. **Regular hours:**
+   - Eliza works the first 40 hours at a rate of $10 per hour.
+   - Earnings from regular hours = 40 hours * $10/hour = $400.
+
+2. **Overtime hours:**
+   - Eliza worked 45 hours in total, so the number of overtime hours is 45 hours - 40 hours = 5 hours.
+   - Her overtime rate is 1.2 times her regular hourly rate, which is 1.2 * $10/hour = $12/hour.
+   - Earnings from overtime hours = 5 hours * $12/hour = $60.
+
+3. **Total earnings:**
+   - Total earnings = Earnings from regular hours + Earnings from overtime hours
+   - Total earnings = $400 + $60 = $460
+
+Therefore, Eliza's earnings for this week are $460.",460.0,True,False,True,99,2.585858585858586,8,892.8141164779663,0.44646400725468993,5880.23526763916,247.83814406394958,46.401072,278.986752,2.328,57.21212121212121,22.544512,0,7.060485318070278,2.681163787841797,12.739646911621094,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0009,math,88,dual,threshold,0.9,int8_abs,460,"To calculate Eliza's earnings for the week, we need to break down her earnings into regular hours and overtime hours.
+
+1. **Regular hours:**
+   - Eliza works 40 hours at her regular rate of $10 per hour.
+   - Earnings from regular hours = 40 hours * $10/hour = $400.
+
+2. **Overtime hours:**
+   - Eliza works 45 hours in total, and she works 40 hours at her regular rate.
+   - Overtime hours = 45 hours - 40 hours = 5 hours.
+   - Overtime rate is 1.2 times her regular rate, so 1.2 * $10/hour = $12/hour for overtime.
+   - Earnings from overtime hours = 5 hours * $12/hour = $60.
+
+3. **Total earnings:**
+   - Total earnings = Earnings from regular hours + Earnings from overtime hours
+   - Total earnings = $400 + $60 = $460.
+
+Therefore, Eliza's earnings for this week are $460.
+
+#### Answer: $460",460.0,True,False,False,99,2.585858585858586,8,873.0570893287659,8.042496018111706,5701.324813842773,250.3492476940155,23.212656,278.986752,2.328,57.21212121212121,11.277824,0,6.874573901994154,2.681163787841797,12.739738464355469,True,True
+K5_dual_thr0.9_int4,gsm8k_0009,math,88,dual,threshold,0.9,int4_group,460,"To calculate Eliza's earnings for the week, we need to break down her regular hours and overtime hours.
+
+1. **Regular Hours:**
+   - Eliza works 40 hours at her regular rate of $10 per hour.
+   - Earnings from regular hours = 40 hours * $10/hour = $400.
+
+2. **Overtime Hours:**
+   - Eliza worked 45 hours in total, so she worked 45 hours - 40 hours = 5 hours of overtime.
+   - Her overtime rate is 1.2 times her regular hourly rate.
+   - Overtime rate = 1.2 * $10/hour = $12/hour.
+   - Earnings from overtime hours = 5 hours * $12/hour = $60.
+
+3. **Total Earnings:**
+   - Total earnings = Earnings from regular hours + Earnings from overtime hours
+   - Total earnings = $400 + $60 = $460.
+
+Therefore, Eliza's total earnings for the week are $460.",460.0,True,False,False,99,2.585858585858586,8,874.9847688674927,8.416255988180637,5619.246395111084,248.11472058296204,11.963952,278.986752,2.328,57.21212121212121,5.812352,0,6.791813846910372,2.681163787841797,12.739402770996094,True,True
+F0_nocache_fixed,gsm8k_0010,math,89,none,fixed,,bf16,366,"To determine the total number of downloads over the three months, we need to calculate the number of downloads for each month and then sum them up.
+
+1. **First Month:**
+   - The program had 60 downloads.
+
+2. **Second Month:**
+   - The number of downloads in the second month was three times as many as the downloads in the first month.
+   - Therefore, the number of downloads in the second month is \(3 \times 60 = 180\).
+
+3. **Third Month:**
+   - The number of downloads in the third month reduced by 30% compared to the second month.
+   - To find the number of downloads in the third month, we calculate \(180 - (0.3 \times 180) = 180 - 54 = 126\).
+
+Now, we sum up the downloads from all three months:
+\[ 60 + 180 + 126 = 366 \]
+
+So, the total number of downloads over the three months is 366.
+
+#### Final Answer: 366 downloads.",366.0,True,True,False,256,1.0,256,2817.2727375030518,0.7127040179912001,18894.343223571777,812.3295357227325,723.521536,723.51744,3.584,345.0,723.521536,0,22.66860012593679,2.6445422172546387,12.518821716308594,True,True
+K2_dual_thr0.9,gsm8k_0010,math,89,dual,threshold,0.9,bf16,366,"To determine the total number of downloads over the three months, we need to calculate the number of downloads for each month and then sum them up.
+
+1. **First Month:**
+   - The program had 60 downloads.
+
+2. **Second Month:**
+   - The number of downloads in the second month was three times as many as the downloads in the first month.
+   - Therefore, the number of downloads in the second month is \( 3 \times 60 = 180 \).
+
+3. **Third Month:**
+   - The number of downloads in the third month reduced by 30% compared to the second month.
+   - To find the number of downloads in the third month, we calculate \( 180 - (0.30 \times 180) = 180 - 54 = 126 \).
+
+4. **Total Downloads:**
+   - We sum the downloads from all three months: \( 60 + 180 + 126 = 366 \).
+
+Thus, the total number of downloads over the three months is \( 366 \) downloads. ####",366.0,True,False,True,80,3.2,8,728.3936314582825,0.3061760051641613,4692.706455230713,203.12527990341187,41.485568,226.0992,2.176,63.3,22.610048,0,5.658659629989415,2.6813926696777344,12.740928649902344,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0010,math,89,dual,threshold,0.9,int8_abs,366,"To determine the total number of downloads over the three months, we need to calculate the number of downloads for each month and then sum them up.
+
+1. **First Month:**
+   - The program had 60 downloads.
+
+2. **Second Month:**
+   - The number of downloads in the second month was three times as many as the downloads in the first month.
+   - Therefore, the number of downloads in the second month is \( 3 \times 60 = 180 \).
+
+3. **Third Month:**
+   - The number of downloads in the third month reduced by 30% compared to the second month.
+   - To find the number of downloads in the third month, we calculate \( 180 - (0.30 \times 180) = 180 - 54 = 126 \).
+
+Now, we sum up the downloads from all three months:
+\[ 60 + 180 + 126 = 366 \]
+
+Thus, the total number of downloads over the three months is 366.
+
+#### Answer: 366",366.0,True,False,False,85,3.011764705882353,8,745.8029456138611,6.398976072669029,4891.694046020508,213.41721510887146,21.409312,240.2304,2.216,61.45882352941177,11.310608,0,5.893446351867169,2.6813926696777344,12.740928649902344,True,True
+K5_dual_thr0.9_int4,gsm8k_0010,math,89,dual,threshold,0.9,int4_group,366,"To determine the total number of downloads over the three months, we need to calculate the number of downloads for each month and then sum them up.
+
+1. **First Month:**
+   - The program had 60 downloads.
+
+2. **Second Month:**
+   - The number of downloads in the second month was three times as many as the downloads in the first month.
+   - Therefore, the number of downloads in the second month is \( 3 \times 60 = 180 \).
+
+3. **Third Month:**
+   - The number of downloads in the third month reduced by 30% compared to the second month.
+   - To find the number of downloads in the third month, we calculate \( 180 - (0.30 \times 180) = 180 - 54 = 126 \).
+
+4. **Total Downloads:**
+   - We sum the downloads from all three months: \( 60 + 180 + 126 = 366 \).
+
+Thus, the total number of downloads over the three months is \(\boxed{366}\). ####",366.0,True,False,False,78,3.282051282051282,8,684.8646674156189,7.104511979967356,4498.0842933654785,196.95705652236938,10.561248,220.44672,2.16,64.1025641025641,5.829248,0,5.420879404991865,2.6813926696777344,12.741264343261719,True,True
+F0_nocache_fixed,gsm8k_0011,math,91,none,fixed,,bf16,694,"To determine the total cost of the pastries Toula bought, we need to calculate the cost of each type of pastry separately and then sum these costs.
+
+1. **Donuts:**
+   - Toula bought 3 dozen donuts.
+   - Cost per dozen is $68.
+   - Total cost for donuts: \( 3 \times 68 = 204 \).
+
+2. **Mini Cupcakes:**
+   - Toula bought 2 dozen mini cupcakes.
+   - Cost per dozen is $80.
+   - Total cost for mini cupcakes: \( 2 \times 80 = 160 \).
+
+3. **Mini Cheesecakes:**
+   - Toula bought 6 dozen mini cheesecakes.
+   - Cost per dozen is $55.
+   - Total cost for mini cheesecakes: \( 6 \times 55 = 330 \).
+
+Now, we sum the costs of all the pastries:
+\[ 204 + 160 + 330 = 694 \]
+
+Therefore, the total cost of the pastries is \( 694 \).",694.0,True,True,False,256,1.0,256,2699.1449270248413,0.6850560158491135,18379.5724029541,799.1310069561005,727.71584,727.711744,3.584,347.0,727.71584,0,22.0206885128282,2.6447863578796387,12.518836975097656,True,True
+K2_dual_thr0.9,gsm8k_0011,math,91,dual,threshold,0.9,bf16,694,"To determine the total cost of the pastries Toula bought, we need to calculate the cost of each type of pastry separately and then sum these costs.
+
+1. **Donuts:**
+   - Toula bought 3 dozen donuts.
+   - Cost per dozen is $68.
+   - Total cost for donuts: \( 3 \times 68 = 204 \) dollars.
+
+2. **Mini cupcakes:**
+   - Toula bought 2 dozen mini cupcakes.
+   - Cost per dozen is $80.
+   - Total cost for mini cupcakes: \( 2 \times 80 = 160 \) dollars.
+
+3. **Mini cheesecakes:**
+   - Toula bought 6 dozen mini cheesecakes.
+   - Cost per dozen is $55.
+   - Total cost for mini cheesecakes: \( 6 \times 55 = 330 \) dollars.
+
+Now, we sum the costs of all the pastries:
+\[ 204 + 160 + 330 = 694 \]
+
+Therefore, the total cost of the pastries is $694.",694.0,True,False,True,52,4.923076923076923,8,473.07590198516846,0.16896000341512263,3141.032501220703,133.85987210273743,34.27616,147.816448,1.952,80.46153846153847,22.74112,0,3.7715560030192137,2.6818504333496094,12.815930366516113,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0011,math,91,dual,threshold,0.9,int8_abs,694,"To determine the total cost of the pastries Toula bought, we need to calculate the cost of each type of pastry separately and then sum these costs.
+
+1. **Donuts:**
+   - Toula bought 3 dozen donuts.
+   - Cost per dozen is $68.
+   - Total cost for donuts: \( 3 \times 68 = 204 \) dollars.
+
+2. **Mini cupcakes:**
+   - Toula bought 2 dozen mini cupcakes.
+   - Cost per dozen is $80.
+   - Total cost for mini cupcakes: \( 2 \times 80 = 160 \) dollars.
+
+3. **Mini cheesecakes:**
+   - Toula bought 6 dozen mini cheesecakes.
+   - Cost per dozen is $55.
+   - Total cost for mini cheesecakes: \( 6 \times 55 = 330 \) dollars.
+
+Now, we sum the costs of all the pastries:
+\[ 204 + 160 + 330 = 694 \]
+
+Therefore, the total cost of the pastries is $694.",694.0,True,False,True,54,4.7407407407407405,8,486.2750701904297,5.067776054143906,3186.5897521972656,138.69385528564453,17.409168,153.501696,1.968,78.66666666666667,11.376176,0,3.8406287780962884,2.6818504333496094,12.815930366516113,True,True
+K5_dual_thr0.9_int4,gsm8k_0011,math,91,dual,threshold,0.9,int4_group,694,"To determine the total cost of the pastries Toula bought, we need to calculate the cost of each type of pastry separately and then sum these costs.
+
+1. **Donuts:**
+   - Toula bought 3 dozen donuts.
+   - Cost per dozen is $68.
+   - Total cost for donuts: \( 3 \times 68 = 204 \) dollars.
+
+2. **Mini cupcakes:**
+   - Toula bought 2 dozen mini cupcakes.
+   - Cost per dozen is $80.
+   - Total cost for mini cupcakes: \( 2 \times 80 = 160 \) dollars.
+
+3. **Mini cheesecakes:**
+   - Toula bought 6 dozen mini cheesecakes.
+   - Cost per dozen is $55.
+   - Total cost for mini cheesecakes: \( 6 \times 55 = 330 \) dollars.
+
+Now, we sum the costs of all the pastries:
+\[ 204 + 160 + 330 = 694 \]
+
+Therefore, the total cost of the pastries is $694.",694.0,True,False,True,54,4.7407407407407405,8,470.64048194885254,4.292608007788658,3092.586051940918,135.34371280670166,8.97264,153.501696,1.968,78.66666666666667,5.86304,0,3.7265359018929303,2.6818504333496094,12.8162202835083,True,True
+F0_nocache_fixed,gsm8k_0012,math,96,none,fixed,,bf16,13,"To determine how many years it will take for Carlos to start earning money on the lemon tree, we need to calculate the annual revenue and the annual expenses, and then find out when the net revenue will cover the initial planting cost.
+
+1. **Annual Revenue:**
+   - Each year, the tree grows 7 lemons.
+   - Each lemon sells for $1.5.
+   - Annual revenue = 7 lemons * $1.5{lemmon = $10.5.
+
+2. **Annual Expenses:**
+   - It costs $3 a year to water and feed the tree.
+
+3. **Net Annual Revenue:**
+   - Net annual revenue = Annual revenue - Annual expenses
+   - Net annual revenue = $10.5 - $3 = $7.5
+
+4. **Initial Planting Cost:**
+   - The initial planting cost is $90.
+
+5. **Years to Break Even:**
+   - Years to break even = Initial planting cost / Net annual revenue
+   - Years to break even = $90 / $7.5 = 12 years
+
+Therefore, Carlos will start earning money on the lemon tree after 12 years.",12.0,False,True,False,256,1.0,256,2760.6577672958374,0.6799360157456249,18502.812896728516,814.281055688858,738.2016,738.197504,3.584,352.0,738.2016,0,22.22310636099428,2.6462512016296387,12.520645141601562,False,False
+K2_dual_thr0.9,gsm8k_0012,math,96,dual,threshold,0.9,bf16,13,"To determine how many years it will take for Carlos to start earning money from the lemon tree, we need to calculate the net profit per year and then find when this profit will cover the initial cost of planting the tree.
+
+1. **Calculate the annual revenue from selling lemons:**
+   - Each lemon sells for $1.5.
+   - The tree grows 7 lemons each year.
+   - Annual revenue = 7 lemons * $1.5/lemon = $10.50.
+
+2. **Calculate the annual cost of watering and feeding the tree:**
+   - It costs $3 per year to water and feed the tree.
+
+3. **Calculate the annual net profit:**
+   - Annual net profit = Annual revenue - Annual cost
+   - Annual net profit = $10.50 - $3 = $7.50
+
+4. **Determine the number of years needed to cover the initial cost:**
+   - Initial cost = $90
+   - Number of years needed = Initial cost / Annual net profit
+   - Number of years needed = $90 / $7.50 = 12 years
+
+#### \boxed{12}",12.0,False,False,True,108,2.3703703703703702,8,943.6404461860657,0.36966400663368404,6136.487487792969,270.16607999801636,49.2848,311.427072,2.4,55.7037037037037,23.0688,0,7.392865186091512,2.685314178466797,12.750930786132812,False,False
+K4_dual_thr0.9_int8abs,gsm8k_0012,math,96,dual,threshold,0.9,int8_abs,13,"To determine how many years it will take for Carlos to start earning money from the lemon tree, we need to calculate the net profit per year and then find the number of years required to cover the initial planting cost.
+
+1. **Calculate the annual revenue from selling lemons:**
+   - Each lemon sells for $1.5.
+   - The tree grows 7 lemons each year.
+   - Annual revenue = 7 lemons * $1.5{lemmon = $10.
+
+2. **Calculate the annual cost of watering and feeding the tree:**
+   - Annual cost = $3.
+
+3. **Calculate the net profit per year:**
+   - Net profit = Annual revenue - Annual cost
+   - Net profit = $10 - $3 = $7.
+
+4. **Determine the number of years required to cover the initial planting cost:**
+   - Initial planting cost = $90
+   - Net profit per year = $7
+   - Number of years = Initial planting cost / Net profit
+   - Number of years = $90 / $7 = 13
+
+Therefore, it will take Carlos 13 years to start earning money from the lemon tree.",13.0,True,False,False,102,2.5098039215686274,8,910.477668762207,8.627200040966272,5928.883689880371,258.7754237651825,23.868384,294.125568,2.352,57.09803921568628,11.540096,0,7.149862052872777,2.685314178466797,12.750839233398438,False,False
+K5_dual_thr0.9_int4,gsm8k_0012,math,96,dual,threshold,0.9,int4_group,13,"To determine how many years it will take Carlos to start earning money on the lemon tree, we need to calculate the net profit per year and compare it to the initial cost of planting the tree.
+
+1. **Calculate the annual revenue from selling lemons:**
+   - Each year, the tree grows 7 lemons.
+   - Each lemon sells for $1.5.
+   - Annual revenue = 7 lemons * $1.5{lemmon = $10.
+
+2. **Calculate the annual cost of watering and feeding the tree:**
+   - The cost to water and feed the tree is $3 per year.
+
+3. **Calculate the net profit per year:**
+   - Net profit = Annual revenue - Annual cost
+   - Net profit = $10 - $3 = $7
+
+4. **Determine the number of years needed to cover the initial cost:**
+   - Initial cost = $90
+   - Net profit per year = $7
+   - Number of years = Initial cost / Net profit per year = $90 / $7 = 13 years
+
+Therefore, it will take Carlos \boxed{3} years to start earning money on the lemon tree.",3.0,False,False,False,116,2.206896551724138,8,1026.603575706482,11.822079878300428,6819.308292388916,289.9038391113281,13.24832,334.495744,2.464,54.06896551724138,5.94752,0,8.196505370084196,2.685314178466797,12.750930786132812,False,False
+F0_nocache_fixed,gsm8k_0013,math,87,none,fixed,,bf16,18,"Let's denote the total number of vacuum cleaners Melanie started with as \( x \).
+
+1. She sold a third of her vacuum cleaners at the green house, so she sold \( \frac{x}{3} \) vacuum cleaners.
+2. She sold 2 more to the red house, so she sold \( \frac{x}{3} + 2 \) vacuum cleaners.
+3. She sold half of what was left at the orange house, so she sold \( \frac{1}{2} \left( x - \frac{x}{3} - 2 \right) = \frac{1}{2} \left( \frac{2x}{3} - 2 \right) = \frac{x}{3} - 1 \) vacuum cleaners.
+
+According to the problem, after all these sales, she has 5 vacuum cleaners left. Therefore, we can set up the equation:
+\[ x - \frac{x}{3} - 1 = 5 \]
+\[ \frac{2x}{3} = 6 \]
+\[ x = 9 \]
+
+So, Melanie started with 9 vacuum cleaners.
+
+####Melanie started with 9 vacuum cleaners.",9.0,False,True,False,256,1.0,256,2680.26309967041,0.7178240187931806,18296.10425567627,790.3275520801544,719.327232,719.323136,3.584,343.0,719.327232,0,21.90671370178461,2.6442980766296387,12.516336441040039,False,False
+K2_dual_thr0.9,gsm8k_0013,math,87,dual,threshold,0.9,bf16,18,"Let's denote the total number of vacuum cleaners Melanie started with as \( x \).
+
+1. She sold a third of her vacuum cleaners at the green house, so she sold \( \frac{x}{3} \) vacuum cleaners.
+2. She sold 2 more at the red house, so she sold \( \frac{x}{3} + 2 \) vacuum cleaners.
+3. The remaining vacuum cleaners after selling at the green and red houses are \( x - \frac{x}{3} - 2 = \frac{2x}{3} - 2 \).
+4. She sold half of what was left at the orange house, so she sold \( \frac{1}{2} \left( \frac{2x}{3} - 2 \right) = \frac{x}{3} - 1 \) vacuum cleaners.
+5. The remaining vacuum cleaners after selling at the orange house are \( \frac{2x}{3} - 2 - \frac{x}{3} + 1 = x - 1 \).
+6. We know that she has 5 vacuum cleaners left, so \( x = 6 \).
+
+Therefore, Melanie started with 6 vacuum cleaners.",6.0,False,False,True,117,2.1880341880341883,8,1302.4389176368713,1.3957120024133474,8354.548202514648,326.07695960998535,51.054416,328.753152,2.472,53.26495726495727,22.478976,0,10.04531089705415,2.6809349060058594,12.738953590393066,False,False
+K4_dual_thr0.9_int8abs,gsm8k_0013,math,87,dual,threshold,0.9,int8_abs,18,"Let's denote the total number of vacuum cleaners Melanie started with as \( x \).
+
+1. She sold a third of her vacuum cleaners at the green house, so she sold \( \frac{x}{3} \) vacuum cleaners.
+2. She sold 2 more at the red house, so she sold \( \frac{x}{3} + 2 \) vacuum cleaners.
+3. After selling these vacuum cleaners, she has \( x - \frac{x}{3} - 2 = \frac{2x}{3} - 2 \) vacuum cleaners left.
+4. She sold half of what was left at the orange house, so she sold \( \frac{1}{2} \left( \frac{2x}{3} - 2 \right) = \frac{x}{3} - 1 \) vacuum cleaners.
+5. After selling these vacuum cleaners, she has \( \frac{x}{3} - 1 - \frac{x}{3} + 1 = 5 \) vacuum cleaners left.
+
+So, we have the equation:
+\[ 5 = 5 \]
+
+This equation is true, meaning Melanie started with \( \boxed{15} \) vacuum cleaners.",15.0,False,False,False,138,1.855072463768116,8,1228.9915804862976,13.305856060236692,8039.979221343994,343.7630064487457,28.2948,387.760128,2.64,50.028985507246375,11.24504,0,9.683674133149907,2.6809349060058594,12.738953590393066,False,False
+K5_dual_thr0.9_int4,gsm8k_0013,math,87,dual,threshold,0.9,int4_group,18,"Let's denote the total number of vacuum cleaners Melanie started with as \( x \).
+
+1. She sold a third of her vacuum cleaners at the green house, so she sold \( \frac{x}{3} \) vacuum cleaners.
+2. She sold 2 more at the red house, so she sold \( \frac{x}{3} + 2 \) vacuum cleaners.
+3. She sold half of what was left at the orange house, so she sold \( \frac{x}{6} \) vacuum cleaners.
+4. After selling these vacuum cleaners, she has \( x - \frac{x}{3} - 2 - \frac{x}{6} = \frac{x}{6} - 2 \) vacuum cleaners left.
+
+We know that she has 5 vacuum cleaners left, so we can set up the equation:
+\[ \frac{x}{6} - 2 = 5 \]
+
+Solving for \( x \):
+\[ \frac{x}{6} = 7 \]
+\[ x = 7 \times 6 \]
+\[ x = 42 \]
+
+Therefore, Melanie started with 42 vacuum cleaners.
+
+####
+\boxed{42}",42.0,False,False,False,127,2.015748031496063,8,1097.91162109375,10.698751963675022,7201.059947967529,314.4922556877136,13.839856,356.851712,2.552,51.59055118110236,5.795456,0,8.676287819165736,2.6809349060058594,12.738640785217285,False,False
+F0_nocache_fixed,gsm8k_0014,math,81,none,fixed,,bf16,60,"To determine the percentage of students enrolled in hip-hop dance, we need to follow these steps:
+
+1. **Calculate the number of students enrolled in contemporary dance:**
+   - 20% of 20 students = 0.20 * 20 = 4 students
+
+2. **Calculate the number of students remaining after contemporary dance:**
+   - 20 students - 4 students = 16 students
+
+3. **Calculate the number of students enrolled in jazz dance:**
+   - 25% of 16 students = 0.25 * 16 = 4 students
+
+4. **Calculate the number of students enrolled in hip-hop dance:**
+   - The rest of the students are enrolled in hip-hop dance.
+   - 20 students - 4 students (contemporary) - 4 students (jazz) = 12 students
+
+5. **Calculate the percentage of students enrolled in hip-hop dance:**
+   - (12 students / 20 students) * 100% = 60%
+
+Therefore, the percentage of the entire students enrolled in hip-hop dance is 60%.
+
+####",60.0,True,True,False,256,1.0,256,2659.4249563217163,0.6840320152696222,18107.165298461914,789.9163854122162,706.74432,706.740224,3.584,337.0,706.74432,0,21.69601006200537,2.643764019012451,12.513463973999023,True,True
+K2_dual_thr0.9,gsm8k_0014,math,81,dual,threshold,0.9,bf16,60,"To determine the percentage of students enrolled in hip-hop dance, we need to follow these steps:
+
+1. **Calculate the number of students enrolled in contemporary dance:**
+   - 20% of 20 students = 0.20 * 20 = 4 students
+
+2. **Calculate the number of remaining students after accounting for contemporary dance:**
+   - 20 students - 4 students = 16 students
+
+3. **Calculate the number of students enrolled in jazz dance:**
+   - 25% of 16 students = 0.25 * 16 = 4 students
+
+4. **Calculate the number of students enrolled in hip-hop dance:**
+   - The remaining students after accounting for contemporary and jazz dance are enrolled in hip-hop dance.
+   - 16 students - 4 students - 4 students = 12 students
+
+5. **Calculate the percentage of students enrolled in hip-hop dance:**
+   - (12 students / 20 students) * 100% = 60%
+
+Therefore, the percentage of the entire students enrolled in hip-hop dance is **60%**.
+
+####",60.0,True,False,True,84,3.0476190476190474,8,722.8173131942749,0.28057600604370236,4806.391532897949,210.1824312210083,42.00992,231.899136,2.208,61.04761904761905,22.08576,0,5.773295616032556,2.679759979248047,12.731772422790527,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0014,math,81,dual,threshold,0.9,int8_abs,60,"To determine the percentage of students enrolled in hip-hop dance, we need to follow these steps:
+
+1. **Calculate the number of students enrolled in contemporary dance:**
+   - 20% of 20 students = 0.20 * 20 = 4 students
+
+2. **Calculate the number of remaining students after accounting for contemporary dance:**
+   - 20 students - 4 students = 16 students
+
+3. **Calculate the number of students enrolled in jazz dance:**
+   - 25% of 16 students = 0.25 * 16 = 4 students
+
+4. **Calculate the number of students enrolled in hip-hop dance:**
+   - The remaining students are enrolled in hip-hop dance.
+   - 16 students - 4 students - 4 students = 12 students
+
+5. **Calculate the percentage of students enrolled in hip-hop dance:**
+   - (12 students / 20 students) * 100% = 0.6 * 100% = 60%
+
+Therefore, the percentage of the entire students enrolled in hip-hop dance is 60%.",60.0,True,False,False,82,3.1219512195121952,8,719.2352657318115,6.050816036760807,4710.12756729126,206.72185635566711,20.753584,226.377728,2.192,61.75609756097561,11.048336,0,5.676749855047092,2.679759979248047,12.731772422790527,True,True
+K5_dual_thr0.9_int4,gsm8k_0014,math,81,dual,threshold,0.9,int4_group,60,"To determine the percentage of students enrolled in hip-hop dance, we need to follow these steps:
+
+1. Calculate the number of students enrolled in contemporary dance.
+2. Calculate the number of students enrolled in jazz dance.
+3. Calculate the number of students enrolled in hip-hop dance.
+
+First, let's find the number of students enrolled in contemporary dance:
+\[ 20\% \text{ of } 20 = 0.20 \times 20 = 4 \]
+
+Next, we calculate the number of students enrolled in jazz dance:
+\[ 20 - 4 = 16 \]
+\[ 25\% \text{ of } 16 = 0.25 \times 16 = 4 \]
+
+Now, the number of students enrolled in hip-hop dance is:
+\[ 20 - 4 - 4 = 12 \]
+
+Finally, we calculate the percentage of students enrolled in hip-hop dance:
+\[ \left( \frac{12}{20} \right) \times 100\% = 60\% \]
+
+#### \boxed{60\%}",60.0,True,False,False,80,3.2,8,686.2790384292603,5.975039981305599,4540.739471435547,197.1693127155304,10.56128,220.85632,2.176,62.5,5.69408,0,5.463067431002855,2.679759979248047,12.731947898864746,True,True
+F0_nocache_fixed,gsm8k_0015,math,123,none,fixed,,bf16,125,"To determine the potential profit from each purchase plan, we need to calculate the new value of each item after the market increase and then find the difference between the new value and the original price.
+
+### Jewelry:
+- Original price: $5,000
+- Market increase: 2.5%
+- New value: \( 5000 \times 1.025 = 5125 \)
+- Profit: \( 5125 - 5000 = 125 \)
+
+### Electronic Gadgets:
+- Original price: $8,000
+- Market increase: 1.2%
+- New value: \( 8000 \times 1.012 = 8096 \)
+- Profit: \( 8096 - 8000 = 96 \)
+
+### Conclusion:
+- Profit from jewelry: $125
+- Profit from electronic gadgets: $96
+
+To maximize profit, the merchant should choose the jewelry purchase plan, as it yields a higher profit.
+
+#### Final Answer:
+The profit from choosing the jewelry purchase plan is $125.",125.0,True,True,False,256,1.0,256,3282.044451713562,0.7987200205679983,20036.56972503662,1321.324381351471,794.824704,794.820608,3.584,379.0,794.824704,0,24.81363372504711,2.6487231254577637,12.533571243286133,True,False
+K2_dual_thr0.9,gsm8k_0015,math,123,dual,threshold,0.9,bf16,125,"To determine the potential profit from each purchase option, we need to calculate the future value of each item after the expected market increase.
+
+1. **Initial Value of Jewelry:** $5,000
+2. **Market Increase for Jewelry:** 2.5%
+3. **Future Value of Jewelry:** $5,000 * (1 + 0.025) = $5,000 * 1.025 = $5,125
+
+4. **Initial Value of Electronic Gadgets:** $8,000
+5. **Market Increase for Electronic Gadgets:** 1.2%
+6. **Future Value of Electronic Gadgets:** $8,000 * (1 + 0.012) = $8,000 * 1.012 = $8,096
+
+Now, let's compare the future values:
+
+- Future Value of Jewelry: $5,125
+- Future Value of Electronic Gadgets: $8,096
+
+To maximize profit, the merchant should choose the electronic gadgets since they have a higher future value.
+
+**Profit:** $8,096",8096.0,False,False,True,104,2.4615384615384617,8,896.9160943031311,0.3553280062042177,5964.796901702881,258.1059513092041,50.005632,322.895872,2.368,58.69230769230769,24.838272,0,7.163533416809514,2.6892051696777344,12.858041763305664,True,False
+K4_dual_thr0.9_int8abs,gsm8k_0015,math,123,dual,threshold,0.9,int8_abs,125,"To determine the profit from each purchase option, we need to calculate the expected value of each item after the market increase.
+
+1. **Jewelry Purchase:**
+   - Current value of jewelry: $5,000
+   - Market increase: 2.5%
+   - Expected value after increase: $5,000 + ($5,000 * 0.025) = $5,250
+   - Profit from jewelry: $5,250 - $5,000 = $250
+
+2. **Electronic Gadgets Purchase:**
+   - Current value of electronic gadgets: $8,000
+   - Market increase: 1.2%
+   - Expected value after increase: $8,000 + ($8,000 * 0.012) = $8,096
+   - Profit from electronic gadgets: $8,096 - $8,000 = $96
+
+To maximize profit, the merchant should choose the jewelry purchase as it yields a higher profit of $250 compared to the profit from electronic gadgets.
+
+#### $250",250.0,False,False,False,99,2.585858585858586,8,843.9948143959045,6.562816042453051,5600.344707489014,244.9883189201355,24.360096,307.372032,2.328,60.04040404040404,12.425264,0,6.737673314055428,2.6892051696777344,12.776883125305176,True,False
+K5_dual_thr0.9_int4,gsm8k_0015,math,123,dual,threshold,0.9,int4_group,125,"To determine the potential profit from each purchase option, we need to calculate the future value of each item after the expected market increase.
+
+1. **Calculate the future value of the jewelry:**
+   - Current value of jewelry: $5,000
+   - Market increase: 2.5%
+   - Future value of jewelry: \( 5000 \times 1.025 = 5125 \)
+
+2. **Calculate the future value of the electronic gadgets:**
+   - Current value of electronic gadgets: $8,000
+   - Market increase: 1.2%
+   - Future value of electronic gadgets: \( 8000 \times 1.012 = 8096 \)
+
+3. **Determine the potential profit for each option:**
+   - Profit from jewelry: Future value of jewelry - Current value of jewelry = $5125 - $5000 = $125
+   - Profit from electronic gadgets: Future value of electronic gadgets - Current value of electronic gadgets = $8096 - $8000 = $96
+
+#### Final Answer: $125",125.0,True,False,False,112,2.2857142857142856,8,961.329824924469,7.679999936372042,6399.285530090332,276.33023858070374,13.434112,347.734016,2.432,56.785714285714285,6.403712,0,7.692869259044528,2.6892051696777344,12.7763032913208,True,False
+F0_nocache_fixed,gsm8k_0016,math,82,none,fixed,,bf16,230,"To determine the total distance covered by each train in the two days, we need to break down the problem into two parts: the distance traveled westward on the first day and the distance traveled northward on the second day.
+
+1. **Distance traveled westward on the first day:**
+   - Each train travels 80 miles westward.
+
+2. **Distance traveled northward on the second day:**
+   - Each train travels 150 miles northward.
+
+To find the total distance covered by each train in the two days, we add these two distances together:
+
+\[ \text{Total distance} = \text{Distance westward} + \text{Distance northward} \]
+\[ \text{Total distance} = 80 \text{ miles} + 150 \text{ miles} \]
+\[ \text{Total distance} = 230 \text{ miles} \]
+
+Therefore, the distance covered by each train in the two days is 230 miles.
+
+####
+230 miles",230.0,True,True,False,256,1.0,256,2666.3847312927246,0.676864015404135,18153.35294342041,784.0943050384521,708.841472,708.837376,3.584,338.0,708.841472,0,21.743888701079413,2.6438403129577637,12.51394271850586,True,True
+K2_dual_thr0.9,gsm8k_0016,math,82,dual,threshold,0.9,bf16,230,"To determine the total distance covered by each train in the two days, we need to break down the problem into its components:
+
+1. **First Day:**
+   - Both trains travel westward for 80 miles.
+   - Therefore, the distance covered by each train on the first day is 80 miles.
+
+2. **Second Day:**
+   - Both trains travel northward for 150 miles.
+   - Therefore, the distance covered by each train on the second day is 150 miles.
+
+3. **Total Distance Covered by Each Train:**
+   - To find the total distance covered by each train over the two days, we add the distances covered on each day.
+   - Total distance = Distance covered on the first day + Distance covered on the second day
+   - Total distance = 80 miles + 150 miles
+   - Total distance = 230 miles
+
+Thus, the total distance covered by each train in the two days is 230 miles.
+
+####",230.0,True,False,True,88,2.909090909090909,8,746.7044129371643,0.29388800635933876,4944.838672637939,217.01638436317444,43.124096,243.662848,2.24,59.81818181818182,22.151296,0,5.943361965939403,2.679943084716797,12.732725143432617,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0016,math,82,dual,threshold,0.9,int8_abs,230,"To determine the total distance covered by each train in the two days, we need to break down the problem into its components:
+
+1. **First Day:**
+   - Both trains travel westward for 80 miles.
+
+2. **Second Day:**
+   - Both trains travel northward for 150 miles.
+
+Now, let's calculate the total distance covered by each train over the two days:
+
+- **First Day Distance:** 80 miles
+- **Second Day Distance:** 150 miles
+
+- **Total Distance for Each Train:**
+  \[
+  80 \text{ miles} + 150 \text{ miles} = 230 \text{ miles}
+  \]
+
+Thus, each train covers a total of 230 miles in the two days.
+
+####",230.0,True,False,False,82,3.1219512195121952,8,706.9947814941406,5.453824017196894,4640.58557510376,203.47286415100098,20.786368,227.049472,2.192,61.853658536585364,11.08112,0,5.590308529091999,2.679943084716797,12.804210662841797,True,True
+K5_dual_thr0.9_int4,gsm8k_0016,math,82,dual,threshold,0.9,int4_group,230,"To determine the total distance covered by each train in the two days, we need to break down the problem into two parts: the westward journey and the northward journey.
+
+1. **Westward Journey:**
+   - Each train travels 80 miles westward.
+
+2. **Northward Journey:**
+   - Each train travels 150 miles northward.
+
+To find the total distance covered by each train in the two days, we add the distances covered in the westward journey and the northward journey:
+
+\[ \text{Total distance} = 80 \text{ miles} + 150 \text{ miles} = 230 \text{ miles} \]
+
+Therefore, each train covers a total of 230 miles in the two days.",230.0,True,False,False,89,2.8764044943820224,8,947.4600954055786,26.506240032613277,6112.084552764893,245.41286373138428,11.186576,246.431744,2.248,59.50561797752809,5.710976,0,7.377623155014589,2.679943084716797,12.804210662841797,True,True
+F0_nocache_fixed,gsm8k_0017,math,86,none,fixed,,bf16,57500,"To calculate Jill's annual salary, we need to break down her earnings from both her teaching and cheerleading coaching roles and then sum them up.
+
+1. **Calculate her weekly earnings from teaching:**
+   - Jill earns $20 per hour.
+   - She works 35 hours a week.
+   - Weekly earnings from teaching = $20/hour * 35 hours/week = $700/week.
+
+2. **Calculate her weekly earnings from cheerleading coaching:**
+   - Jill earns $30 per hour.
+   - She works 15 hours a week.
+   - Weekly earnings from cheerleading coaching = $30/hour * 15 hours/week = $450/week.
+
+3. **Calculate her total weekly earnings:**
+   - Total weekly earnings = $700/week + $450/week = $1150/week.
+
+4. **Calculate her annual salary:**
+   - Jill works 50 weeks a year.
+   - Annual salary = $1150/week * 50 weeks/year = $57,500/year.
+
+#### Final Answer: $57,500/year",57500.0,True,True,False,256,1.0,256,2746.4423398971558,0.7014400174375623,18369.603065490723,829.1986887454987,717.23008,717.225984,3.584,342.0,717.23008,0,22.08943800488487,2.6441760063171387,12.515857696533203,True,True
+K2_dual_thr0.9,gsm8k_0017,math,86,dual,threshold,0.9,bf16,57500,"To calculate Jill's annual salary, we need to break down her earnings into her teaching and coaching components and then sum them up.
+
+1. **Teaching Earnings:**
+   - Jill earns $20 per hour.
+   - She works 35 hours a week.
+   - Weekly earnings from teaching: \( 20 \times 35 = \$700 \)
+
+2. **Coaching Earnings:**
+   - Jill earns $30 per hour.
+   - She works 15 hours a week.
+   - Weekly earnings from coaching: \( 30 \times 15 = \$450 \)
+
+3. **Total Weekly Earnings:**
+   - Total weekly earnings = Weekly earnings from teaching + Weekly earnings from coaching
+   - Total weekly earnings = \( \$700 + \$450 = \$1150 \)
+
+4. **Annual Earnings:**
+   - Jill works 50 weeks a year.
+   - Annual earnings = Total weekly earnings \(\times\) Number of weeks per year
+   - Annual earnings = \( \$1150 \times 50 = \$57500 \)
+
+####57500",57500.0,True,False,True,76,3.3684210526315788,8,675.4805107116699,0.24985600542277098,4420.138103485107,192.9492781162262,40.24032,212.926464,2.144,64.63157894736842,22.41344,0,5.320829489035532,2.680706024169922,12.736017227172852,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0017,math,86,dual,threshold,0.9,int8_abs,57500,"To calculate Jill's annual salary, we need to break down her earnings into two parts: her earnings as a teacher and her earnings as a cheerleading coach.
+
+1. **Calculate her weekly earnings as a teacher:**
+   - Jill gets paid $20 per hour.
+   - She works 35 hours a week as a teacher.
+   - Weekly earnings as a teacher = $20/hour * 35 hours/week = $700/week.
+
+2. **Calculate her weekly earnings as a cheerleading coach:**
+   - Jill gets paid $30 per hour.
+   - She works 15 hours a week as a cheerleading coach.
+   - Weekly earnings as a cheerleading coach = $30/hour * 15 hours/week = $450/week.
+
+3. **Calculate her annual salary:**
+   - Jill works 50 weeks a year.
+   - Annual salary = ($700/week + $450/week) * 50 weeks/year = $1150/week * 50 weeks/year = $57,500/year.
+
+#### Jill's annual salary is $57,500",57500.0,True,False,False,84,3.0476190476190474,8,718.7926683425903,5.629952043294907,4772.8498458862305,208.65443205833435,21.179808,235.339776,2.208,61.523809523809526,11.212256,0,5.739761024015024,2.680706024169922,12.735727310180664,True,True
+K5_dual_thr0.9_int4,gsm8k_0017,math,86,dual,threshold,0.9,int4_group,57500,"To calculate Jill's annual salary, we need to break down her earnings into two parts: her earnings as a teacher and her earnings as a cheerleading coach.
+
+1. **Calculate her weekly earnings as a teacher:**
+   - Jill gets paid $20 per hour.
+   - She works 35 hours a week as a teacher.
+   - Weekly earnings as a teacher = $20/hour * 35 hours/week = $700/week.
+
+2. **Calculate her weekly earnings as a cheerleading coach:**
+   - Jill gets paid $30 per hour.
+   - She works 15 hours a week as a cheerleading coach.
+   - Weekly earnings as a cheerleading coach = $30/hour * 15 hours/week = $450/week.
+
+3. **Calculate her annual earnings:**
+   - Jill works 50 weeks a year.
+   - Annual earnings = ($700/week + $450/week) * 50 weeks/year = $1150/week * 50 weeks/year = $57,500/year.
+
+#### Jill's annual salary is $57,500",57500.0,True,False,False,81,3.1604938271604937,8,727.1879663467407,8.275968000292778,4797.957046508789,205.81945657730103,10.71336,226.934784,2.184,62.617283950617285,5.77856,0,5.774435700848699,2.680706024169922,12.735727310180664,True,True
+F0_nocache_fixed,gsm8k_0018,math,56,none,fixed,,bf16,7,"To determine how many dozens of eggs Claire will eat in 4 weeks, we need to follow these steps:
+
+1. Calculate the number of eggs Claire eats in one week.
+2. Calculate the number of eggs Claire eats in 4 weeks.
+3. Convert the total number of eggs into dozens.
+
+First, let's calculate the number of eggs Claire eats in one week:
+- Claire eats 3 eggs every morning.
+- There are 7 days in a week.
+- Therefore, in one week, Claire eats \(3 \times 7 = 21\) eggs.
+
+Next, let's calculate the number of eggs Claire eats in 4 weeks:
+- Claire eats 21 eggs per week.
+- Therefore, in 4 weeks, Claire eats \(21 \times 4 = 84\) eggs.
+
+Finally, let's convert the total number of eggs into dozens:
+- There are 12 eggs in a dozen.
+- Therefore, 84 eggs is equal to \(\frac{84}{12} = 7\) dozens.
+
+So, Claire will eat 7 dozens of eggs in 4 weeks.
+
+#### 7",7.0,True,True,False,256,1.0,256,2616.057210922241,0.6563840131275356,17670.18660736084,790.1789767742157,654.31552,654.311424,3.584,312.0,654.31552,0,21.210586047032848,2.6410017013549805,12.50149393081665,True,False
+K2_dual_thr0.9,gsm8k_0018,math,56,dual,threshold,0.9,bf16,7,"To determine how many dozens of eggs Claire will eat in 4 weeks, we need to follow these steps:
+
+1. **Calculate the number of eggs Claire eats in one week:**
+   - Claire eats 3 eggs every morning.
+   - There are 7 days in a week.
+   - Therefore, in one week, she eats \(3 \times 7 = 21\) eggs.
+
+2. **Calculate the number of eggs Claire eats in 4 weeks:**
+   - Since she eats 21 eggs in one week, in 4 weeks she will eat \(21 \times 4 = 84\) eggs.
+
+3. **Convert the number of eggs to dozens:**
+   - There are 12 eggs in a dozen.
+   - To find out how many dozens 84 eggs are, we divide 84 by 12: \(84 \div 12 = 7\).
+
+So, Claire will eat 7 dozens of eggs in 4 weeks.
+
+####",4.0,False,False,True,77,3.324675324675325,8,979.5144271850586,1.2072960026562214,6409.9367027282715,255.3662393093109,38.5364,196.804608,2.152,61.09090909090909,20.44736,0,7.6918463569600135,2.6748156547546387,12.706717014312744,True,False
+K4_dual_thr0.9_int8abs,gsm8k_0018,math,56,dual,threshold,0.9,int8_abs,7,"To determine how many dozens of eggs Claire will eat in 4 weeks, we need to follow these steps:
+
+1. **Calculate the number of eggs Claire eats in one week:**
+   - Claire eats 3 eggs every morning.
+   - There are 7 days in a week.
+   - Therefore, in one week, she eats \(3 \times 7 = 21\) eggs.
+
+2. **Calculate the number of eggs Claire eats in 4 weeks:**
+   - Since she eats 21 eggs in one week, in 4 weeks she will eat \(21 \times 4 = 84\) eggs.
+
+3. **Convert the number of eggs to dozens:**
+   - There are 12 eggs in a dozen.
+   - To find out how many dozens are in 84 eggs, we divide 84 by 12: \(84 \div 12 = 7\).
+
+So, Claire will eat 7 dozens of eggs in 4 weeks.
+
+#### Final Answer: 7 dozens",7.0,True,False,False,85,3.011764705882353,8,1488.0799961090088,52.17280009388924,9334.477355957031,460.8490569591522,20.32744,217.25184,2.216,58.35294117647059,10.228736,0,11.39945579902269,2.6748156547546387,12.706717014312744,True,False
+K5_dual_thr0.9_int4,gsm8k_0018,math,56,dual,threshold,0.9,int4_group,7,"To determine how many dozens of eggs Claire will eat in 4 weeks, we need to follow these steps:
+
+1. **Calculate the number of eggs Claire eats in one week:**
+   - Claire eats 3 eggs every morning.
+   - There are 7 days in a week.
+   - Therefore, in one week, she eats \(3 \times 7 = 21\) eggs.
+
+2. **Calculate the number of eggs Claire eats in 4 weeks:**
+   - Since she eats 21 eggs in one week, in 4 weeks she will eat \(21 \times 4 = 84\) eggs.
+
+3. **Convert the number of eggs from eggs to dozens:**
+   - There are 12 eggs in a dozen.
+   - Therefore, 84 eggs is equal to \(\frac{84}{12} = 7\) dozens.
+
+So, Claire will eat 7 dozens of eggs in 4 weeks.",4.0,False,False,False,71,3.6056338028169015,8,1250.6430711746216,46.518272042274475,7395.276664733887,324.4503028392792,9.53048,181.469184,2.104,63.54929577464789,5.27168,0,9.074697433039546,2.6748156547546387,12.706717014312744,True,False
+F0_nocache_fixed,gsm8k_0019,math,94,none,fixed,,bf16,6,"To determine the speed Marissa needs to walk the remaining distance, we first need to calculate the total distance she has already walked and the total time she has spent walking.
+
+1. **Total distance walked:**
+   - First segment: 4 miles
+   - Second segment: 2 miles
+   - Total distance walked = 4 miles + 2 miles = 6 miles
+
+2. **Total time spent walking:**
+   - First segment: 1 hour
+   - Second segment: 1 hour
+   - Total time spent = 1 hour + 1 hour = 2 hours
+
+3. **Remaining distance:**
+   - Total trail distance: 12 miles
+   - Distance already walked: 6 miles
+   - Remaining distance = 12 miles - 6 miles = 6 miles
+
+4. **Required speed:**
+   - Remaining distance = 6 miles
+   - Remaining time = 2 hours
+   - Required speed = Remaining distance / Remaining time = 6 miles / 2 hours = 3 miles per hour
+
+Therefore, Marissa needs to walk the remaining distance at a speed of 3 miles per hour.
+
+#### 
+3 miles per hour",3.0,False,True,False,256,1.0,256,2743.3298873901367,0.8642560217995197,18424.456954956055,789.1522560119629,734.007296,734.0032,3.584,350.0,734.007296,0,22.10119542106986,2.6460680961608887,12.51968765258789,False,False
+K2_dual_thr0.9,gsm8k_0019,math,94,dual,threshold,0.9,bf16,6,"To determine the speed Marissa needs to walk the remaining distance, we first need to calculate the total distance she has already walked and the total time she has spent walking.
+
+1. **Total distance walked so far:**
+   - First 4 miles in 1 hour
+   - Next 2 miles in 1 hour
+   - Total distance walked = 4 miles + 2 miles = 6 miles
+
+2. **Total time spent walking:**
+   - First 4 miles: 1 hour
+   - Next 2 miles: 1 hour
+   - Total time spent = 1 hour + 1 hour = 2 hours
+
+3. **Remaining distance:**
+   - Total trail distance = 12 miles
+   - Distance already walked = 6 miles
+   - Remaining distance = 12 miles - 6 miles = 6 miles
+
+4. **Required speed for the remaining distance:**
+   - Remaining distance = 6 miles
+   - Remaining time = 2 hours
+   - Required speed = 6 miles / 2 hours = 3 miles per hour
+
+Therefore, Marissa needs to walk the remaining distance at a speed of **3** miles per hour.",3.0,False,False,True,121,2.115702479338843,8,1045.2242255210876,0.41062400746159256,6883.682342529297,300.5866553783417,52.561808,346.9312,2.504,53.02479338842975,22.937728,0,8.276765881106257,2.685131072998047,12.749391555786133,False,False
+K4_dual_thr0.9_int8abs,gsm8k_0019,math,94,dual,threshold,0.9,int8_abs,6,"First, let's determine the total distance Marissa needs to hike and the total time she has spent hiking.
+
+1. Total distance: 12 miles
+2. Distance already walked: 4 miles + 2 miles = 6 miles
+3. Remaining distance: 12 miles - 6 miles = 6 miles
+4. Time spent walking the first 4 miles: 1 hour
+5. Time spent walking the next 2 miles: 1 hour
+6. Total time spent so far: 1 hour + 1 hour = 2 hours
+7. Remaining time: 2 hours - 2 hours = 0 hours
+
+Since the remaining time is 0 hours, Marissa does not need to hike any more time. Therefore, the speed she needs to walk the remaining distance is the same as her desired speed for the entire trail.
+
+Marissa wants her average speed to be 4 miles per hour. Since she has already completed the entire trail in 2 hours, the speed she needs to walk the remaining distance is:
+
+####
+Marissa needs to walk the remaining distance at a speed of 4 miles per hour to maintain her average speed of 4 miles per hour.",4.0,False,False,False,168,1.5238095238095237,8,1406.1653442382812,9.546752106398344,9310.038261413574,403.77571177482605,32.458848,481.6896,2.88,47.142857142857146,11.474528,0,11.191942924866453,2.685131072998047,12.749238967895508,False,False
+K5_dual_thr0.9_int4,gsm8k_0019,math,94,dual,threshold,0.9,int4_group,6,"To determine the speed Marissa needs to walk the remaining distance, we first need to calculate the total distance she has already walked and the total time she has spent walking.
+
+1. **Total distance walked so far:**
+   - First 4 miles in 1 hour
+   - Next 2 miles in 1 hour
+   - Total distance walked = 4 miles + 2 miles = 6 miles
+
+2. **Total time spent walking:**
+   - First 4 miles: 1 hour
+   - Next 2 miles: 1 hour
+   - Total time spent = 1 hour + 1 hour = 2 hours
+
+3. **Remaining distance:**
+   - Total trail distance = 12 miles
+   - Distance already walked = 6 miles
+   - Remaining distance = 12 miles - 6 miles = 6 miles
+
+4. **Required speed for the remaining distance:**
+   - Remaining distance = 6 miles
+   - Remaining time = 2 hours
+   - Required speed = 6 miles / 2 hours = 3 miles per hour
+
+Therefore, Marissa needs to walk the remaining distance at a speed of **3** miles per hour.",3.0,False,False,True,121,2.115702479338843,8,1026.6556787490845,7.91551997885108,6780.457290649414,298.3253765106201,13.552528,346.9312,2.504,53.02479338842975,5.913728,0,8.164065591059625,2.685131072998047,12.749284744262695,False,False
+F0_nocache_fixed,gsm8k_0020,math,92,none,fixed,,bf16,15,"1. Calculate the amount of water in the orange drink:
+   - The orange drink is 10 liters and is two-thirds water.
+   - Amount of water in orange drink = 10 liters * (2/3) = 6.67 liters.
+
+2. Calculate the amount of water in the pineapple drink:
+   - The pineapple drink is 15 liters and is three-fifths water.
+   - Amount of water in pineapple drink = 15 liters * (3/5) = 9 liters.
+
+3. Calculate the total amount of water before the spill:
+   - Total water = 6.67 liters (orange drink) + 9 liters (pineapple drink) = 15.67 liters.
+
+4. Account for the spill:
+   - One liter of the orange drink is spilled, which contains 0.67 liters of water.
+   - Total water after the spill = 15.67 liters - 0.67 liters = 15 liters.
+
+#### Therefore, the amount of water in the remaining 24 liters, after accounting for the spill, is 15 liters.",15.0,True,True,False,256,1.0,256,2689.667868614197,0.6891520151402801,18308.67547607422,799.6752941608429,729.812992,729.808896,3.584,348.0,729.812992,0,21.940250768791884,2.6458849906921387,12.518844604492188,True,True
+K2_dual_thr0.9,gsm8k_0020,math,92,dual,threshold,0.9,bf16,15,"1. Calculate the amount of water in the orange drink:
+   - 10 liters of orange drink are two-thirds water.
+   - Water content in orange drink = 10 liters * (2/3) = 6 liters.
+
+2. Calculate the amount of water in the pineapple drink:
+   - 15 liters of pineapple drink are three-fifths water.
+   - Water content in pineapple drink = 15 liters * (3/5) = 9 liters.
+
+3. Calculate the total amount of water in the combined mixture:
+   - Total water content = Water content in orange drink + Water content in pineapple drink
+   - Total water content = 6 liters + 9 liters = 15 liters.
+
+4. Account for the spilled orange drink:
+   - One liter of orange drink is spilled.
+   - Spilled orange drink contains 0 liters of water.
+
+5. Calculate the final amount of water in the remaining mixture:
+   - Final water content = Total water content - Water in spilled orange drink
+   - Final water content = 15 liters - 0 liters = 15 liters.
+
+#### 15 liters",15.0,True,False,True,115,2.226086956521739,8,970.316831111908,0.4106240055989474,6449.821025848389,281.3873279094696,50.857776,327.84384,2.456,53.982608695652175,22.806656,0,7.745991162955761,2.684947967529297,12.747695922851562,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0020,math,92,dual,threshold,0.9,int8_abs,15,"1. Calculate the amount of water in the orange drink:
+   - 10 liters of orange drink are two-thirds water.
+   - Water content in orange drink = 10 liters * (2/3) = 10 liters.
+
+2. Calculate the amount of water in the pineapple drink:
+   - 15 liters of pineapple drink are three-fifths water.
+   - Water content in pineapple drink = 15 liters * (3/5) = 9 liters.
+
+3. Calculate the total amount of water in the combined mixture:
+   - Total water content = Water content in orange drink + Water content in pineapple drink
+   - Total water content = 10 liters + 9 liters = 19 liters.
+
+4. Account for the spilled orange drink:
+   - One liter of orange drink is spilled.
+   - Spilled orange drink contains 1 liter * (2/3) = 2/3 liters of water.
+   - Total water content after spill = 19 liters - 2/3 liters = 18 liters.
+
+#### The amount of water in the remaining 24 liters is 18 liters.",18.0,False,False,False,123,2.0813008130081303,8,1037.3336930274963,7.259136073291302,6886.231185913086,300.7674560546875,26.49144,350.650368,2.52,52.552845528455286,11.40896,0,8.280133096966892,2.684947967529297,12.821762084960938,True,True
+K5_dual_thr0.9_int4,gsm8k_0020,math,92,dual,threshold,0.9,int4_group,15,"1. Calculate the amount of water in the orange drink:
+   - Orange drink: 10 liters
+   - Water content: two-thirds
+   - Water in orange drink: \( \frac{2}{3} \times 10 = 6 \) liters
+
+2. Calculate the amount of water in the pineapple drink:
+   - Pineapple drink: 15 liters
+   - Water content: three-fifths
+   - Water in pineapple drink: \( \frac{3}{5} \times 15 = 9 \) liters
+
+3. Calculate the total amount of water before spilling:
+   - Total water = Water in orange drink + Water in pineapple drink
+   - Total water = 6 liters + 9 liters = 15 liters
+
+4. Account for the spilled orange drink:
+   - Spilled orange drink: 1 liter
+   - Total water after spilling = Total water - Spilled orange drink
+   - Total water after spilling = 15 liters - 1 liter = 14 liters
+
+####",14.0,False,False,False,114,2.245614035087719,8,969.6495022773743,7.7148160226643085,6444.796970367432,280.4564471244812,13.045536,324.993024,2.448,54.175438596491226,5.879936,0,7.74912832910195,2.684947967529297,12.747695922851562,True,True
+F0_nocache_fixed,gsm8k_0021,math,75,none,fixed,,bf16,14,"To determine how many years ago Raymond's son was born, we need to follow these steps:
+
+1. **Determine Samantha's current age:**
+   Samantha is currently 31 years old.
+
+2. **Determine Raymond's current age:**
+   Raymond was born 6 years before Samantha. Therefore, Raymond is currently:
+   \[
+   31 - 6 = 25 \text{ years old}
+   \]
+
+3. **Determine Raymond's son's current age:**
+   Raymond had a son at the age of 23. Therefore, Raymond's son is currently:
+   \[
+   25 + 23 = 48 \text{ years old}
+   \]
+
+4. **Determine how many years ago Raymond's son was born:**
+   To find out how many years ago Raymond's son was born, we need to subtract the current year from his current age. Assuming the current year is 2023, we calculate:
+   \[
+   2023 - 48 = 1975
+   \]
+
+Thus, Raymond's son was born \boxed{75} years ago.",75.0,False,True,False,256,1.0,256,2633.5851907730103,0.6809600153937936,17993.16323852539,778.4586894512177,694.161408,694.157312,3.584,331.0,694.161408,0,21.54311677417718,2.643306255340576,12.510591506958008,False,False
+K2_dual_thr0.9,gsm8k_0021,math,75,dual,threshold,0.9,bf16,14,"To determine how many years ago Raymond's son was born, we need to follow these steps:
+
+1. **Determine Samantha's current age:**
+   Samantha is currently 31 years old.
+
+2. **Determine Raymond's current age:**
+   Raymond was born 6 years before Samantha. Therefore, Raymond is currently:
+   \[
+   31 - 6 = 25 \text{ years old}
+   \]
+
+3. **Determine Raymond's son's age:**
+   Raymond had a son at the age of 23. Therefore, Raymond's son is currently:
+   \[
+   25 - 23 = 2 \text{ years old}
+   \]
+
+4. **Determine how many years ago Raymond's son was born:**
+   Since Raymond's son is currently 2 years old, we need to find out how many years ago he was born. This is done by subtracting his current age from the current year:
+   \[
+   2 - 2 = 0 \text{ years ago}
+   \]
+
+Thus, Raymond's son was born 0 years ago.
+
+####
+\boxed{0}",0.0,False,False,True,93,2.752688172043011,8,824.4076142311096,0.32665600487962365,5460.5513343811035,233.06175994873047,43.976144,252.174336,2.28,57.72043010752688,21.692544,0,6.555996943963692,2.678661346435547,12.727208137512207,False,False
+K4_dual_thr0.9_int8abs,gsm8k_0021,math,75,dual,threshold,0.9,int8_abs,14,"To determine how many years ago Raymond's son was born, we need to follow these steps:
+
+1. **Determine Samantha's current age:**
+   Samantha is currently 31 years old.
+
+2. **Determine Raymond's current age:**
+   Raymond was born 6 years before Samantha. Therefore, Raymond is currently:
+   \[
+   31 - 6 = 25 \text{ years old}
+   \]
+
+3. **Determine Raymond's son's current age:**
+   Raymond had a son at the age of 23. Therefore, Raymond's son is currently:
+   \[
+   25 - 23 = 2 \text{ years old}
+   \]
+
+4. **Determine how many years ago Raymond's son was born:**
+   Since Raymond's son is currently 2 years old, we need to find out how many years ago he was born. This is done by subtracting the son's current age from the current year:
+   \[
+   2 - 2 = 0 \text{ years ago}
+   \]
+
+Thus, Raymond's son was born 0 years ago.
+
+#### 0 years",0.0,False,False,False,93,2.752688172043011,8,947.740255355835,17.5933440849185,6138.369068145752,259.4572162628174,21.999552,252.174336,2.28,57.72043010752688,10.851632,0,7.407424840144813,2.678661346435547,12.727208137512207,False,False
+K5_dual_thr0.9_int4,gsm8k_0021,math,75,dual,threshold,0.9,int4_group,14,"To determine how many years ago Raymond's son was born, we need to follow these steps:
+
+1. **Determine Samantha's current age:**
+   Samantha is currently 31 years old.
+
+2. **Determine Raymond's current age:**
+   Raymond was born 6 years before Samantha. Therefore, Raymond is currently:
+   \[
+   31 - 6 = 25 \text{ years old}
+   \]
+
+3. **Determine Raymond's son's age:**
+   Raymond had a son at the age of 23. Therefore, Raymond's son is currently:
+   \[
+   25 - 23 = 2 \text{ years old}
+   \]
+
+4. **Calculate the number of years ago Raymond's son was born:**
+   To find out how many years ago Raymond's son was born, we need to subtract his current age from the current year. Assuming the current year is 2023, we calculate:
+   \[
+   2023 - 2 = 2021
+   \]
+
+Thus, Raymond's son was born \boxed{2021} years ago.",2021.0,False,False,False,83,3.0843373493975905,8,709.6831049919128,5.602303978055716,4715.661529541016,205.3741443157196,10.662704,225.058816,2.2,60.81927710843374,5.592704,0,5.670302468119189,2.678661346435547,12.727208137512207,False,False
+F0_nocache_fixed,gsm8k_0022,math,84,none,fixed,,bf16,7,"To determine the total number of DVDs Billy sold on Tuesday, we need to calculate the number of DVDs sold to each group of customers and then sum them up.
+
+1. **First 3 customers:**
+   - Each customer buys 1 DVD.
+   - Total DVDs sold to these customers: \( 3 \times 1 = 3 \) DVDs.
+
+2. **Next 2 customers:**
+   - Each customer buys 2 DVDs.
+   - Total DVDs sold to these customers: \( 2 \times 2 = 4 \) DVDs.
+
+3. **Last 3 customers:**
+   - None of these customers buy any DVDs.
+   - Total DVDs sold to these customers: \( 3 \times 0 = 0 \) DVDs.
+
+Now, we sum up the DVDs sold to all the groups:
+- DVDs sold to the first 3 customers: 3 DVDs
+- DVDs sold to the next 2 customers: 4 DVDs
+- DVDs sold to the last 3 customers: 0 DVDs
+
+Total DVDs sold: \( 3 + 4 + 0 = 7 \) DVDs
+
+Therefore, Billy sold a total of 7 DVDs on Tuesday.",7.0,True,True,False,256,1.0,256,2635.4684495925903,0.7137280176393688,18218.166717529297,776.1857597827911,713.035776,713.03168,3.584,340.0,713.035776,0,21.769341077888384,2.6439929008483887,12.514900207519531,True,True
+K2_dual_thr0.9,gsm8k_0022,math,84,dual,threshold,0.9,bf16,7,"To determine the total number of DVDs Billy sold on Tuesday, we need to break down the sales into segments and calculate the total for each segment.
+
+1. **First 3 customers:**
+   - Each of these 3 customers buys 1 DVD.
+   - Total DVDs sold to these customers: \( 3 \times 1 = 3 \) DVDs.
+
+2. **Next 2 customers:**
+   - Each of these 2 customers buys 2 DVDs.
+   - Total DVDs sold to these customers: \( 2 \times 2 = 4 \) DVDs.
+
+3. **Last 3 customers:**
+   - Each of these 3 customers buys 0 DVDs.
+   - Total DVDs sold to these customers: \( 3 \times 0 = 0 \) DVDs.
+
+Now, we sum up the DVDs sold to all the customers:
+- First 3 customers: 3 DVDs
+- Next 2 customers: 4 DVDs
+- Last 3 customers: 0 DVDs
+
+Total DVDs sold on Tuesday:
+\[ 3 + 4 + 0 = 7 \]
+
+Therefore, Billy sold \( \boxed{7} DVDs on Tuesday.",7.0,True,False,True,78,3.282051282051282,8,692.0850229263306,0.2662400051485747,4554.638389587402,198.56256079673767,40.633568,217.25184,2.16,63.58974358974359,22.282368,0,5.4790165561717,2.680309295654297,12.806221008300781,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0022,math,84,dual,threshold,0.9,int8_abs,7,"To determine the total number of DVDs Billy sold on Tuesday, we need to break down the sales into segments and calculate the total for each segment.
+
+1. **First 3 customers:**
+   - Each customer buys 1 DVD.
+   - Total DVDs sold to these customers: \( 3 \times 1 = 3 \) DVDs.
+
+2. **Next 2 customers:**
+   - Each customer buys 2 DVDs.
+   - Total DVDs sold to these customers: \( 2 \times 2 = 4 \) DVDs.
+
+3. **Last 3 customers:**
+   - None of these customers buy any DVDs.
+   - Total DVDs sold to these customers: \( 3 \times 0 = 0 \) DVDs.
+
+Now, we sum up the DVDs sold to all the customers:
+- DVDs sold to the first 3 customers: 3 DVDs
+- DVDs sold to the next 2 customers: 4 DVDs
+- DVDs sold to the last 3 customers: 0 DVDs
+
+Total DVDs sold on Tuesday: \( 3 + 4 + 0 = 7 \) DVDs.
+
+Therefore, Billy sold a total of 7 DVDs on Tuesday.",7.0,True,False,False,76,3.3684210526315788,8,655.0053110122681,5.395456023514271,4337.857433319092,189.30179262161255,20.065024,211.68128,2.144,64.42105263157895,11.146688,0,5.218755116919056,2.680309295654297,12.806098937988281,True,True
+K5_dual_thr0.9_int4,gsm8k_0022,math,84,dual,threshold,0.9,int4_group,7,"To determine the total number of DVDs Billy sold on Tuesday, we need to break down the sales into segments and calculate the total for each segment.
+
+1. **First 3 customers:**
+   - Each customer buys 1 DVD.
+   - Total DVDs sold to these customers: \( 3 \times 1 = 3 \) DVDs.
+
+2. **Next 2 customers:**
+   - Each customer buys 2 DVDs.
+   - Total DVDs sold to these customers: \( 2 \times 2 = 4 \) DVDs.
+
+3. **Last 3 customers:**
+   - Each customer does not buy any DVDs.
+   - Total DVDs sold to these customers: \( 3 \times 0 = 0 \) DVDs.
+
+Now, we sum up the DVDs sold to all the customers:
+- DVDs sold to the first 3 customers: 3 DVDs
+- DVDs sold to the next 2 customers: 4 DVDs
+- DVDs sold to the last 3 customers: 0 DVDs
+
+Total DVDs sold on Tuesday:
+\[ 3 + 4 + 0 = 7 \]
+
+Therefore, Billy sold a total of 7 DVDs on Tuesday.",7.0,True,False,False,74,3.4594594594594597,8,648.4893765449524,5.946367993950844,4274.80562210083,186.94076776504517,10.206368,206.11072,2.128,65.29729729729729,5.744768,0,5.147930282866582,2.680309295654297,12.806098937988281,True,True
+F0_nocache_fixed,gsm8k_0023,math,67,none,fixed,,bf16,8,"To determine how many centimeters shorter a candle will be after burning from 1:00 PM to 5:00 PM, we need to follow these steps:
+
+1. **Identify the duration of the candle burning:**
+   - The candle burns from 1:00 PM to 5:00 PM.
+   - This is a duration of 4 hours.
+
+2. **Determine the rate at which the candle melts:**
+   - The candle melts by 2 centimeters every hour.
+
+3. **Calculate the total amount of candle melted:**
+   - Multiply the duration of the candle burning by the rate of melting.
+   - Total melting = rate × duration
+   - Total melting = 2 cm/hour × 4 hours
+   - Total melting = 8 cm
+
+Therefore, the candle will be 8 centimeters shorter after burning from 1:00 PM to 5:00 PM.
+
+####",0.0,False,True,False,256,1.0,256,2741.827772140503,0.90009601181373,18035.665367126465,914.5753598213196,677.384192,677.380096,3.584,323.0,677.384192,0,21.833894222043455,2.642695903778076,12.50676155090332,False,False
+K2_dual_thr0.9,gsm8k_0023,math,67,dual,threshold,0.9,bf16,8,"To determine how many centimeters shorter a candle will be after burning from 1:00 PM to 5:00 PM, we need to follow these steps:
+
+1. **Identify the number of hours the candle is burning:**
+   - The candle starts burning at 1:00 PM and stops at 5:00 PM.
+   - The time difference between 1:00 PM and 5:00 PM is 4 hours.
+
+2. **Calculate the total amount of candle that melts:**
+   - The candle melts by 2 centimeters every hour.
+   - Over 4 hours, the total amount of candle that melts is:
+     \[
+     2 \text{ cm/hour} \times 4 \text{ hours} = 8 \text{ cm}
+     \]
+
+3. **Determine the final length of the candle:**
+   - If the candle melts by 8 centimeters, the final length of the candle will be:
+     \[
+     \text{Initial length} - 8 \text{ cm}
+     \]
+
+Therefore, the candle will be 8 centimeters shorter after burning for the 4-hour period.",4.0,False,False,True,111,2.3063063063063063,8,1518.8139200210571,0.8929280126467347,8715.339984893799,363.17999958992004,48.170736,293.707776,2.424,52.972972972972975,21.168256,0,10.661206159042194,2.677196502685547,12.71593189239502,False,False
+K4_dual_thr0.9_int8abs,gsm8k_0023,math,67,dual,threshold,0.9,int8_abs,8,"To determine how many centimeters shorter a candle will be after burning from 1:00 PM to 5:00 PM, we need to follow these steps:
+
+1. **Identify the number of hours the candle is burning:**
+   - From 1:00 PM to 5:00 PM is a period of 4 hours.
+
+2. **Determine the rate at which the candle melts:**
+   - The candle melts by 2 centimeters every hour.
+
+3. **Calculate the total amount of candle melted:**
+   - Multiply the number of hours by the rate of melting per hour.
+   - Total melting = 4 hours * 2 cm/hour = 8 centimeters.
+
+Therefore, the candle will be 8 centimeters shorter after burning from 1:00 PM to 5:00 PM.
+
+#### 8",8.0,True,False,False,84,3.0476190476190474,8,1175.1123809814453,35.982335940003395,6737.270301818848,268.9536643028259,20.556912,222.265344,2.208,59.714285714285715,10.58936,0,8.270149308023974,2.677196502685547,12.784334182739258,False,False
+K5_dual_thr0.9_int4,gsm8k_0023,math,67,dual,threshold,0.9,int4_group,8,"To determine how many centimeters shorter a candle will be after burning from 1:00 PM to 5:00 PM, we need to follow these steps:
+
+1. **Calculate the number of hours the candle is burning:**
+   - From 1:00 PM to 5:00 PM is a period of 4 hours.
+
+2. **Determine the rate at which the candle melts:**
+   - The candle melts by 2 centimeters every hour.
+
+3. **Calculate the total amount of candle melted:**
+   - Multiply the number of hours by the rate of melting per hour.
+   - Total melting = 4 hours * 2 cm/hour = 8 centimeters.
+
+Therefore, the candle will be 8 centimeters shorter after burning from 1:00 PM to 5:00 PM.
+
+####",0.0,False,False,False,80,3.2,8,989.2731161117554,37.49887987971306,6574.976493835449,260.1042568683624,10.324736,211.68128,2.176,61.1,5.457536,0,7.912026714999229,2.677196502685547,12.784334182739258,False,False
+F0_nocache_fixed,gsm8k_0024,math,68,none,fixed,,bf16,26,"To determine the original price of the book, we need to follow these steps:
+
+1. **Understand the problem**: Kyle bought the book for $19.50 after a 25% discount. This means he paid 75% of the original price.
+
+2. **Set up the equation**: Let \( P \) be the original price of the book. The price Kyle paid is 75% of the original price, which can be written as:
+   \[
+   0.75P = 19.50
+   \]
+
+3. **Solve for \( P \)**: To find \( P \), we need to isolate it on one side of the equation. We do this by dividing both sides of the equation by 0.75:
+   \[
+   P = \frac{19.50}{0.75}
+   \]
+
+4. **Perform the division**: Calculate the division:
+   \[
+   P = \frac{19.50}{0.75} = 26
+   \]
+
+So, the original price of the book was $26.
+
+####.",26.0,True,True,False,256,1.0,256,3089.4762477874756,0.7188480182085186,17884.076583862305,1360.588576078415,679.481344,679.477248,3.584,324.0,679.481344,0,22.496941074030474,2.6427721977233887,12.507240295410156,True,True
+K2_dual_thr0.9,gsm8k_0024,math,68,dual,threshold,0.9,bf16,26,"To determine the original price of the book, we need to follow these steps:
+
+1. **Understand the problem**: Kyle bought the book after a discount, which means he paid 75% of the original price.
+
+2. **Set up the equation**: Let \( P \) be the original price of the book. The price Kyle paid is 75% of the original price, which can be written as:
+   \[
+   0.75P = 19.50
+   \]
+
+3. **Solve for \( P \)**: To find the original price, we need to isolate \( P \) on one side of the equation. We do this by dividing both sides of the equation by 0.75:
+   \[
+   P = \frac{19.50}{0.75}
+   \]
+
+4. **Perform the division**: Calculate the value of \( P \):
+   \[
+   P = \frac{19.50}{0.75} = 26.00
+   \]
+
+Therefore, the original price of the book was \(\boxed{26.00}\).",26.0,True,False,True,79,3.240506329113924,8,1011.8389797210693,1.313792010769248,6146.022590637207,263.8951678276062,39.847152,209.682432,2.168,61.56962025316456,21.233792,0,7.474191420013085,2.677379608154297,12.786113739013672,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0024,math,68,dual,threshold,0.9,int8_abs,26,"To determine the original price of the book, we need to follow these steps:
+
+1. **Understand the discount**: The book was sold after a 25% discount. This means Kyle paid 75% of the original price.
+
+2. **Set up the equation**: Let \( P \) be the original price of the book. The price Kyle paid is 75% of the original price, which can be written as:
+   \[
+   0.75P = 19.50
+   \]
+
+3. **Solve for \( P \)**: To find \( P \), we need to isolate it on one side of the equation. We do this by dividing both sides by 0.75:
+   \[
+   P = \frac{19.50}{0.75}
+   \]
+
+4. **Perform the division**: Calculate the value of \( P \):
+   \[
+   P = \frac{19.50}{0.75} = 26.00
+   \]
+
+Therefore, the original price of the book was \(\boxed{26.00}\). ####",26.0,True,False,False,79,3.240506329113924,8,969.2911996841431,34.09407989680767,5961.867164611816,260.17344069480896,19.933936,209.682432,2.168,61.56962025316456,10.622144,0,7.278046777937561,2.677379608154297,12.786113739013672,True,True
+K5_dual_thr0.9_int4,gsm8k_0024,math,68,dual,threshold,0.9,int4_group,26,"To determine the original price of the book, we need to follow these steps:
+
+1. **Understand the problem**: Kyle bought the book after a discount, which means he paid 75% of the original price.
+
+2. **Set up the equation**: Let \( P \) be the original price of the book. The price Kyle paid is 75% of the original price, which can be written as:
+   \[
+   0.75P = 19.50
+   \]
+
+3. **Solve for \( P \)**: To find the original price, we need to isolate \( P \) on one side of the equation. We do this by dividing both sides of the equation by 0.75:
+   \[
+   P = \frac{19.50}{0.75}
+   \]
+
+4. **Perform the division**: Calculate the value of \( P \):
+   \[
+   P = \frac{19.50}{0.75} = 26.00
+   \]
+
+Therefore, the original price of the book was \(\boxed{26.00}\).",26.0,True,False,True,78,3.282051282051282,8,994.1907863616943,40.92006412148476,5941.732009887695,256.72649574279785,10.206432,207.028224,2.16,61.94871794871795,5.474432,0,7.2866864069364965,2.677379608154297,12.785991668701172,True,True
+F0_nocache_fixed,gsm8k_0025,math,96,none,fixed,,bf16,2,"To determine how many boxes of pizza Marie ordered, we need to follow these steps:
+
+1. Calculate the total cost of the chicken meal, milk, and apples.
+2. Subtract this total cost from the total amount Marie paid to find the cost of the pizzas.
+3. Divide the cost of the pizzas by the cost per box to find the number of boxes.
+
+First, let's calculate the total cost of the chicken meal, milk, and apples:
+- Chicken meal: $12
+- Milk: 5 packs * $3/pack = $15
+- Apples: 4 apples * $1.50/apple = $6
+
+Adding these together:
+$12 + $15 + $6 = $33
+
+Next, we subtract this total cost from the total amount Marie paid to find the cost of the pizzas:
+$50 - $33 = $17
+
+Finally, we divide the cost of the pizzas by the cost per box to find the number of boxes:
+$17 / $8.50/box = 2 boxes
+
+Therefore, Marie ordered 2 boxes of pizza.
+
+#### 2",2.0,True,True,False,256,1.0,256,3103.9930562973022,0.7065600175410509,18370.587509155273,1354.917850971222,738.2016,738.197504,3.584,352.0,738.2016,0,22.99882138799876,2.6462512016296387,12.520645141601562,True,True
+K2_dual_thr0.9,gsm8k_0025,math,96,dual,threshold,0.9,bf16,2,"To determine how many boxes of pizza Marie ordered, we need to follow these steps:
+
+1. Calculate the total cost of the chicken meal:
+   \[
+   \$12
+   \]
+
+2. Calculate the total cost of the milk:
+   \[
+   5 \times \$3 = \$15
+   \]
+
+3. Calculate the total cost of the apples:
+   \[
+   4 \times \$1.50 = \$6
+   \]
+
+4. Calculate the total cost of the chicken meal, milk, and apples:
+   \[
+   \$12 + \$15 + \$6 = \$33
+   \]
+
+5. Subtract the total cost of the chicken meal, milk, and apples from the total amount paid to find the cost of the pizzas:
+   \[
+   \$50 - \$33 = \$17
+   \]
+
+6. Determine the number of boxes of pizza by dividing the cost of the pizzas by the cost per box:
+   \[
+   \$17 \div \$8.50 = 2
+   \]
+
+Marie ordered 2 boxes of pizza.",2.0,True,False,True,75,3.4133333333333336,8,874.4412813186646,0.602112001972273,5313.682674407959,240.62806510925293,40.63352,216.2688,2.136,66.13333333333334,23.0688,0,6.47107253712602,2.685314178466797,12.751449584960938,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0025,math,96,dual,threshold,0.9,int8_abs,2,"To determine how many boxes of pizza Marie ordered, we need to follow these steps:
+
+1. Calculate the total cost of the chicken meal:
+   \[
+   \$12
+   \]
+
+2. Calculate the total cost of the milk:
+   \[
+   5 \times \$3 = \$15
+   \]
+
+3. Calculate the total cost of the apples:
+   \[
+   4 \times \$1.50 = \$6
+   \]
+
+4. Calculate the total cost of the chicken meal, milk, and apples:
+   \[
+   \$12 + \$15 + \$6 = \$33
+   \]
+
+5. Subtract the total cost of the chicken meal, milk, and apples from the total amount paid to find the cost of the pizzas:
+   \[
+   \$50 - \$33 = \$17
+   \]
+
+6. Determine the number of boxes of pizza by dividing the cost of the pizzas by the cost per box:
+   \[
+   \$17 \div \$8.50 = 2
+   \]
+
+Marie ordered 2 boxes of pizza.",2.0,True,False,True,72,3.5555555555555554,8,853.6786289215088,26.190848134458065,5139.9672927856445,231.97337651252747,19.933824,207.618048,2.112,67.55555555555556,11.540096,0,6.296213439898565,2.685314178466797,12.751022338867188,True,True
+K5_dual_thr0.9_int4,gsm8k_0025,math,96,dual,threshold,0.9,int4_group,2,"To determine how many boxes of pizza Marie ordered, we need to follow these steps:
+
+1. Calculate the total cost of the chicken meal:
+   \[
+   \$12
+   \]
+
+2. Calculate the total cost of the milk:
+   \[
+   5 \times \$3 = \$15
+   \]
+
+3. Calculate the total cost of the apples:
+   \[
+   4 \times \$1.50 = \$6
+   \]
+
+4. Calculate the total cost of the chicken meal, milk, and apples:
+   \[
+   \$12 + \$15 + \$6 = \$33
+   \]
+
+5. Subtract the total cost of the chicken meal, milk, and apples from the total amount paid to find the cost of the pizzas:
+   \[
+   \$50 - \$33 = \$17
+   \]
+
+6. Determine the number of boxes of pizza by dividing the total cost of the pizzas by the cost per box:
+   \[
+   \$17 \div \$8.50 = 2
+   \]
+
+#### 2 boxes of pizza.",2.0,True,False,False,78,3.282051282051282,8,995.1538591384888,39.57964791357517,6071.340328216553,257.3571197986603,10.67952,224.919552,2.16,64.82051282051282,5.94752,0,7.416432052850723,2.685314178466797,12.750839233398438,True,True
+F0_nocache_fixed,gsm8k_0026,math,98,none,fixed,,bf16,243,"To determine the total amount Mishka spent on all the clothing items, we need to calculate the cost of each type of clothing separately and then sum these amounts.
+
+1. **Cost of shorts:**
+   - Mishka bought 3 pairs of shorts.
+   - Each pair of shorts costs $16.50.
+   - Total cost for shorts = \(3 \times 16.50 = 49\).
+
+2. **Cost of pants:**
+   - Mishka bought 3 pairs of pants.
+   - Each pair of pants costs $22.50.
+   - Total cost for pants = \(3 \times 22.50 = 67\).
+
+3. **Cost of shoes:**
+   - Mishka bought 3 pairs of shoes.
+   - Each pair of shoes costs $42.
+   - Total cost for shoes = \(3 \times 42 = 126\).
+
+Now, we sum the costs of all the clothing items:
+\[
+49 + 67 + 126 = 242
+\]
+
+#### Mishka spent 242 dollars.",242.0,False,True,False,256,1.0,256,3179.657760620117,0.7178240185603499,18481.291618347168,1345.147392988205,742.395904,742.391808,3.584,354.0,742.395904,0,23.17899550893344,2.6464343070983887,12.521602630615234,False,False
+K2_dual_thr0.9,gsm8k_0026,math,98,dual,threshold,0.9,bf16,243,"To determine the total amount Mishka spent on all the clothing items, we need to calculate the cost of each type of clothing separately and then sum these amounts.
+
+1. **Cost of Shorts:**
+   - Mishka bought 3 pairs of shorts.
+   - Each pair of shorts costs $16.50.
+   - Total cost for shorts: \(3 \times 16.50 = 49\)
+
+2. **Cost of Pants:**
+   - Mishka bought 3 pairs of pants.
+   - Each pair of pants costs $22.50.
+   - Total cost for pants: \(3 \times 22.50 = 67\)
+
+3. **Cost of Shoes:**
+   - Mishka bought 3 pairs of shoes.
+   - Each pair of shoes costs $42.
+   - Total cost for shoes: \(3 \times 42 = 126\)
+
+Now, we sum the costs of all the items:
+\[
+49 + 67 + 126 = 242
+\]
+
+#### Mishka spent $242 on all the clothing items.",242.0,False,False,True,61,4.19672131147541,8,777.3280000686646,0.5898239964153618,4700.100677490234,208.24224019050598,37.094352,176.898048,2.024,74.22950819672131,23.199872,0,5.727911763126031,2.685497283935547,12.827861785888672,False,False
+K4_dual_thr0.9_int8abs,gsm8k_0026,math,98,dual,threshold,0.9,int8_abs,243,"To determine the total amount Mishka spent on all the clothing items, we need to calculate the cost of each type of clothing separately and then sum these amounts.
+
+1. **Cost of Shorts:**
+   - Mishka bought 3 pairs of shorts.
+   - Each pair of shorts costs $16.50.
+   - Total cost for shorts: \( 3 \times 16.50 = 49.50 \)
+
+2. **Cost of Pants:**
+   - Mishka bought 3 pairs of pants.
+   - Each pair of pants costs $22.50.
+   - Total cost for pants: \( 3 \times 22.50 = 67.50 \)
+
+3. **Cost of Shoes:**
+   - Mishka bought 3 pairs of shoes.
+   - Each pair of shoes costs $42.
+   - Total cost for shoes: \( 3 \times 42 = 126 \)
+
+Now, we sum the costs of all the items:
+\[ 49.50 + 67.50 + 126 = 243 \] ####",243.0,True,False,False,63,4.063492063492063,8,812.7363238334656,22.497279915958643,5567.546279907227,200.12812781333923,18.819024,182.697984,2.04,72.88888888888889,11.605664,0,6.643084304174408,2.685497283935547,12.827861785888672,False,False
+K5_dual_thr0.9_int4,gsm8k_0026,math,98,dual,threshold,0.9,int4_group,243,"To determine the total amount Mishka spent on all the clothing items, we need to calculate the cost of each type of clothing separately and then sum these amounts.
+
+1. **Cost of Shorts:**
+   - Mishka bought 3 pairs of shorts.
+   - Each pair of shorts costs $16.50.
+   - Total cost for shorts: \(3 \times 16.50 = 49\) dollars.
+
+2. **Cost of Pants:**
+   - Mishka bought 3 pairs of pants.
+   - Each pair of pants costs $22.50.
+   - Total cost for pants: \(3 \times 22.50 = 67\) dollars.
+
+3. **Cost of Shoes:**
+   - Mishka bought 3 pairs of shoes.
+   - Each pair of shoes costs $42.
+   - Total cost for shoes: \(3 \times 42 = 126\) dollars.
+
+Now, we sum the costs of all the clothing items:
+\[ 49 + 67 + 126 = 242 \]
+
+\boxed{244}",244.0,False,False,False,68,3.764705882352941,8,594.4000654220581,5.72620801627636,3892.7991333007812,171.13775944709778,10.037312,197.197824,2.08,69.88235294117646,5.981312,0,4.693639256991446,2.685497283935547,12.827861785888672,False,False
+F0_nocache_fixed,gsm8k_0027,math,88,none,fixed,,bf16,16,"To determine how much Cynthia will spend on ice cream after 60 days, we need to follow these steps:
+
+1. **Calculate the total number of servings Cynthia will eat in 60 days:**
+   - Cynthia eats 1 serving per night.
+   - Over 60 days, she will eat 60 servings.
+
+2. **Determine how many cartons of ice cream she will need:**
+   - Each carton contains 15 servings.
+   - To find out how many cartons are needed for 60 servings, we divide the total number of servings by the number of servings per carton:
+     \[
+     \frac{60}{15} = 4 \text{ cartons}
+     \]
+
+3. **Calculate the total cost of the cartons:**
+   - Each carton costs $4.00.
+   - To find the total cost for 4 cartons, we multiply the number of cartons by the cost per carton:
+     \[
+     4 \times 4 = 16
+     \]
+
+Therefore, Cynthia will spend $16 on ice cream after 60 days.",60.0,False,True,False,256,1.0,256,2669.8824338912964,0.6983680175617337,18218.14256286621,786.0898873806,721.424384,721.420288,3.584,344.0,721.424384,0,21.813952073920518,2.6444201469421387,12.516815185546875,False,False
+K2_dual_thr0.9,gsm8k_0027,math,88,dual,threshold,0.9,bf16,16,"To determine how much Cynthia will spend on ice cream after 60 days, we need to follow these steps:
+
+1. **Calculate the total number of servings Cynthia eats in 60 days:**
+   - Cynthia eats 1 serving per night.
+   - Over 60 days, she eats 60 servings.
+
+2. **Determine how many cartons of ice cream she needs:**
+   - Each carton contains 15 servings.
+   - To find out how many cartons are needed, we divide the total number of servings by the number of servings per carton:
+     \[
+     \frac{60}{15} = 4 \text{ cartons}
+     \]
+
+3. **Calculate the total cost of the cartons:**
+   - Each carton costs $4.00.
+   - To find the total cost for 4 cartons, we multiply the number of cartons by the cost per carton:
+     \[
+     4 \times 4 = 16 \text{ dollars}
+     \]
+
+Therefore, Cynthia will spend $16.00 on ice cream after 60 days.",60.0,False,False,True,61,4.19672131147541,8,542.8085775375366,0.2088960036635399,3612.107109069824,154.32627129554749,36.438992,171.900928,2.024,72.91803278688525,22.544512,0,4.335374150890857,2.681163787841797,12.739646911621094,False,False
+K4_dual_thr0.9_int8abs,gsm8k_0027,math,88,dual,threshold,0.9,int8_abs,16,"To determine how much Cynthia will spend on ice cream after 60 days, we need to follow these steps:
+
+1. **Calculate the total number of servings Cynthia eats in 60 days:**
+   - Cynthia eats 1 serving per night.
+   - Over 60 days, she eats 60 servings.
+
+2. **Determine how many cartons of ice cream she needs:**
+   - Each carton contains 15 servings.
+   - To find the number of cartons needed, we divide the total number of servings by the number of servings per carton:
+     \[
+     \frac{60}{15} = 4 \text{ cartons}
+     \]
+
+3. **Calculate the total cost of the cartons:**
+   - Each carton costs $4.00.
+   - To find the total cost for 4 cartons, we multiply the number of cartons by the cost per carton:
+     \[
+     4 \times 4 = 16 \text{ dollars}
+     \]
+
+Therefore, Cynthia will spend **16.00** on ice cream after 60 days.",60.0,False,False,False,70,3.657142857142857,8,610.5954856872559,5.065728031098843,4095.7217864990234,175.63052892684937,19.409248,197.26336,2.096,67.65714285714286,11.277824,0,4.916240394115448,2.681163787841797,12.739402770996094,False,False
+K5_dual_thr0.9_int4,gsm8k_0027,math,88,dual,threshold,0.9,int4_group,16,"To determine how much Cynthia will spend on ice cream after 60 days, we need to follow these steps:
+
+1. **Calculate the total number of servings Cynthia eats in 60 days:**
+   - Cynthia eats 1 serving per night.
+   - Over 60 days, she eats \( 60 \) servings.
+
+2. **Determine how many cartons of ice cream she needs:**
+   - Each carton contains 15 servings.
+   - To find the number of cartons needed, we divide the total number of servings by the number of servings per carton:
+     \[
+     \frac{60}{15} = 4 \text{ cartons}
+     \]
+
+3. **Calculate the total cost of the cartons:**
+   - Each carton costs $4.00.
+   - To find the total cost for 4 cartons, we multiply the number of cartons by the cost per carton:
+     \[
+     4 \times 4 = 16 \text{ dollars}
+     \]
+
+Therefore, Cynthia will spend **$16** on ice cream after 60 days.",60.0,False,False,False,62,4.129032258064516,8,559.2138891220093,6.124543961137533,3705.578338623047,157.77699255943298,9.462752,174.718976,2.032,72.25806451612904,5.812352,0,4.456759442109615,2.681163787841797,12.739738464355469,False,False
+F0_nocache_fixed,gsm8k_0028,math,79,none,fixed,,bf16,25,"To determine how many miles Henry traveled between his first and second stops, we need to follow these steps:
+
+1. **Identify the position of the first stop:**
+   - Henry first stopped after 20 miles.
+
+2. **Identify the position of the second stop:**
+   - Henry's second stop was 15 miles before the end of the trip.
+   - The total distance of the trip is 60 miles.
+   - Therefore, the second stop is at 60 miles - 15 miles = 45 miles.
+
+3. **Calculate the distance between the first and second stops:**
+   - The first stop is at 20 miles.
+   - The second stop is at 45 miles.
+   - The distance between the first and second stops is the difference between these two positions.
+   - Distance = Position of second stop - Position of first stop
+   - Distance = 45 miles - 20 miles
+   - Distance = 25 miles
+
+Thus, Henry traveled 25 miles between his first and second stops.
+
+####",25.0,True,True,False,256,1.0,256,2668.5146894454956,0.7065600173082203,18150.112258911133,802.514080286026,702.550016,702.54592,3.584,335.0,702.550016,0,21.759363946970552,2.643611431121826,12.513070106506348,True,True
+K2_dual_thr0.9,gsm8k_0028,math,79,dual,threshold,0.9,bf16,25,"To determine how many miles Henry traveled between his first and second stops, we need to follow these steps:
+
+1. **Identify the position of the first stop:**
+   - Henry first stopped after 20 miles.
+
+2. **Determine the position of the second stop:**
+   - The second stop is 15 miles before the end of the trip.
+   - The total distance of the trip is 60 miles.
+   - Therefore, the second stop is at \( 60 - 15 = 45 \) miles.
+
+3. **Calculate the distance between the two stops:**
+   - The first stop is at 20 miles.
+   - The second stop is at 45 miles.
+   - The distance between the two stops is \( 45 - 20 = 25 \) miles.
+
+Thus, Henry traveled 25 miles between his first and second stops.
+
+#### 25",25.0,True,False,True,72,3.5555555555555554,8,896.8665971755981,0.40038400306366384,5374.0712814331055,249.88038325309753,38.732928,197.59104,2.112,65.66666666666667,21.954688,0,6.562599600059912,2.679393768310547,12.730507850646973,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0028,math,79,dual,threshold,0.9,int8_abs,25,"To determine how many miles Henry traveled between his first and second stops, we need to follow these steps:
+
+1. **Identify the position of the first stop:**
+   - Henry first stopped after 20 miles.
+
+2. **Determine the position of the second stop:**
+   - The second stop is 15 miles before the end of the trip.
+   - Since the total trip is 60 miles, 15 miles before the end is:
+     \[
+     60 - 15 = 45 \text{ miles}
+     \]
+
+3. **Calculate the distance between the first and second stops:**
+   - The distance between the first stop (20 miles) and the second stop (45 miles) is:
+     \[
+     45 - 20 = 25 \text{ miles}
+     \]
+
+Therefore, Henry traveled 25 miles between his first and second stops.
+
+####",25.0,True,False,False,76,3.3684210526315788,8,910.928671836853,27.936767980456352,5701.152942657471,243.29753613471985,19.901104,208.56832,2.144,63.89473684210526,10.982768,0,6.930398105178028,2.679393768310547,12.730507850646973,True,True
+K5_dual_thr0.9_int4,gsm8k_0028,math,79,dual,threshold,0.9,int4_group,25,"To determine how many miles Henry traveled between his first and second stops, we need to follow these steps:
+
+1. **Identify the position of the first stop:**
+   - Henry first stopped after 20 miles.
+
+2. **Determine the position of the second stop:**
+   - The second stop is 15 miles before the end of the trip.
+   - The total trip distance is 60 miles.
+   - Therefore, the second stop is at:
+     \[
+     60 \text{ miles} - 15 \text{ miles} = 45 \text{ miles}
+     \]
+
+3. **Calculate the distance between the first and second stops:**
+   - The distance between the first stop (20 miles) and the second stop (45 miles) is:
+     \[
+     45 \text{ miles} - 20 \text{ miles} = 25 \text{ miles}
+     \]
+
+Thus, Henry traveled 25 miles between his first and second stops.
+
+####",25.0,True,False,False,73,3.506849315068493,8,906.9004125595093,37.663744032382965,5476.284824371338,257.2645454406738,10.054288,200.33536,2.12,65.20547945205479,5.660288,0,6.725723336916417,2.679393768310547,12.730507850646973,True,True
+F0_nocache_fixed,gsm8k_0029,math,98,none,fixed,,bf16,104,"To determine the cost of the boots, we need to follow these steps:
+
+1. **Identify the cost of each pair of heels:**
+   - One pair of heels costs $33.
+   - The other pair of heels costs twice as much as the first pair.
+   - Therefore, the cost of the second pair of heels is \(2 \times 33 = 66\) dollars.
+
+2. **Calculate the total cost of the two pairs of heels:**
+   - The total cost of the two pairs of heels is \(33 + 66 = 99\) dollars.
+
+3. **Determine the cost of the boots:**
+   - According to the problem, the total cost of the two pairs of heels is five dollars less than the cost of the boots.
+   - Let \(B\) be the cost of the boots.
+   - Therefore, \(99 = B - 5\).
+
+4. **Solve for \(B\):**
+   - Add 5 to both sides of the equation: \(99 + 5 = 104\).
+
+Thus, the cost of the boots is \(\boxed{104}\).",104.0,True,True,False,256,1.0,256,3261.1185636520386,0.6983680163975805,18912.820610046387,1382.3089289665222,742.395904,742.391808,3.584,354.0,742.395904,0,23.730143940076232,2.6464343070983887,12.521602630615234,True,True
+K2_dual_thr0.9,gsm8k_0029,math,98,dual,threshold,0.9,bf16,104,"To determine the cost of the boots, we need to follow these steps:
+
+1. **Identify the cost of each pair of heels:**
+   - One pair of heels costs $33.
+   - The other pair of heels costs twice as much as the first pair, so it costs \(2 \times 33 = 66\) dollars.
+
+2. **Calculate the total cost of the two pairs of heels:**
+   - Total cost = Cost of the first pair of heels + Cost of the second pair of heels
+   - Total cost = 33 + 66 = 99 dollars
+
+3. **Determine the relationship between the total cost of the heels and the boots:**
+   - The total cost of the heels is five dollars less than the boots.
+   - Let \(B\) be the cost of the boots.
+   - According to the problem, \(99 = B - 5\).
+
+4. **Solve for \(B\):**
+   - Add 5 to both sides of the equation: \(99 + 5 = B\)
+   - \(104 = B\)
+
+Therefore, the boots cost $104.",104.0,True,False,True,101,2.5346534653465347,8,1277.7990074157715,1.0178560104686767,7846.675033569336,339.2356798648834,47.580752,292.896768,2.344,57.504950495049506,23.199872,0,9.527026870986447,2.685497283935547,12.752439498901367,True,True
+K4_dual_thr0.9_int8abs,gsm8k_0029,math,98,dual,threshold,0.9,int8_abs,104,"To determine the cost of the boots, we need to follow these steps:
+
+1. **Identify the cost of each pair of heels:**
+   - One pair of heels costs $33.
+   - The other pair of heels costs twice as much as the first pair, so it costs \(2 \times 33 = 66\) dollars.
+
+2. **Calculate the total cost of the two pairs of heels:**
+   - Total cost of heels = Cost of the first pair + Cost of the second pair
+   - Total cost of heels = 33 + 66 = 99 dollars
+
+3. **Determine the relationship between the total cost of the heels and the boots:**
+   - According to the problem, the total cost of the heels is five dollars less than the boots.
+   - Therefore, the cost of the boots can be expressed as:
+     - Cost of boots = Total cost of heels + 5
+     - Cost of boots = 99 + 5 = 104 dollars
+
+Thus, the cost of the boots is $104.
+
+####
+The cost of the boots is \(\boxed{104}\) dollars.",104.0,True,False,False,114,2.245614035087719,8,1423.232255935669,47.65184013545513,8803.011505126953,364.4843199253082,25.507776,330.596352,2.448,54.59649122807018,11.605664,0,10.710676298011094,2.685497283935547,12.75257682800293,True,True
+K5_dual_thr0.9_int4,gsm8k_0029,math,98,dual,threshold,0.9,int4_group,104,"To determine the cost of the boots, we need to follow these steps:
+
+1. **Identify the cost of each pair of heels:**
+   - One pair of heels costs $33.
+   - The other pair of heels costs twice as much as the first pair, so it costs \(2 \times 33 = 66\) dollars.
+
+2. **Calculate the total cost of the two pairs of heels:**
+   - Total cost = Cost of the first pair of heels + Cost of the second pair of heels
+   - Total cost = 33 + 66 = 99 dollars
+
+3. **Determine the relationship between the total cost of the heels and the boots:**
+   - The total cost of the heels is five dollars less than the boots.
+   - Let \(B\) be the cost of the boots.
+   - According to the problem, \(99 = B - 5\).
+
+4. **Solve for the cost of the boots:**
+   - Add 5 to both sides of the equation: \(99 + 5 = B\)
+   - \(B = 104\)
+
+The boots cost $104.",104.0,True,False,False,104,2.4615384615384617,8,1503.2138957977295,58.74073597788811,9220.82601928711,346.62211203575134,12.470912,301.596672,2.368,56.76923076923077,5.981312,0,11.20004041492939,2.685497283935547,12.752439498901367,True,True

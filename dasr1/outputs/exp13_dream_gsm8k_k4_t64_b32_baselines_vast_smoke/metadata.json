@@ -59,13 +59,10 @@
   ],
   "reference": "F0_nocache_fixed",
   "cloud_only_cache_ref": "K2_dual_thr0.9",
-  "idle_power_w": {
-    "edge": 284.1887247747585,
-    "cloud": 243.8121486369099
-  },
+  "idle_power_w": {},
   "edge_gpu": "NVIDIA RTX A6000",
   "cloud_gpu": "NVIDIA RTX A6000",
   "torch": "2.5.1+cu124",
   "transformers": "4.46.2",
-  "python": "3.10.22"
+  "python": "3.12.16"
 }

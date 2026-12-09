@@ -1,7 +1,7 @@
 {
   "experiment": "Exp11 DASR two-GPU split prototype (closed loop)",
   "model": "Dream-org/Dream-v0-Instruct-7B",
-  "official_repo": "/mnt/mydisk/mery-splitdllm/dLLM-cache-official",
+  "official_repo": "/root/work/dLLM-cache-official",
   "dataset": "gsm8k",
   "n_cases": 2,
   "split_layer_1based": 4,
@@ -95,13 +95,10 @@
     }
   ],
   "output_tag": "_baselines_vast_smoke",
-  "idle_power_w": {
-    "edge": 285.5077549736653,
-    "cloud": 241.98352895733396
-  },
-  "energy_source": "NVML nvmlDeviceGetTotalEnergyConsumption",
+  "idle_power_w": {},
+  "energy_source": null,
   "torch": "2.5.1+cu124",
   "transformers": "4.46.2",
-  "python": "3.10.22",
+  "python": "3.12.16",
   "notes": "Bytes from the wire format in src/split_runtime.py; compute from CUDA events per GPU; network latency added by exp11b (emulation)."
 }

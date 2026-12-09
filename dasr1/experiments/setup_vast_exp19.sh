@@ -10,9 +10,16 @@ mkdir -p ~/work && cd ~/work
 # the paths the configs expect, relative to dasr1/: ../../dLLM-cache-official and ../../Fast-dLLM
 [ -d dLLM-cache-official ] || git clone --depth 1 https://github.com/maomaocun/dLLM-cache.git dLLM-cache-official
 [ -d Fast-dLLM ] || git clone --depth 1 https://github.com/NVlabs/Fast-dLLM.git Fast-dLLM
+# same library versions as the lab runs (torch 2.5.1, transformers 4.46.2). Images with a newer
+# torch get torch 2.5.1 (CUDA 12.4 build, needs Python <= 3.12), and the pin file keeps later pip
+# installs (e.g. a new accelerate) from upgrading it again.
+printf 'torch==2.5.1\ntorchvision==0.20.1\ntorchaudio==2.5.1\n' > ~/torch_pin.txt
+if ! python -c "import torch, sys; sys.exit(0 if torch.__version__.startswith('2.5.1') else 1)" 2>/dev/null; then
+  python -c "import sys; assert sys.version_info < (3, 13), f'torch 2.5.1 needs Python <= 3.12, this image has {sys.version.split()[0]}; rent with the PyTorch 2.5 template'"
+  pip install -q torch==2.5.1 torchvision==0.20.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cu124
+fi
+pip install -q -c ~/torch_pin.txt "transformers==4.46.2" accelerate sentencepiece pandas safetensors huggingface_hub
 python -c "import torch; print('torch', torch.__version__, 'GPUs', torch.cuda.device_count())"
-# same library versions as the lab runs (torch 2.5.1, transformers 4.46.2)
-pip install -q "transformers==4.46.2" accelerate sentencepiece pandas safetensors huggingface_hub
 python - <<'PY'
 import torch, transformers
 assert torch.__version__.startswith("2.5.1"), f"expected torch 2.5.1, got {torch.__version__}"
