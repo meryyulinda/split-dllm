@@ -1,0 +1,34 @@
+{
+  "1_load": {
+    "status": "PASS",
+    "msg": "149 s; mask token '<[MASK]>'; prompt '<[BOS]>user\\nWhat is 2+3?<[EOS]><[BOS]>assistant\\n'"
+  },
+  "2_official_decoding": {
+    "status": "PASS",
+    "msg": "accuracy 2/2 (iLLaDA's authors: 89% on GSM8K); answer tokens median 391, max 391; mean 32.2 s per answer on one GPU; first answer: \"<think>\\nGot it, let's try to figure out this problem step by step. First, let's list out what we know:\\n\\n1. Ducks lay 16 eggs per day.\\n2. She eats 3 for breakfast.\\n3. She bakes muffins with 4.\\n4. She s\""
+  },
+  "3_dllm_cache_full_refresh": {
+    "status": "PASS",
+    "msg": "2/2 answers identical to no cache (must be all)"
+  },
+  "3_dllm_cache_k50r7": {
+    "status": "INFO",
+    "msg": "accuracy 2/2 on the first 2"
+  },
+  "4a_dual_cache_no_cache_forward": {
+    "status": "PASS",
+    "msg": "patched forward == iLLaDA forward: True (max |diff| 0)"
+  },
+  "4b_dual_cache_in_block": {
+    "status": "PASS",
+    "msg": "in-block vs full logits: max |diff| 1.38, argmax agreement 96.9%"
+  },
+  "5_fastdllm_path_official": {
+    "status": "INFO",
+    "msg": "Fast-dLLM code path without cache, one token per step (= the official decoding): identical to step 2's answer on gsm8k_0000: True (float64 vs bf16 confidences may break near-ties differently)"
+  },
+  "5_fastdllm_dual_thr0.9": {
+    "status": "PASS",
+    "msg": "accuracy 2/2; steps [353, 233]; first answer: \"<think>\\nGot it, let's try to figure out this problem step by step. First, let's make sure I understand the question correctly. Janet's ducks lay 16 eggs per day. She eats 3 for breakfast, bakes 4 for muffins, and then sells the rest. We need to find out how much she makes from selling the remaining \""
+  }
+}

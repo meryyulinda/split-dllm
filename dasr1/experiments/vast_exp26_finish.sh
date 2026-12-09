@@ -39,7 +39,7 @@ copy '*.log' "vast_logs/$ID/"
 ls -d outputs/exp26_* outputs/dasr_smoke_exp26_* 2>/dev/null
 if [ "$KEEP" = "1" ]; then log "KEEP=1: instance $ID kept"; exit 0; fi
 if [ "$ok" = "1" ]; then
-  "$VASTAI" destroy instance "$ID" && log "instance $ID destroyed"
+  echo y | "$VASTAI" destroy instance "$ID" && log "instance $ID destroyed"
 else
   log "some copies failed; instance $ID NOT destroyed: check, then vastai destroy instance $ID"
 fi
@@ -58,7 +58,7 @@ if [ -n "${CLOUD_ID:-}" ]; then   # the rented cloud A6000
   ccopy 'outputs/exp26_env/cloud.txt' "vast_logs/$CLOUD_ID/"
   ccopy '*.log' "vast_logs/$CLOUD_ID/"
   if [ "$cok" = "1" ]; then
-    "$VASTAI" destroy instance "$CLOUD_ID" && log "cloud instance $CLOUD_ID destroyed"
+    echo y | "$VASTAI" destroy instance "$CLOUD_ID" && log "cloud instance $CLOUD_ID destroyed"
   else
     log "some cloud copies failed; instance $CLOUD_ID NOT destroyed: check, then vastai destroy instance $CLOUD_ID"
   fi
