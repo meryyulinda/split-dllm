@@ -1,0 +1,37 @@
+variant,case_id,task,prompt_tokens,policy,rows,encoding,gold_answer,text,extracted,cache_ok,exact_vs_ref,exact_vs_S0,steps,edge_ms,encode_ms,cloud_ms,sample_ms,up_mb,full_mb,down_kb,mean_rows_sent,prompt_sent_steps,anchor_steps,wall_s,edge_peak_gib,cloud_peak_gib,edge_reserved_gib,cloud_reserved_gib,edge_energy_j,edge_active_j,cloud_energy_j,cloud_active_j,refresh_reasons,ref_ok
+S0_split_full,gsm8k_0000,math,92,none,all,bf16,18,"Janet has 16 eggs per day. She eats 3 for breakfast and bakes 4 for her friends, so she sells 16 - 3 - 4 = 9 eggs. She sells each egg for $2, so she makes 9 * $2 = $18.",18.0,True,,True,64,1319.767972946167,0.12470399984158576,5197.826515197754,792.2090916633606,81.789952,81.788928,0.882,156.0,64,1,7.427799167111516,2.642303466796875,12.584611892700195,2.673828125,12.810546875,2149.1990000009537,37.90675090496643,2106.0090000629425,347.72799443349413,,True
+S3_split_int8abs,gsm8k_0000,math,92,none,all,int8_abs,18,"Janet has 16 eggs per day. She eats 3 for breakfast and bakes 4 for her friends, so she sells 16 - 3 - 4 = 9 eggs. She sells each egg for $2, so she makes 9 * $2 = $18.",18.0,True,,True,64,1341.4360885620117,33.78761553391814,5192.760360717773,757.6904966831207,40.915456,81.788928,0.882,156.0,64,0,7.440085569396615,2.642303466796875,12.584611892700195,2.673828125,12.810546875,2122.7970000505447,8.012439796137642,2107.2580000162125,346.0686029131409,,True
+S4_split_int4,gsm8k_0000,math,92,none,all,int4_group,18,"Janet has 16 eggs per day. She eats 3 for breakfast and bakes 4 for her friends, so she sells 16 - 3 - 4 = 9 eggs. She sells each egg for $2, so she makes 9 * $2 = $18.",18.0,True,,True,64,1344.4202938079834,3.396287966519594,5177.6253662109375,971.584743976593,21.087232,81.788928,0.882,156.0,64,0,7.604906072840095,2.642303466796875,12.584611892700195,2.673828125,12.810546875,2212.233999967575,50.60053553801117,2130.8389999866486,330.63390603677476,,True
+C2_cache_aware,gsm8k_0000,math,92,"fixed(Kp=50,Kr=7,rho=0.25)",cache_aware,bf16,18,"Janet has 16 eggs per day. She eats 3 for breakfast and bakes 4 for muffins, leaving 16 - 3 - 4 = 9 eggs. She sells each egg for $2, so she makes 9 * $2 = $18 per day. ####",18.0,True,,False,64,960.8393030166626,0.12803199992049485,4475.425582885742,1210.6894744634628,35.062784,81.788928,0.882,66.875,2,2,6.794766716659069,2.646670341491699,12.635732650756836,2.673828125,12.810546875,1948.4280000925064,17.070140173903155,1715.5920000076294,107.16008271997566,"{""init"": 1, ""gen_interval"": 9, ""prompt_interval"": 1}",True
+C5_cache_aware_int8abs,gsm8k_0000,math,92,"fixed(Kp=50,Kr=7,rho=0.25)",cache_aware,int8_abs,18,"Janet has 16 eggs per day. She eats 3 for breakfast and bakes 4 for muffins, leaving 16 - 3 - 4 = 9 eggs. She sells each egg for $2, so she makes 9 * $2 = $18 per day. ####",18.0,True,,False,64,914.7017593383789,2.727295957505703,4431.239292144775,1169.025369644165,17.540464,81.788928,0.882,66.875,2,0,6.671549839898944,2.646670341491699,12.635732650756836,2.673828125,12.806640625,1884.0009999275208,-12.333452517529167,1697.2810000181198,118.01652373231559,"{""init"": 1, ""gen_interval"": 9, ""prompt_interval"": 1}",True
+C6_cache_aware_int4,gsm8k_0000,math,92,"fixed(Kp=50,Kr=7,rho=0.25)",cache_aware,int4_group,18,"Janet has 16 eggs per day. She eats 3 for breakfast and bakes 4 for muffins, leaving 16 - 3 - 4 = 9 eggs. She sells each egg for $2, so she makes 9 * $2 = $18 per day. ####",18.0,True,,False,64,904.9419822692871,2.561407919973135,4102.4708824157715,1066.0976943969727,9.040384,81.788928,0.882,66.875,2,0,6.156634543091059,2.646670341491699,12.635732650756836,2.673828125,12.80859375,1751.1600000858307,1.1860846764379858,1468.194000005722,10.818358557307192,"{""init"": 1, ""gen_interval"": 9, ""prompt_interval"": 1}",True
+S0_split_full,gsm8k_0001,math,55,none,all,bf16,3,"1. The robe takes 2 bolts of blue fiber.
+2. It takes half that much white fiber, which is 2 / 2 = 1 bolt.
+3. The total number of bolts is 2 + 1 = 3 bolts.
+
+#### Final answer: 3",3.0,True,,True,64,897.8819541931152,0.1255999996792525,3853.618118286133,1092.5945897102356,62.391296,62.390272,0.882,119.0,64,1,5.9015720542520285,2.6371002197265625,12.565859317779541,2.677734375,12.8125,1696.457999944687,18.983548186031157,1619.2620000839233,222.26380278612078,,True
+S3_split_int8abs,gsm8k_0001,math,55,none,all,int8_abs,3,"1. The robe takes 2 bolts of blue fiber.
+2. The robe takes half that much white fiber, which is 2/2 = 1 bolt.
+3. In total, the robe takes 2 blue bolts + 1 white bolt = 3 bolts.
+
+#### 3",3.0,True,,False,64,861.0660820007324,3.029472056776285,3743.266414642334,973.3429464101791,31.211392,62.390272,0.882,119.0,64,0,5.633637320250273,2.6371002197265625,12.565859317779541,2.677734375,12.8125,1603.2929999828339,1.976844165489183,1549.5049999952316,215.93131686975653,,True
+S4_split_int4,gsm8k_0001,math,55,none,all,int4_group,3,"1. The robe takes 2 bolts of blue fiber.
+2. It takes half that much white fiber, which is 2 / 2 = 1 bolt.
+3. The total number of bolts is 2 blue + 1 white = 3 bolts.
+
+#### 3 bolts",3.0,True,,False,64,885.1833581924438,2.891424026340246,4288.353591918945,1284.7821798324585,16.086016,62.390272,0.882,119.0,64,0,6.565892739221454,2.6371002197265625,12.565859317779541,2.677734375,12.8125,1899.7890000343323,33.486729761096285,1854.5569999217987,300.303279722895,,True
+C2_cache_aware,gsm8k_0001,math,55,"fixed(Kp=50,Kr=7,rho=0.25)",cache_aware,bf16,3,"1. The robe takes 2 bolts of blue fiber.
+2. It takes half that much white fiber, which is 2/2 = 1 bolt.
+3. Therefore, the total number of bolts is 2 + 1 = 3 bolts.
+
+#### 3 bolts.",3.0,True,,False,64,888.1657905578613,0.12505599996075034,4286.517894744873,1222.429634809494,34.456576,62.390272,0.882,65.71875,2,2,6.544220220297575,2.636843204498291,12.582074642181396,2.677734375,12.8125,1863.2109999656677,3.0689691109894284,1656.4940000772476,107.37051798934817,"{""init"": 1, ""gen_interval"": 9, ""prompt_interval"": 1}",True
+C5_cache_aware_int8abs,gsm8k_0001,math,55,"fixed(Kp=50,Kr=7,rho=0.25)",cache_aware,int8_abs,3,"1. The robe takes 2 bolts of blue fiber.
+2. It takes half that much white fiber, which is 2 / 2 = 1 bolt.
+3. Therefore, the total number of bolts is 2 + 1 = 3.
+
+#### 3 bolts.",3.0,True,,False,64,898.8879337310791,2.685919962823391,4257.157878875732,1185.3486367464066,17.237212,62.390272,0.882,65.71875,2,0,6.457410778850317,2.636843204498291,12.582074642181396,2.6640625,12.662109375,1850.3389999866486,14.87185556232339,1634.1019999980927,105.52772617121445,"{""init"": 1, ""gen_interval"": 9, ""prompt_interval"": 1}",True
+C6_cache_aware_int4,gsm8k_0001,math,55,"fixed(Kp=50,Kr=7,rho=0.25)",cache_aware,int4_group,3,"1. The robe takes 2 bolts of blue fiber.
+2. It takes half that much white fiber, which is 2/2 = 1 bolt.
+3. Therefore, the total number of bolts is 2 + 1 = 3.
+
+#### 3 bolts in total",3.0,True,,False,64,866.3208312988281,2.520479913800955,4547.953407287598,1258.8999979496002,8.884096,62.390272,0.882,65.71875,2,0,6.814021527767181,2.636843204498291,12.582074642181396,2.6640625,12.662109375,1942.9789999723434,6.1481146614592035,1729.0529999732971,116.06315538083936,"{""init"": 1, ""gen_interval"": 9, ""prompt_interval"": 1}",True
