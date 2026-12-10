@@ -488,17 +488,21 @@ def load_edge_model(backend, model_name, k, device, fastdllm_repo=None):
                        .read_text())["weight_map"]
     wanted = [key for key in index if key.startswith("model.embed_tokens.")
               or any(key.startswith(f"model.layers.{i}.") for i in range(int(k)))]
-    tensors = {}
-    for shard in sorted({index[key] for key in wanted}):
-        path = hf_hub_download(model_name, shard)
-        with safe_open(path, framework="pt", device=str(device)) as f:
-            for key in wanted:
-                if index[key] == shard:
-                    tensors[key] = f.get_tensor(key).to(torch.bfloat16)
-    missing, unexpected = model.load_state_dict(tensors, strict=False)
-    bad = [m for m in missing if m.startswith(("model.embed_tokens", "model.layers"))]
+    sd = model.state_dict()            # the parameters themselves, not copies
+    bad = [key for key in sd if key.startswith(("model.embed_tokens", "model.layers")) and key not in wanted]
+    unexpected = [key for key in wanted if key not in sd]
     if bad or unexpected:
         raise RuntimeError(f"edge weights incomplete: missing {bad[:5]}, unexpected {unexpected[:5]}")
+    # One tensor at a time, read on the CPU and copied into its parameter in place (what
+    # load_state_dict does), so the GPU never holds a second copy of the weights and the
+    # split-20 edge fits on a 12 GB card.
+    with torch.no_grad():
+        for shard in sorted({index[key] for key in wanted}):
+            path = hf_hub_download(model_name, shard)
+            with safe_open(path, framework="pt", device="cpu") as f:
+                for key in wanted:
+                    if index[key] == shard:
+                        sd[key].copy_(f.get_tensor(key).to(torch.bfloat16))
     torch.cuda.empty_cache()
     return model.eval()
 
