@@ -5,6 +5,9 @@
 #   GPU_C=1 GPU_E=2 ...     cloud GPU, edge GPU (default 1 and 2)
 #   SMOKE=1 ...             2 configurations, 1 link, 1-2 users, 2 questions (a few minutes)
 #   SKIP_IDLE_CHECK=1 ...   start at once
+#   GUARD=127.0.0.1:7001 ...  pause while another job computes on the lab GPUs and redo the
+#                           affected block (experiments/gpu_guard.py serve must be running);
+#                           implies SKIP_IDLE_CHECK=1
 #   EDGE=compute ...        every user computes on the shared edge GPU (first run, tag "lab");
 #                           default: replay (each user replays its own recorded edge steps,
 #                           as a separate edge device; see exp22_edge.py)
@@ -31,6 +34,7 @@ if [ "${SMOKE:-0}" = "1" ]; then
   TAG="${TAG}_smoke"
 fi
 
+[ -n "${GUARD:-}" ] && SKIP_IDLE_CHECK=1
 if [ "${SKIP_IDLE_CHECK:-0}" != "1" ]; then
   while true; do
     busy=""
@@ -90,7 +94,7 @@ for item in $CONFIGS; do
   sleep 3
   CUDA_VISIBLE_DEVICES=$GPU_E python experiments/exp22_edge.py --config "$name" --split "$k" \
     --links "$spec" --users "$USERS" --pool "$POOL" --min-q "$MINQ" --slowdown "$SLOWDOWN" \
-    --tag "$TAG" --edge "$EDGE" || echo "$(date '+%F %T') edge program for $name failed (re-run this script to resume)"
+    --tag "$TAG" --edge "$EDGE" ${GUARD:+--guard "$GUARD"} || echo "$(date '+%F %T') edge program for $name failed (re-run this script to resume)"
   kill ${RELAYS[@]+"${RELAYS[@]}"} "$CLOUD" 2>/dev/null
   wait "$CLOUD" 2>/dev/null
   RELAYS=(); CLOUD=""

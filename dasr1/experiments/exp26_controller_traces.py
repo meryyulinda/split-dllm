@@ -42,6 +42,11 @@ idle power measured at the start.
 
 Output: outputs/exp26_traces_<tag>[_smoke]/ runs.csv, summary.csv, metadata.json, traces/,
 relay logs. Re-running the same command resumes (finished answers are kept).
+
+Also used for R1 / R5 (December 2026, see R1R5_NOTES.md):
+  trace "direct"  no relay, the plain path to the cloud (edge-time measurements of R1)
+  --guard ADDR    the lab's GPU guard (experiments/gpu_guard.py): every answer waits while
+                  another job computes on the lab GPUs and is run again if one did during it
 """
 from __future__ import annotations
 
@@ -68,6 +73,7 @@ from src.net_traces import step_csv, trace_stats  # noqa: E402
 
 EXP18_TRACES = ROOT / "outputs" / "exp18_controller_fastdllm_dream_gsm8k_t256" / "traces"
 TRACES = {
+    "direct": {"direct": True},
     "step_100_10": {"step": (100, 10, 20)},
     "phone_lte_lab": {"csv": ROOT / "outputs" / "phone_traces" / "lte_lab.csv"},
     "tmobile_lte_up": {"csv": EXP18_TRACES / "tmobile_lte_up.csv",
@@ -157,6 +163,9 @@ def prepare_traces(names, out):
     res = {}
     for name in names:
         t = TRACES[name]
+        if t.get("direct"):
+            res[name] = {"name": name, "direct": True, "mean_mbps": float("nan"), "period_s": 1.0}
+            continue
         if "step" in t:
             hi, lo, period = t["step"]
             up = step_csv(out / "traces" / f"{name}.csv", hi, lo, period)
@@ -236,6 +245,8 @@ def main(argv=None):
     ap.add_argument("--max-new-tokens", type=int, default=256)
     ap.add_argument("--split", type=int, default=4)
     ap.add_argument("--idle-seconds", type=float, default=10.0)
+    ap.add_argument("--guard", default=None,
+                    help="lab GPU guard host:port (experiments/gpu_guard.py); none = unguarded")
     ap.add_argument("--smoke", action="store_true",
                     help="1 question on step_100_10 and verizon_lte_up (Fast-dLLM, all policies) "
                          "and on step_100_10 (dLLM-Cache, bf16 and auto)")
@@ -283,6 +294,9 @@ def main(argv=None):
           f"edge {torch.cuda.get_device_name(0)} | slowdown {a.slowdown:g}", flush=True)
     edge = DASREdge(a.cloud, split=a.split, backends=tuple(backends), device="cuda:0",
                     slowdown=a.slowdown)
+    from gpu_guard import GuardClient
+    guard = GuardClient(a.guard, log=lambda m: print(m, flush=True)) if a.guard else None
+    redone = 0
     energy = EdgeEnergy(0)
     idle_w = energy.idle_w(a.idle_seconds) if energy.ok else None
     if idle_w is not None:
@@ -314,19 +328,33 @@ def main(argv=None):
             for policy in pols:
                 if (backend, tname, case["case_id"], policy) in done:
                     continue
-                proc, port, log = start_relay(a.cloud, tr, offset, a.extra_delay_ms,
-                                              out / "relay_logs" / f"{backend}_{tname}.log")
-                e = copy.copy(edge)
-                e.addr, e.sock, e.rtt_ms = f"127.0.0.1:{port}", None, None
-                try:
-                    e0 = energy.read_j()
-                    t0 = time.perf_counter()
-                    res = e.generate(request(backend, case, policy))
-                    wall = time.perf_counter() - t0
-                    e1 = energy.read_j()
-                finally:
-                    e.close()
-                    stop_relay(proc, log)
+                while True:
+                    c0 = guard.wait_clean() if guard else None
+                    if tr.get("direct"):
+                        proc = log = None
+                        addr = a.cloud
+                    else:
+                        proc, port, log = start_relay(a.cloud, tr, offset, a.extra_delay_ms,
+                                                      out / "relay_logs" / f"{backend}_{tname}.log")
+                        addr = f"127.0.0.1:{port}"
+                    e = copy.copy(edge)
+                    e.addr, e.sock, e.rtt_ms = addr, None, None
+                    try:
+                        started = time.strftime("%F %T")
+                        e0 = energy.read_j()
+                        t0 = time.perf_counter()
+                        res = e.generate(request(backend, case, policy))
+                        wall = time.perf_counter() - t0
+                        e1 = energy.read_j()
+                    finally:
+                        e.close()
+                        if proc is not None:
+                            stop_relay(proc, log)
+                    if guard is None or guard.still_clean(c0):
+                        break
+                    redone += 1
+                    print(f"  {case['case_id']} {policy}: another job computed on the lab GPUs "
+                          f"during this answer; running it again", flush=True)
                 if policy == "bf16":
                     ref_text = res["text"]
                 score = gsm8k_score(case, res["text"])
@@ -352,6 +380,8 @@ def main(argv=None):
                     "edge_energy_above_idle_j": (ej - idle_w * wall) if (ej is not None and idle_w) else None,
                     "text": res["text"], "extracted": score.get("extracted"), "ok": bool(score["ok"]),
                     "same_as_bf16": (res["text"] == ref_text) if ref_text is not None else None,
+                    "started": started, "finished": time.strftime("%F %T"), "split": a.split,
+                    "guarded": bool(guard),
                 }
                 runs.append(row)
                 done.add((backend, tname, case["case_id"], policy))
@@ -375,7 +405,7 @@ def main(argv=None):
         "edge_gpu": torch.cuda.get_device_name(0), "edge_idle_w": idle_w,
         "energy_mode": energy.mode, "torch": torch.__version__,
         "transformers": transformers.__version__, "python": platform.python_version(),
-        "smoke": a.smoke,
+        "smoke": a.smoke, "guard": a.guard, "answers_redone_after_guard": redone,
     }, indent=2, default=str))
     print(f"\nExp26 Part B done. Output: {out}", flush=True)
     if not summary.empty:

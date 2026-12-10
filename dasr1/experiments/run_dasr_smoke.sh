@@ -5,12 +5,14 @@
 #   nohup bash experiments/run_dasr_smoke.sh > dasr_smoke.log 2>&1 &         # ~15-25 min
 #   GPU=2 ...                the GPU to use (default 2)
 #   SKIP_IDLE_CHECK=1 ...    start at once
+#   N=10 TAG=n10 ...         questions and output folder outputs/dasr_smoke_<TAG> (default 2, none)
+#   PORT=7100 ...            cloud port (relay on PORT+1); default 7000
 # It starts the cloud server (dasr_framework/cloud.py: both backends, split after layer 4, port 7000),
 # a slow emulated link to it (src/net_relay.py --duplex: 10 Mbit/s, 20 ms, port 7001), and
 # experiments/dasr_smoke.py, then stops them. Result: outputs/dasr_smoke/report.json
 set -uo pipefail
 export CUDA_DEVICE_ORDER=PCI_BUS_ID
-GPU="${GPU:-2}"
+GPU="${GPU:-2}"; N="${N:-2}"; TAG="${TAG:-}"; PORT="${PORT:-7000}"; RPORT=$((PORT + 1))
 WAIT_SECONDS="${WAIT_SECONDS:-300}"
 if [ "${SKIP_IDLE_CHECK:-0}" != "1" ]; then
   while true; do
@@ -25,9 +27,9 @@ if [ "${SKIP_IDLE_CHECK:-0}" != "1" ]; then
     sleep "$WAIT_SECONDS"
   done
 fi
-CUDA_VISIBLE_DEVICES=$GPU PYTHONPATH=..${PYTHONPATH:+:$PYTHONPATH} python -m dasr_framework.cloud --split 4 --port 7000 > dasr_cloud_smoke.log 2>&1 &
+CUDA_VISIBLE_DEVICES=$GPU PYTHONPATH=..${PYTHONPATH:+:$PYTHONPATH} python -m dasr_framework.cloud --split 4 --port "$PORT" > dasr_cloud_smoke.log 2>&1 &
 CLOUD=$!
-python -m src.net_relay --duplex --listen 127.0.0.1:7001 --target 127.0.0.1:7000 --mbps 10 --delay-ms 10 \
+python -m src.net_relay --duplex --listen 127.0.0.1:$RPORT --target 127.0.0.1:$PORT --mbps 10 --delay-ms 10 \
   > dasr_relay_smoke.log 2>&1 &
 RELAY=$!
 trap 'kill $CLOUD $RELAY 2>/dev/null' EXIT
@@ -38,5 +40,6 @@ for _ in $(seq 1 180); do
 done
 grep -q "listening" dasr_cloud_smoke.log || { echo "cloud server did not start"; exit 1; }
 echo "$(date '+%F %T') $(grep listening dasr_cloud_smoke.log)"
-CUDA_VISIBLE_DEVICES=$GPU python experiments/dasr_smoke.py --direct 127.0.0.1:7000 --slow 127.0.0.1:7001
-echo "$(date '+%F %T') DASR smoke test done (outputs/dasr_smoke/report.json)"
+CUDA_VISIBLE_DEVICES=$GPU python experiments/dasr_smoke.py --direct 127.0.0.1:$PORT --slow 127.0.0.1:$RPORT \
+  --n "$N" ${TAG:+--tag "$TAG"}
+echo "$(date '+%F %T') DASR smoke test done (outputs/dasr_smoke${TAG:+_$TAG}/report.json)"

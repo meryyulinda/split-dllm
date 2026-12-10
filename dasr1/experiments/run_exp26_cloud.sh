@@ -5,6 +5,7 @@
 # lab server (the lab opens no port to the internet):
 #   nohup bash experiments/run_exp26_cloud.sh > exp26_cloud.log 2>&1 &
 #   GPU=2 ...                the GPU to use (default 1)
+#   SPLIT=20 PORT=7002 ...   split layer and port (default 4 and 7000)
 #   SKIP_IDLE_CHECK=1 ...    start at once
 # then, once it prints "listening", open the tunnel (port/address from Vast's Connect button):
 #   nohup ssh -i ~/.ssh/id_ed25519_meryvast -p <PORT> root@<ADDRESS> -N -o ServerAliveInterval=30 \
@@ -12,7 +13,7 @@
 # Stop afterwards:  pkill -f "dasr_framework.cloud --split 4 --port 7000"; pkill -f "R 7000:127.0.0.1:7000"
 set -uo pipefail
 export CUDA_DEVICE_ORDER=PCI_BUS_ID
-GPU="${GPU:-1}"
+GPU="${GPU:-1}"; SPLIT="${SPLIT:-4}"; PORT="${PORT:-7000}"
 WAIT_SECONDS="${WAIT_SECONDS:-300}"
 if [ "${SKIP_IDLE_CHECK:-0}" != "1" ]; then
   while true; do
@@ -30,8 +31,8 @@ if [ "${SKIP_IDLE_CHECK:-0}" != "1" ]; then
     sleep "$WAIT_SECONDS"
   done
 fi
-nvidia-smi pmon -i "$GPU" -s um -d 5 -o T > gpu_pmon_exp26.log 2>&1 &
+nvidia-smi pmon -i "$GPU" -s um -d 5 -o T > "gpu_pmon_exp26_k${SPLIT}.log" 2>&1 &
 PMON=$!
 trap 'kill $PMON 2>/dev/null' EXIT
-echo "$(date '+%F %T') starting the DASR cloud server on GPU $GPU (port 7000, 127.0.0.1 only)"
-CUDA_VISIBLE_DEVICES=$GPU PYTHONPATH=..${PYTHONPATH:+:$PYTHONPATH} python -m dasr_framework.cloud --split 4 --port 7000
+echo "$(date '+%F %T') starting the DASR cloud server on GPU $GPU (split $SPLIT, port $PORT, 127.0.0.1 only)"
+CUDA_VISIBLE_DEVICES=$GPU PYTHONPATH=..${PYTHONPATH:+:$PYTHONPATH} python -m dasr_framework.cloud --split "$SPLIT" --port "$PORT"

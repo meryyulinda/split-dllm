@@ -22,7 +22,10 @@ Configurations (paper names in brackets):
     one_token_per_step   [no cache, one token per step, reference]
     fastdllm             [DASR + Fast-dLLM (bf16)], gamma 0.9
     fastdllm_int8        [DASR + Fast-dLLM (INT8)]
+    fastdllm_gamma0.8    [DASR + Fast-dLLM (bf16), gamma = 0.8]
     fastdllm_gamma0.7    [DASR + Fast-dLLM (bf16), gamma = 0.7]
+  The Fast-dLLM backend also runs LLaDA-8B-Instruct (EXP20_MODEL = "llada", greedy, its own
+  chat template), for the Fast-dLLM half of Table 3.
 
 Reported per (task, configuration): accuracy per seed and mean, answers lost / gained
 against the reference (pooled over seeds), exact McNemar p, answers identical to the
@@ -72,7 +75,10 @@ BLOCK = int(setting("EXP20_BLOCK_LENGTH", 32))
 REPO = setting("FASTDLLM_REPO", "../../Fast-dLLM")
 RESUME = bool(setting("EXP20_RESUME", True))
 OUTPUT_TAG = str(setting("EXP20_OUTPUT_TAG", ""))
-OUT = ROOT / "outputs" / f"exp20_breadth_{BACKEND}_dream{OUTPUT_TAG}"
+MODEL = str(setting("EXP20_MODEL", "dream")).lower()
+if MODEL not in {"dream", "llada"} or (MODEL == "llada" and BACKEND != "fastdllm"):
+    raise ValueError(f"EXP20_MODEL must be 'dream', or 'llada' with the fastdllm backend, not {MODEL!r}")
+OUT = ROOT / "outputs" / f"exp20_breadth_{BACKEND}_{MODEL}{OUTPUT_TAG}"
 
 CONFIGS = {
     "dllm_cache": {
@@ -92,6 +98,8 @@ CONFIGS = {
                          threshold=0.9, encoding="bf16"),
         "fastdllm_int8": dict(paper="DASR + Fast-dLLM (INT8)", cache="dual", decode="threshold",
                               threshold=0.9, encoding="int8_delta"),
+        "fastdllm_gamma0.8": dict(paper="DASR + Fast-dLLM (bf16), gamma = 0.8", cache="dual",
+                                  decode="threshold", threshold=0.8, encoding="bf16"),
         "fastdllm_gamma0.7": dict(paper="DASR + Fast-dLLM (bf16), gamma = 0.7", cache="dual",
                                   decode="threshold", threshold=0.7, encoding="bf16"),
     },
@@ -118,15 +126,16 @@ def load_task(task):
 def build_backend():
     dev = torch.device(DEVICE)
     if BACKEND == "fastdllm":
-        from src.fastdllm_split import DREAM_MODEL_NAME, KVBlockLink, kv_generate, \
-            load_fastdllm_model
-        model, tokenizer = load_fastdllm_model("dream", setting("MODEL_NAME", DREAM_MODEL_NAME),
-                                               REPO, device=dev)
+        from src.fastdllm_split import DREAM_MODEL_NAME, LLADA_MODEL_NAME, KVBlockLink, \
+            kv_generate, load_fastdllm_model
+        name = (setting("MODEL_NAME", DREAM_MODEL_NAME) if MODEL == "dream"
+                else setting("LLADA_MODEL_NAME", LLADA_MODEL_NAME))
+        model, tokenizer = load_fastdllm_model(MODEL, name, REPO, device=dev)
         place_split(model, SPLIT, dev, dev)           # hooks only: edge = cloud
         link = KVBlockLink(model, SPLIT, dev, dev)
 
         def generate(c, ids, mask, n_tokens, seed):
-            return kv_generate(model, "dream", tokenizer, ids, n_tokens, BLOCK, seed,
+            return kv_generate(model, MODEL, tokenizer, ids, n_tokens, BLOCK, seed,
                                cache=c["cache"], decode=c["decode"], threshold=c["threshold"],
                                temperature=0.0, top_p=None, link=link,
                                link_cfg={"encoding": c["encoding"], "anchor_interval": ANCHOR},
@@ -157,6 +166,9 @@ def build_backend():
 
 
 def prepare(tokenizer, prompt):
+    if MODEL == "llada":
+        from src.llada_cache_ext import llada_prepare_input
+        return llada_prepare_input(tokenizer, prompt, torch.device(DEVICE))
     from exp9b_official_feature_cache_diagnostics import prepare_input
     return prepare_input(tokenizer, prompt, torch.device(DEVICE))
 
@@ -230,7 +242,7 @@ def main():
     summary.to_csv(OUT / "summary.csv", index=False)
     (OUT / "metadata.json").write_text(json.dumps({
         "experiment": "Exp20 breadth: quality on GSM8K (more problems, seeds) and HumanEval",
-        "backend": BACKEND, "device": DEVICE, "tasks": TASKS, "n_gsm8k": N_GSM8K,
+        "backend": BACKEND, "model": MODEL, "device": DEVICE, "tasks": TASKS, "n_gsm8k": N_GSM8K,
         "n_humaneval": N_HUMANEVAL or 164, "seeds": SEEDS, "new_tokens": NEW_TOKENS,
         "configs": {n: CONFIGS[n] for n in names}, "reference": REFERENCE,
         "split_layer_1based": SPLIT, "single_gpu": "edge = cloud (hooks only)",

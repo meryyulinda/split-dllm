@@ -185,7 +185,13 @@ def main():
     ap.add_argument("--tag", default="lab")
     ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--edge", choices=["replay", "compute"], default="replay")
+    ap.add_argument("--guard", default=None,
+                    help="lab GPU guard host:port (experiments/gpu_guard.py): every timed block "
+                         "and the recording pass wait while another job computes, and are run "
+                         "again if one did during them")
     a = ap.parse_args()
+    from gpu_guard import GuardClient, guarded
+    guard = GuardClient(a.guard, log=lambda m: print(m, flush=True)) if a.guard else None
     if a.split == 0:
         a.edge = "compute"          # cloud-only: the edge computes nothing
 
@@ -221,15 +227,20 @@ def main():
                 continue
             if a.edge == "replay" and replays is None:
                 t_rec = time.time()
-                replays = record_pass(runner, link, prompts, a.split, a.config, mask_id)
+                replays = guarded(guard, lambda: record_pass(runner, link, prompts, a.split,
+                                                             a.config, mask_id),
+                                  "the recording pass", log=lambda m: print(m, flush=True))
                 print(f"  recording pass: {len(replays)} questions, "
                       f"{sum(len(v) for v in replays.values())} steps in {time.time() - t_rec:.0f} s",
                       flush=True)
-            # warm-up: one answer over this link before the timed users start
-            run_users(runner, link, 1, 1, prompts, a.pool, a.split, a.config, mask_id, replays)
-            t0 = time.time()
-            rows = run_users(runner, link, n, q, prompts, a.pool, a.split, a.config, mask_id,
-                             replays)
+            def block():
+                # warm-up: one answer over this link before the timed users start
+                run_users(runner, link, 1, 1, prompts, a.pool, a.split, a.config, mask_id, replays)
+                t_start = time.time()
+                return t_start, run_users(runner, link, n, q, prompts, a.pool, a.split, a.config,
+                                          mask_id, replays)
+            t0, rows = guarded(guard, block, f"{link['name']} users={n}",
+                               log=lambda m: print(m, flush=True))
             for r in rows:
                 case = prompts[r["question"]][0]
                 text = describe(tok, r.pop("answer_ids"))["text"]
@@ -261,7 +272,7 @@ def main():
                  "python": platform.python_version(), "host": platform.node()})
     meta.setdefault("configs", {})[a.config] = {
         "split": a.split, "links": links, "users": users, "slowdown": runner.slow,
-        "edge_mode": a.edge,
+        "edge_mode": a.edge, "guard": a.guard,
         "edge_gpu": torch.cuda.get_device_name(dev)}
     meta_path.write_text(json.dumps(meta, indent=2, default=str), encoding="utf-8")
     print(f"\nExp22 edge {a.config} completed. Output: {out_dir}")
