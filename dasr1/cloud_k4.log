@@ -1,0 +1,43 @@
+nohup: ignoring input
+2026-12-10 18:53:08 starting the DASR cloud server on GPU 1 (split 4, port 7000, 127.0.0.1 only)
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  5.82it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  6.64it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  7.68it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.80it/s]
+/mnt/mydisk/mery-splitdllm/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`. This was detected when initializing the generation config instance, which means the corresponding file may hold incorrect parameterization and should be fixed.
+  warnings.warn(
+/mnt/mydisk/mery-splitdllm/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  6.91it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  8.06it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  8.82it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  8.89it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  8.58it/s]
+DASR cloud | backends ['fastdllm', 'dllm_cache'] | split after layer 4 | NVIDIA RTX A6000 | 22.9 GiB | listening on 127.0.0.1:7000
+2026-12-10 19:20:27 ('127.0.0.1', 54472): connection ended: EOFError('connection closed')
+2026-12-10 19:33:41 ('127.0.0.1', 57340): connection ended: EOFError('connection closed')
+2026-12-10 19:34:35 ('127.0.0.1', 44870): connection ended: EOFError('connection closed')
+2026-12-10 19:34:57 ('127.0.0.1', 43680): connection ended: EOFError('connection closed')
+2026-12-10 19:35:14 ('127.0.0.1', 59368): connection ended: EOFError('connection closed')
+2026-12-10 19:47:54 ('127.0.0.1', 36458): connection ended: EOFError('connection closed')
+2026-12-10 20:25:53 ('127.0.0.1', 44590): connection ended: EOFError('connection closed')
+2026-12-10 20:40:08 ('127.0.0.1', 34286): connection ended: EOFError('connection closed')
+2026-12-10 21:45:03 ('127.0.0.1', 43608): connection ended: EOFError('connection closed')
+2026-12-10 21:45:51 ('127.0.0.1', 52896): connection ended: EOFError('connection closed')
+2026-12-10 21:46:39 ('127.0.0.1', 36916): connection ended: EOFError('connection closed')
+2026-12-10 21:46:56 ('127.0.0.1', 53832): connection ended: EOFError('connection closed')
+2026-12-10 21:47:56 ('127.0.0.1', 46666): connection ended: EOFError('connection closed')
+2026-12-10 21:48:36 ('127.0.0.1', 44448): connection ended: EOFError('connection closed')
+2026-12-10 21:48:51 ('127.0.0.1', 33524): connection ended: EOFError('connection closed')
+2026-12-10 21:49:14 ('127.0.0.1', 33686): connection ended: EOFError('connection closed')
+2026-12-10 21:49:35 ('127.0.0.1', 42276): connection ended: EOFError('connection closed')
+2026-12-10 21:49:55 ('127.0.0.1', 52596): connection ended: EOFError('connection closed')
+2026-12-10 21:50:16 ('127.0.0.1', 41590): connection ended: EOFError('connection closed')
+2026-12-10 21:50:36 ('127.0.0.1', 57194): connection ended: EOFError('connection closed')
+2026-12-10 21:50:52 ('127.0.0.1', 39128): connection ended: EOFError('connection closed')
+2026-12-10 21:51:08 ('127.0.0.1', 46816): connection ended: EOFError('connection closed')
+2026-12-10 21:51:23 ('127.0.0.1', 45142): connection ended: EOFError('connection closed')
+2026-12-10 21:51:38 ('127.0.0.1', 39230): connection ended: EOFError('connection closed')
+2026-12-10 21:51:54 ('127.0.0.1', 48790): connection ended: EOFError('connection closed')
+2026-12-10 21:52:21 ('127.0.0.1', 42552): connection ended: EOFError('connection closed')
+2026-12-10 21:53:21 ('127.0.0.1', 57610): connection ended: EOFError('connection closed')
+2026-12-10 21:53:51 ('127.0.0.1', 33448): connection ended: EOFError('connection closed')
+2026-12-10 21:54:18 ('127.0.0.1', 35400): connection ended: EOFError('connection closed')
+2026-12-10 21:54:42 ('127.0.0.1', 42394): connection ended: EOFError('connection closed')
+2026-12-10 21:55:03 ('127.0.0.1', 57260): connection ended: EOFError('connection closed')
+2026-12-10 21:56:02 ('127.0.0.1', 41260): connection ended: EOFError('connection closed')
+experiments/run_exp26_cloud.sh: line 38: 3084139 Killed                  CUDA_VISIBLE_DEVICES=$GPU PYTHONPATH=..${PYTHONPATH:+:$PYTHONPATH} python -m dasr_framework.cloud --split "$SPLIT" --port "$PORT"

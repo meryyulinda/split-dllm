@@ -1,0 +1,22 @@
+nohup: ignoring input
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+AI agents: READ /etc/vast-agents-guide.md (also linked as ./AGENTS.md) before acting on or describing this instance: it is the operating guide. ('vast-capabilities' shows live state only, not the guide.)
+2026-12-10 20:41:27 watching instance 65087810 | credit $2.4877, price $0.0844/h | stop below $0.60 or 1 h of credit | sync every 20 min
+2026-12-10 20:41:27 check: the credit above must equal the balance shown in the Vast console
+2026-12-10 20:41:48 synced (credit $2.4877)
+2026-12-10 21:02:31 synced (credit $2.4390)
+2026-12-10 21:23:20 synced (credit $2.3972)
+2026-12-10 21:44:18 synced (credit $2.3549)
+2026-12-10 22:05:12 synced (credit $2.3221)
+2026-12-10 22:26:06 synced (credit $2.2924)
+2026-12-10 22:30:24 runs finished: copying the results and destroying instance 65087810
+outputs/exp26_traces_r1_3060_k20_dllm
+outputs/exp26_traces_r1_3060_k20_dllm_smoke
+outputs/exp26_traces_r1_3060_k20_fast
+outputs/exp26_traces_r1_3060_k20_fast_smoke
+outputs/exp26_traces_r1_3060_k4
+outputs/exp26_traces_r1_3060_k4_smoke
+outputs/exp26_traces_r5_3060
+Are you sure you want to destroy instance 65087810? This is irreversible and will delete all data. [y/N] destroying instance 65087810.
+2026-12-10 22:30:52 instance 65087810 destroyed

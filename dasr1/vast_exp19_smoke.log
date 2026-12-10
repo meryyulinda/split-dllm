@@ -1,195 +1,0 @@
-nohup: ignoring input
-index, name, power.limit [W], clocks.max.sm [MHz], driver_version
-0, NVIDIA RTX A6000, 300.00 W, 2100 MHz, 550.163.01
-1, NVIDIA RTX A6000, 300.00 W, 2100 MHz, 550.163.01
-2, NVIDIA RTX A6000, 300.00 W, 2100 MHz, 550.163.01
-2026-12-09 20:33:36 === 1/4 dLLM-Cache, Dream GSM8K
-{'EXP11_DATASET': 'gsm8k', 'EXP11_N_QUESTIONS': 2, 'EXP11_NEW_TOKENS': 64, 'EXP11_STEPS': 64, 'EXP11_MODEL': 'dream', 'EXP11_OUTPUT_TAG': '_baselines_vast_smoke', 'EXP11_VARIANT_NAMES': ['S0_split_full', 'S3_split_int8abs', 'S4_split_int4', 'C2_cache_aware', 'C5_cache_aware_int8abs', 'C6_cache_aware_int4']}
-note: C2_cache_aware runs without its exactness reference C1_cache_full (not in EXP11_VARIANT_NAMES)
-Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  7.04it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  7.12it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  7.28it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.40it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.31it/s]
-/mnt/mydisk/mery-splitdllm/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`. This was detected when initializing the generation config instance, which means the corresponding file may hold incorrect parameterization and should be fixed.
-  warnings.warn(
-/mnt/mydisk/mery-splitdllm/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
-  warnings.warn(
-idle power: edge=285.5 W, cloud=242.0 W
-Exp11 | dream | gsm8k n=2 | split after layer 4 | edge=cuda:1 cloud=cuda:0 | 64 tok / 64 steps | cache ('fixed', 25, 2, 0.25)
-warmup done
-
-gsm8k_0000 | prompt tokens=99
-  S0_split_full              ok=True  up=  74.78 MB edge=   1377 ms cloud=   4274 ms mem=2.81/12.01 GiB E=2352+2225 J 'gs per day.\nShe makes 9 * $2 = $18 per day selling'
-  S3_split_int8abs           ok=True  up=  37.41 MB edge=   1304 ms cloud=   4315 ms mem=2.81/12.01 GiB E=2290+2195 J 'gs per day.\nShe makes $2 * 9 = $18 per day selling'
-  S4_split_int4              ok=True  up=  19.28 MB edge=   1308 ms cloud=   4236 ms mem=2.81/12.01 GiB E=2305+2167 J 'gs per day.\nShe makes $2 * 9 = $18 per day selling'
-  C2_cache_aware             ok=True  up=  31.93 MB edge=   1299 ms cloud=   5091 ms mem=2.81/12.00 GiB E=2586+2333 J ' = 9 eggs per day.\nShe makes 9 * $2 = $18 per day.'
-  C5_cache_aware_int8abs     ok=True  up=  15.97 MB edge=   1367 ms cloud=   4839 ms mem=2.81/12.00 GiB E=2506+2250 J ' = 9 eggs per day.\nShe makes 9 * $2 = $18 per day.'
-  C6_cache_aware_int4        ok=False up=   8.23 MB edge=   1238 ms cloud=   4816 ms mem=2.81/12.00 GiB E=2419+2216 J "remaining 16 - 7 = 9 eggs at the farmers' market.\n"
-
-gsm8k_0001 | prompt tokens=60
-  S0_split_full              ok=True  up=  56.89 MB edge=    889 ms cloud=   3943 ms mem=2.80/12.00 GiB E=2015+1956 J ' 2 + 1 = 3 bolts of fiber.\n#### 3\nThe answer is: 3'
-  S3_split_int8abs           ok=True  up=  28.46 MB edge=    870 ms cloud=   3906 ms mem=2.80/12.00 GiB E=2005+1933 J ' 2 + 1 = 3 bolts of fiber.\n#### 3\nThe answer is: 3'
-  S4_split_int4              ok=True  up=  14.67 MB edge=    903 ms cloud=   3950 ms mem=2.80/12.00 GiB E=2070+1964 J ' bolts of fiber.\nTherefore, the final answer is 3.'
-  C2_cache_aware             ok=True  up=  31.09 MB edge=   1533 ms cloud=   4784 ms mem=2.79/11.96 GiB E=2464+2214 J ' 2 + 1 = 3 bolts of fiber.\n#### 3\nThe answer is: 3'
-  C5_cache_aware_int8abs     ok=True  up=  15.55 MB edge=   1261 ms cloud=   4198 ms mem=2.79/11.96 GiB E=2152+1811 J ' 2 + 1 = 3 bolts of fiber.\n#### 3\nThe answer is: 3'
-  C6_cache_aware_int4        ok=True  up=   8.02 MB edge=   1281 ms cloud=   3998 ms mem=2.79/11.96 GiB E=1922+1652 J ' bolts of fiber.\nTherefore, the final answer is 3.'
-
-Exp11 completed. Output: /mnt/mydisk/mery-splitdllm/split-dllm/dasr1/outputs/exp11_gsm8k_k4_t64_T0.1_baselines_vast_smoke
-               variant  runs  acc  regressions  exact_vs_ref  mean_up_mb  up_reduction_vs_S0  mean_edge_ms  mean_cloud_ms  mean_edge_peak_gib  mean_cloud_peak_gib  mean_edge_energy_j  mean_cloud_energy_j
-         S0_split_full     2  1.0            0             0   65.831936            0.000000   1133.123570    4108.755188            2.802771            12.001849           2183.8020            2090.5295
-      S3_split_int8abs     2  1.0            0             0   32.934848            0.499713   1086.614367    4110.621893            2.802771            12.001849           2147.7645            2063.5760
-         S4_split_int4     2  1.0            0             0   16.973056            0.742176   1105.579123    4092.855394            2.802771            12.001849           2187.6010            2065.2855
-        C2_cache_aware     2  1.0            0             0   31.507968            0.513266   1415.605968    4937.602890            2.799388            11.979630           2525.0750            2273.3660
-C5_cache_aware_int8abs     2  1.0            0             0   15.763287            0.756489   1314.062245    4518.805884            2.799388            11.979630           2328.6950            2030.3420
-   C6_cache_aware_int4     2  0.5            1             0    8.123908            0.874502   1259.601631    4407.162718            2.799388            11.979630           2170.4095            1933.6905
-2026-12-09 20:35:46 1/4 dLLM-Cache, Dream GSM8K exited with 0
-2026-12-09 20:35:46 === 2/4 dLLM-Cache, LLaDA GSM8K
-{'EXP11_DATASET': 'gsm8k', 'EXP11_N_QUESTIONS': 2, 'EXP11_NEW_TOKENS': 64, 'EXP11_STEPS': 64, 'EXP11_MODEL': 'llada', 'EXP11_OUTPUT_TAG': '_baselines_vast_smoke', 'EXP11_VARIANT_NAMES': ['S0_split_full', 'S3_split_int8abs', 'S4_split_int4', 'C2_cache_aware', 'C5_cache_aware_int8abs', 'C6_cache_aware_int4']}
-note: C2_cache_aware runs without its exactness reference C1_cache_full (not in EXP11_VARIANT_NAMES)
-Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards:  17%|█▋        | 1/6 [00:00<00:00,  7.10it/s]Loading checkpoint shards:  33%|███▎      | 2/6 [00:00<00:00,  7.34it/s]Loading checkpoint shards:  50%|█████     | 3/6 [00:00<00:00,  7.17it/s]Loading checkpoint shards:  67%|██████▋   | 4/6 [00:00<00:00,  7.29it/s]Loading checkpoint shards:  83%|████████▎ | 5/6 [00:00<00:00,  7.47it/s]Loading checkpoint shards: 100%|██████████| 6/6 [00:00<00:00,  7.58it/s]Loading checkpoint shards: 100%|██████████| 6/6 [00:00<00:00,  7.43it/s]
-idle power: edge=284.2 W, cloud=236.7 W
-Exp11 | llada | gsm8k n=2 | split after layer 4 | edge=cuda:1 cloud=cuda:0 | 64 tok / 64 steps | cache ('fixed', 50, 7, 0.25)
-warmup done
-
-gsm8k_0000 | prompt tokens=92
-  S0_split_full              ok=True  up=  81.79 MB edge=   1320 ms cloud=   5198 ms mem=2.64/12.58 GiB E=2149+2106 J ' sells each egg for $2, so she makes 9 * $2 = $18.'
-  S3_split_int8abs           ok=True  up=  40.92 MB edge=   1341 ms cloud=   5193 ms mem=2.64/12.58 GiB E=2123+2107 J ' sells each egg for $2, so she makes 9 * $2 = $18.'
-  S4_split_int4              ok=True  up=  21.09 MB edge=   1344 ms cloud=   5178 ms mem=2.64/12.58 GiB E=2212+2131 J ' sells each egg for $2, so she makes 9 * $2 = $18.'
-  C2_cache_aware             ok=True  up=  35.06 MB edge=    961 ms cloud=   4475 ms mem=2.65/12.64 GiB E=1948+1716 J 'gg for $2, so she makes 9 * $2 = $18 per day. ####'
-  C5_cache_aware_int8abs     ok=True  up=  17.54 MB edge=    915 ms cloud=   4431 ms mem=2.65/12.64 GiB E=1884+1697 J 'gg for $2, so she makes 9 * $2 = $18 per day. ####'
-  C6_cache_aware_int4        ok=True  up=   9.04 MB edge=    905 ms cloud=   4102 ms mem=2.65/12.64 GiB E=1751+1468 J 'gg for $2, so she makes 9 * $2 = $18 per day. ####'
-
-gsm8k_0001 | prompt tokens=55
-  S0_split_full              ok=True  up=  62.39 MB edge=    898 ms cloud=   3854 ms mem=2.64/12.57 GiB E=1696+1619 J 'of bolts is 2 + 1 = 3 bolts.\n\n#### Final answer: 3'
-  S3_split_int8abs           ok=True  up=  31.21 MB edge=    861 ms cloud=   3743 ms mem=2.64/12.57 GiB E=1603+1550 J 'kes 2 blue bolts + 1 white bolt = 3 bolts.\n\n#### 3'
-  S4_split_int4              ok=True  up=  16.09 MB edge=    885 ms cloud=   4288 ms mem=2.64/12.57 GiB E=1900+1855 J 'bolts is 2 blue + 1 white = 3 bolts.\n\n#### 3 bolts'
-  C2_cache_aware             ok=True  up=  34.46 MB edge=    888 ms cloud=   4287 ms mem=2.64/12.58 GiB E=1863+1656 J 'number of bolts is 2 + 1 = 3 bolts.\n\n#### 3 bolts.'
-  C5_cache_aware_int8abs     ok=True  up=  17.24 MB edge=    899 ms cloud=   4257 ms mem=2.64/12.58 GiB E=1850+1634 J 'total number of bolts is 2 + 1 = 3.\n\n#### 3 bolts.'
-  C6_cache_aware_int4        ok=True  up=   8.88 MB edge=    866 ms cloud=   4548 ms mem=2.64/12.58 GiB E=1943+1729 J 'mber of bolts is 2 + 1 = 3.\n\n#### 3 bolts in total'
-
-Exp11 completed. Output: /mnt/mydisk/mery-splitdllm/split-dllm/dasr1/outputs/exp11_llada_gsm8k_k4_t64_T0_baselines_vast_smoke
-               variant  runs  acc  regressions  exact_vs_ref  mean_up_mb  up_reduction_vs_S0  mean_edge_ms  mean_cloud_ms  mean_edge_peak_gib  mean_cloud_peak_gib  mean_edge_energy_j  mean_cloud_energy_j
-         S0_split_full     2  1.0            0             0   72.090624            0.000000   1108.824964    4525.722317            2.639702            12.575236           1922.8285            1862.6355
-      S3_split_int8abs     2  1.0            0             0   36.063424            0.499749   1101.251085    4468.013388            2.639702            12.575236           1863.0450            1828.3815
-         S4_split_int4     2  1.0            0             0   18.586624            0.742177   1114.801826    4732.989479            2.639702            12.575236           2056.0115            1992.6980
-        C2_cache_aware     2  1.0            0             0   34.759680            0.509521    924.502547    4380.971739            2.641757            12.608904           1905.8195            1686.0430
-C5_cache_aware_int8abs     2  1.0            0             0   17.388838            0.754633    906.794847    4344.198586            2.641757            12.608904           1867.1700            1665.6915
-   C6_cache_aware_int4     2  1.0            0             0    8.962240            0.873538    885.631407    4325.212145            2.641757            12.608904           1847.0695            1598.6235
-2026-12-09 20:37:38 2/4 dLLM-Cache, LLaDA GSM8K exited with 0
-2026-12-09 20:37:38 === 3/4 Fast-dLLM, Dream GSM8K
-{'EXP11_DATASET': 'gsm8k', 'EXP11_N_QUESTIONS': 30, 'EXP11_NEW_TOKENS': 256, 'EXP11_STEPS': 256, 'EXP11_MODEL': 'llada', 'EXP11_OUTPUT_TAG': '', 'EXP11_VARIANT_NAMES': ['S0_split_full', 'S1_split_exact_delta', 'S2_split_int8', 'C1_cache_full', 'C2_cache_aware', 'C3_cache_aware_exact', 'C4_cache_aware_int8', 'A1_adaptive_cache_aware'], 'EXP13_OUTPUT_TAG': '_baselines_vast_smoke', 'EXP13_DATASET': 'gsm8k', 'EXP13_N_QUESTIONS': 2, 'EXP13_NEW_TOKENS': 64, 'EXP13_VARIANT_NAMES': ['F0_nocache_fixed', 'K2_dual_thr0.9', 'K4_dual_thr0.9_int8abs', 'K5_dual_thr0.9_int4'], 'EXP13_MODEL': 'dream'}
-The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
-Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  6.79it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  6.46it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  7.07it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.55it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.25it/s]
-/mnt/mydisk/mery-splitdllm/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`. This was detected when initializing the generation config instance, which means the corresponding file may hold incorrect parameterization and should be fixed.
-  warnings.warn(
-/mnt/mydisk/mery-splitdllm/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
-  warnings.warn(
-idle power: edge=284.2 W, cloud=243.8 W
-Exp13 | dream | gsm8k n=2 | split after layer 4 | 64 tokens, blocks of 32 | thresholds [0.9] | T=0.0 top_p=None
-warmup done
-
-gsm8k_0000 | prompt tokens=99
-  F0_nocache_fixed         ok=False steps=  64 up=  74.78 MB edge=  1361 ms cloud=  4414 ms "gs at the farmers' market.\n#### 9\nThe answer is: 9"
-  K2_dual_thr0.9           ok=False steps=  52 up=  13.81 MB edge=  4234 ms cloud= 10839 ms '6 - 7 = 9*$2 = $9 per day.\n#### 9\nThe answer is: 9'
-  K4_dual_thr0.9_int8abs   ok=False steps=  40 up=   5.53 MB edge=  3131 ms cloud=  8122 ms 'f 16 - 7 = 9 eggs per day.\n#### 9\nThe answer is: 9'
-  K5_dual_thr0.9_int4      ok=False steps=  49 up=   3.38 MB edge=  3904 ms cloud= 10201 ms '6 -7 * $2 = $12 per day.\n#### 12\nThe answer is: 12'
-
-gsm8k_0001 | prompt tokens=60
-  F0_nocache_fixed         ok=True  steps=  64 up=  56.89 MB edge=   905 ms cloud=  4103 ms ' 2 + 1 = 3 bolts of fiber.\n#### 3\nThe answer is: 3'
-  K2_dual_thr0.9           ok=True  steps=  23 up=   6.59 MB edge=  1816 ms cloud=  4698 ms '2 + 1 = 3 bolts of fiber.\n#### 3\nThe answer is: 3.'
-  K4_dual_thr0.9_int8abs   ok=True  steps=  29 up=   3.99 MB edge=  2265 ms cloud=  5529 ms ' 2 + 1 = 3 bolts of fiber.\n#### 3\nThe answer is: 3'
-  K5_dual_thr0.9_int4      ok=True  steps=  29 up=   2.06 MB edge=  2163 ms cloud=  5966 ms '2 + 1 = 3 bolts of fiber.\n#### 3\nThe answer is: 3.'
-
-Exp13 completed. Output: /mnt/mydisk/mery-splitdllm/split-dllm/dasr1/outputs/exp13_dream_gsm8k_k4_t64_b32_baselines_vast_smoke
-               variant  runs  acc  regressions  improvements  mcnemar_p  mean_steps  mean_up_mb  up_reduction_vs_ref  mean_edge_ms  mean_cloud_ms
-      F0_nocache_fixed     2  0.5            0             0        1.0        64.0   65.831936             0.000000   1133.285933    4258.707964
-        K2_dual_thr0.9     2  0.5            0             0        1.0        37.5   10.200664             0.849718   3025.176228    7768.493378
-K4_dual_thr0.9_int8abs     2  0.5            0             0        1.0        34.5    4.759174             0.927969   2697.924421    6825.569544
-   K5_dual_thr0.9_int4     2  0.5            0             0        1.0        39.0    2.719032             0.959316   3033.884347    8083.575975
-
-Emulated split latency (s), RTT 20 ms, edge 3x slower:
-bandwidth_mbps           1      5     10    25    50    100   1000
-variant                                                           
-F0_nocache_fixed        536.2  114.9  62.2  30.6  20.1  14.8  10.1
-K2_dual_thr0.9           99.6   34.3  26.1  21.2  19.6  18.8  18.1
-K4_dual_thr0.9_int8abs   54.1   23.6  19.8  17.5  16.8  16.4  16.1
-K5_dual_thr0.9_int4      40.1   22.7  20.5  19.2  18.8  18.6  18.4
-
-Cloud-only with the same cache and decoding (s):
-variant
-F0_nocache_fixed           6.04
-K2_dual_thr0.9            11.20
-K4_dual_thr0.9_int8abs     9.90
-K5_dual_thr0.9_int4       11.54
-2026-12-09 20:39:36 3/4 Fast-dLLM, Dream GSM8K exited with 0
-2026-12-09 20:39:36 === 4/4 Fast-dLLM, LLaDA GSM8K
-{'EXP11_DATASET': 'gsm8k', 'EXP11_N_QUESTIONS': 30, 'EXP11_NEW_TOKENS': 256, 'EXP11_STEPS': 256, 'EXP11_MODEL': 'llada', 'EXP11_OUTPUT_TAG': '', 'EXP11_VARIANT_NAMES': ['S0_split_full', 'S1_split_exact_delta', 'S2_split_int8', 'C1_cache_full', 'C2_cache_aware', 'C3_cache_aware_exact', 'C4_cache_aware_int8', 'A1_adaptive_cache_aware'], 'EXP13_OUTPUT_TAG': '_baselines_vast_smoke', 'EXP13_DATASET': 'gsm8k', 'EXP13_N_QUESTIONS': 2, 'EXP13_NEW_TOKENS': 64, 'EXP13_VARIANT_NAMES': ['F0_nocache_fixed', 'K2_dual_thr0.9', 'K4_dual_thr0.9_int8abs', 'K5_dual_thr0.9_int4'], 'EXP13_MODEL': 'llada'}
-Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards:  17%|█▋        | 1/6 [00:00<00:00,  5.05it/s]Loading checkpoint shards:  33%|███▎      | 2/6 [00:00<00:00,  5.62it/s]Loading checkpoint shards:  50%|█████     | 3/6 [00:00<00:00,  5.35it/s]Loading checkpoint shards:  67%|██████▋   | 4/6 [00:00<00:00,  5.59it/s]Loading checkpoint shards:  83%|████████▎ | 5/6 [00:00<00:00,  5.78it/s]Loading checkpoint shards: 100%|██████████| 6/6 [00:01<00:00,  5.75it/s]Loading checkpoint shards: 100%|██████████| 6/6 [00:01<00:00,  5.64it/s]
-idle power: edge=289.7 W, cloud=224.6 W
-Exp13 | llada | gsm8k n=2 | split after layer 4 | 64 tokens, blocks of 32 | thresholds [0.9] | T=0.0 top_p=None
-warmup done
-
-gsm8k_0000 | prompt tokens=92
-  F0_nocache_fixed         ok=True  steps=  64 up=  81.79 MB edge=  1356 ms cloud=  5181 ms 'erefore, she makes 9 * $2 = $18 every day.\n#### 18'
-  K2_dual_thr0.9           ok=True  steps=  52 up=  15.66 MB edge=  5531 ms cloud= 15488 ms '2 per egg, she makes 9 * $2 = $18 per day.\n#### 18'
-  K4_dual_thr0.9_int8abs   ok=True  steps=  48 up=   7.31 MB edge=  5091 ms cloud= 14777 ms '2 per egg, she makes 9 * $2 = $18 per day.\n#### 18'
-  K5_dual_thr0.9_int4      ok=True  steps=  52 up=   4.04 MB edge=  5411 ms cloud= 15723 ms '2 per egg, she makes 9 * $2 = $18 per day.\n#### 18'
-
-gsm8k_0001 | prompt tokens=55
-  F0_nocache_fixed         ok=True  steps=  64 up=  62.39 MB edge=  1030 ms cloud=  4311 ms 'number of bolts needed is 2 + 1 = 3 bolts.\n\n#### 3'
-  K2_dual_thr0.9           ok=True  steps=  28 up=   8.77 MB edge=  2900 ms cloud=  8203 ms ' number of bolts is 2 + 1 = 3 bolts.\n\n#### 3 bolts'
-  K4_dual_thr0.9_int8abs   ok=True  steps=  30 up=   4.65 MB edge=  3087 ms cloud=  8810 ms ' number of bolts is 2 + 1 = 3 bolts.\n\n#### 3 bolts'
-  K5_dual_thr0.9_int4      ok=True  steps=  34 up=   2.67 MB edge=  3566 ms cloud= 10216 ms 'ng these together, we get 2 + 1 = 3 bolts.\n\n#### 3'
-
-Exp13 completed. Output: /mnt/mydisk/mery-splitdllm/split-dllm/dasr1/outputs/exp13_llada_gsm8k_k4_t64_b32_baselines_vast_smoke
-               variant  runs  acc  regressions  improvements  mcnemar_p  mean_steps  mean_up_mb  up_reduction_vs_ref  mean_edge_ms  mean_cloud_ms
-      F0_nocache_fixed     2  1.0            0             0        1.0        64.0   72.090624             0.000000   1193.330464    4746.186268
-        K2_dual_thr0.9     2  1.0            0             0        1.0        40.0   12.214912             0.833994   4215.619275   11845.121620
-K4_dual_thr0.9_int8abs     2  1.0            0             0        1.0        39.0    5.979606             0.918057   4088.862016   11793.604843
-   K5_dual_thr0.9_int4     2  1.0            0             0        1.0        43.0    3.352432             0.953945   4488.579431   12969.744076
-
-Emulated split latency (s), RTT 20 ms, edge 3x slower:
-bandwidth_mbps           1      5     10    25    50    100   1000
-variant                                                           
-F0_nocache_fixed        587.2  125.8  68.1  33.5  22.0  16.2  11.0
-K2_dual_thr0.9          123.5   45.3  35.6  29.7  27.8  26.8  25.9
-K4_dual_thr0.9_int8abs   73.2   34.9  30.2  27.3  26.3  25.9  25.4
-K5_dual_thr0.9_int4      54.7   33.2  30.5  28.9  28.4  28.1  27.9
-
-Cloud-only with the same cache and decoding (s):
-variant
-F0_nocache_fixed           6.80
-K2_dual_thr0.9            16.59
-K4_dual_thr0.9_int8abs    16.39
-K5_dual_thr0.9_int4       18.03
-2026-12-09 20:42:23 4/4 Fast-dLLM, LLaDA GSM8K exited with 0
-2026-12-09 20:42:23 === emulated latency for the Exp11 folders
-  outputs/exp11_gsm8k_k4_t64_T0.1_baselines_vast_smoke
-  outputs/exp11_llada_gsm8k_k4_t64_T0_baselines_vast_smoke
-2026-12-09 20:42:25 === accuracy and uplink per variant
---- outputs/exp11_gsm8k_k4_t64_T0.1_baselines_vast_smoke
-               variant  runs  acc  mean_up_mb
-         S0_split_full     2  1.0   65.831936
-      S3_split_int8abs     2  1.0   32.934848
-         S4_split_int4     2  1.0   16.973056
-        C2_cache_aware     2  1.0   31.507968
-C5_cache_aware_int8abs     2  1.0   15.763287
-   C6_cache_aware_int4     2  0.5    8.123908
---- outputs/exp11_llada_gsm8k_k4_t64_T0_baselines_vast_smoke
-               variant  runs  acc  mean_up_mb
-         S0_split_full     2  1.0   72.090624
-      S3_split_int8abs     2  1.0   36.063424
-         S4_split_int4     2  1.0   18.586624
-        C2_cache_aware     2  1.0   34.759680
-C5_cache_aware_int8abs     2  1.0   17.388838
-   C6_cache_aware_int4     2  1.0    8.962240
---- outputs/exp13_dream_gsm8k_k4_t64_b32_baselines_vast_smoke
-               variant  runs  acc  mean_up_mb
-      F0_nocache_fixed     2  0.5   65.831936
-        K2_dual_thr0.9     2  0.5   10.200664
-K4_dual_thr0.9_int8abs     2  0.5    4.759174
-   K5_dual_thr0.9_int4     2  0.5    2.719032
---- outputs/exp13_llada_gsm8k_k4_t64_b32_baselines_vast_smoke
-               variant  runs  acc  mean_up_mb
-      F0_nocache_fixed     2  1.0   72.090624
-        K2_dual_thr0.9     2  1.0   12.214912
-K4_dual_thr0.9_int8abs     2  1.0    5.979606
-   K5_dual_thr0.9_int4     2  1.0    3.352432
-2026-12-09 20:42:27 ALL RUNS FINISHED

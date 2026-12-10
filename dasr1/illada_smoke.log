@@ -1,156 +1,0 @@
-nohup: ignoring input
-cloud = GPU 1, edge = GPU 0
-
-=== 0 iLLaDA smoke test  (2026-12-08 22:52:30)
-Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  7.55it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  7.80it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  8.02it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  8.02it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.95it/s]
-[PASS] 1_load: 7 s; mask token '<[MASK]>'; prompt '<[BOS]>user\nWhat is 2+3?<[EOS]><[BOS]>assistant\n'
-  gsm8k_0000: official decoding 43.9 s, 425 tokens (14 blocks), ok=True; full refresh 45.4 s, Kp50/Kr7 29.4 s
-  gsm8k_0001: official decoding 29.4 s, 363 tokens (12 blocks), ok=True; full refresh 33.4 s, Kp50/Kr7 20.2 s
-  gsm8k_0002: official decoding 105.4 s, 791 tokens (25 blocks), ok=True; full refresh 105.7 s, Kp50/Kr7 75.4 s
-  gsm8k_0003: official decoding 51.6 s, 501 tokens (16 blocks), ok=True
-  gsm8k_0004: official decoding 101.4 s, 728 tokens (23 blocks), ok=True
-  gsm8k_0005: official decoding 146.2 s, 948 tokens (30 blocks), ok=False
-  gsm8k_0006: official decoding 39.3 s, 386 tokens (13 blocks), ok=True
-  gsm8k_0007: official decoding 190.1 s, 1091 tokens (35 blocks), ok=False
-  gsm8k_0008: official decoding 146.2 s, 906 tokens (29 blocks), ok=False
-  gsm8k_0009: official decoding 54.8 s, 504 tokens (16 blocks), ok=True
-[PASS] 2_official_decoding: accuracy 7/10 (iLLaDA's authors: 89% on GSM8K); answer tokens median 728, max 1091; mean 90.8 s per answer on one GPU; first answer: "<think>\nGot it, let's try to figure out this problem step by step. First, let's list out what we know:\n\n1. Ducks lay 16 eggs per day.\n2. She eats 3 for breakfast.\n3. She bakes muffins with 4.\n4. She s"
-[PASS] 3_dllm_cache_full_refresh: 3/3 answers identical to no cache (must be all)
-[INFO] 3_dllm_cache_k50r7: accuracy 3/3 on the first 3
-[PASS] 4a_dual_cache_no_cache_forward: patched forward == iLLaDA forward: True (max |diff| 0)
-[PASS] 4b_dual_cache_in_block: in-block vs full logits: max |diff| 1.62, argmax agreement 90.6%
-  gsm8k_0000: DualCache thr0.9 18.4 s, 308 steps
-  gsm8k_0001: DualCache thr0.9 14.0 s, 244 steps
-  gsm8k_0002: DualCache thr0.9 23.1 s, 390 steps
-  gsm8k_0003: DualCache thr0.9 10.9 s, 248 steps
-  gsm8k_0004: DualCache thr0.9 19.4 s, 317 steps
-  gsm8k_0005: DualCache thr0.9 55.5 s, 918 steps
-  gsm8k_0006: DualCache thr0.9 21.3 s, 340 steps
-  gsm8k_0007: DualCache thr0.9 46.9 s, 732 steps
-  gsm8k_0008: DualCache thr0.9 47.2 s, 802 steps
-  gsm8k_0009: DualCache thr0.9 13.1 s, 220 steps
-[INFO] 5_fastdllm_path_official: Fast-dLLM code path without cache, one token per step (= the official decoding): identical to step 2's answer on gsm8k_0000: True (float64 vs bf16 confidences may break near-ties differently)
-[PASS] 5_fastdllm_dual_thr0.9: accuracy 7/10; steps [308, 244, 390, 248, 317, 918, 340, 732, 802, 220]; first answer: "<think>\nGot it, let's try to figure out this problem step by step. First, let's make sure I understand the question correctly. Janet's ducks lay 16 eggs per day. She eats 3 for breakfast, bakes 4 for muffins, and then sells the rest. We need to find out how much she makes from selling the remaining "
-
-ILLADA SMOKE PASSED
-
-=== 1/2 dLLM-Cache split, iLLaDA GSM8K  (2026-12-08 23:18:18)
-{'EXP11_DATASET': 'gsm8k', 'EXP11_N_QUESTIONS': 2, 'EXP11_NEW_TOKENS': 2048, 'EXP11_STEPS': 2048, 'EXP11_MODEL': 'illada', 'EXP11_OUTPUT_TAG': '_smoke', 'EXP11_VARIANT_NAMES': ['S0_split_full', 'S1_split_exact_delta', 'S2_split_int8', 'S3_split_int8abs', 'S4_split_int4', 'C0_cache_refresh_all', 'C1_cache_full', 'C2_cache_aware', 'C3_cache_aware_exact', 'C4_cache_aware_int8', 'C5_cache_aware_int8abs', 'C6_cache_aware_int4', 'A1_adaptive_cache_aware'], 'EXP12A_N_QUESTIONS': 100, 'EXP12_NEW_TOKENS': 256, 'EXP12_STEPS': 256, 'EXP11_ILLADA_CACHE_POLICY': ('fixed', 50, 7, 0.25)}
-Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  8.17it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  8.14it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  7.92it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  8.36it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  8.24it/s]
-idle power: edge=259.8 W, cloud=180.6 W
-Exp11 | illada | gsm8k n=2 | split after layer 4 | edge=cuda:1 cloud=cuda:0 | 2048 tok / 2048 steps | cache ('fixed', 50, 7, 0.25)
-warmup done
-
-gsm8k_0000 | prompt tokens=89
-  S0_split_full              ok=True  up=1207.44 MB edge=   5127 ms cloud=  37084 ms mem=2.93/13.39 GiB E=12233+12642 J "Janet makes \\$18 every day at the farmers' market."
-  S1_split_exact_delta       ok=True  up=1208.01 MB edge=   5302 ms cloud=  34530 ms mem=2.93/13.39 GiB E=11783+11838 J EXACT "Janet makes \\$18 every day at the farmers' market."
-  S2_split_int8              ok=True  up= 781.10 MB edge=   6083 ms cloud=  45090 ms mem=2.94/13.45 GiB E=14428+15241 J " every day at the farmers' market.\n\n**Answer:** 18"
-  S3_split_int8abs           ok=True  up= 757.45 MB edge=   6039 ms cloud=  45098 ms mem=2.94/13.45 GiB E=13766+15212 J "kes $18 every day at the farmers' market.\n\n####\n18"
-  S4_split_int4              ok=True  up= 433.15 MB edge=   6644 ms cloud=  46689 ms mem=2.94/13.48 GiB E=15181+15799 J " makes $18 every day at the farmers' market.\n\n####"
-  C0_cache_refresh_all       ok=True  up=1207.44 MB edge=   5187 ms cloud=  36839 ms mem=2.93/13.34 GiB E=12101+13047 J EXACT "Janet makes \\$18 every day at the farmers' market."
-  C1_cache_full              ok=True  up=1514.15 MB edge=   4556 ms cloud=  22700 ms mem=2.94/13.45 GiB E=8518+7985 J '9 \\times 2 = 18\\) dollars.\n\n\n####Final Answer: $18'
-  C2_cache_aware             ok=True  up= 177.35 MB edge=   4668 ms cloud=  22680 ms mem=2.94/13.45 GiB E=8634+8102 J EXACT '9 \\times 2 = 18\\) dollars.\n\n\n####Final Answer: $18'
-  C3_cache_aware_exact       ok=True  up= 177.41 MB edge=   4510 ms cloud=  20514 ms mem=2.94/13.45 GiB E=7168+6871 J EXACT '9 \\times 2 = 18\\) dollars.\n\n\n####Final Answer: $18'
-  C4_cache_aware_int8        ok=True  up= 103.38 MB edge=   4211 ms cloud=  20651 ms mem=2.93/13.41 GiB E=7004+7143 J '(9 \\times 2 = 18\\) dollars.\n\n\n### Final Answer: 18'
-  C5_cache_aware_int8abs     ok=True  up=  75.80 MB edge=   3577 ms cloud=  17360 ms mem=2.92/13.36 GiB E=5445+5631 J "\nJanet makes $18 every day at the farmers' market."
-  C6_cache_aware_int4        ok=True  up=  45.73 MB edge=   4872 ms cloud=  22417 ms mem=2.94/13.45 GiB E=8672+8044 J "\nJanet makes $18 every day at the farmers' market."
-  A1_adaptive_cache_aware    ok=True  up= 257.47 MB edge=   5573 ms cloud=  25672 ms mem=2.95/13.53 GiB E=9085+8726 J '9 \\times 2 = 18\\) dollars.\n\n\n####Final Answer: $18'
-
-gsm8k_0001 | prompt tokens=50
-  S0_split_full              ok=True  up= 811.60 MB edge=   3865 ms cloud=  26771 ms mem=2.92/13.33 GiB E=8344+9323 J ' Final Answer\nThe robe takes **3 bolts** in total.'
-  S1_split_exact_delta       ok=True  up= 811.99 MB edge=   3794 ms cloud=  24124 ms mem=2.92/13.33 GiB E=7250+8337 J EXACT ' Final Answer\nThe robe takes **3 bolts** in total.'
-  S2_split_int8              ok=True  up= 481.70 MB edge=   4488 ms cloud=  30282 ms mem=2.93/13.36 GiB E=10266+10580 J 'al Answer\nThe robe takes **3 bolts** in total.\n\n\n3'
-  S3_split_int8abs           ok=True  up= 349.09 MB edge=   3352 ms cloud=  23504 ms mem=2.92/13.30 GiB E=7319+8322 J ' Answer\nThe robe takes **3 bolts** in total.\n\n####'
-  S4_split_int4              ok=True  up= 240.74 MB edge=   4402 ms cloud=  30353 ms mem=2.93/13.36 GiB E=9919+10557 J 'nal Answer\nThe robe takes **3 bolts** in total.\n\n3'
-  C0_cache_refresh_all       ok=True  up= 811.60 MB edge=   3899 ms cloud=  26841 ms mem=2.91/13.20 GiB E=8632+9472 J EXACT ' Final Answer\nThe robe takes **3 bolts** in total.'
-  C1_cache_full              ok=True  up= 811.60 MB edge=   3388 ms cloud=  14617 ms mem=2.91/13.22 GiB E=5568+4980 J 'he robe takes **3 bolts** in total.\n\n####Answer: 3'
-  C2_cache_aware             ok=True  up= 122.89 MB edge=   3592 ms cloud=  15324 ms mem=2.91/13.22 GiB E=5905+5223 J EXACT 'he robe takes **3 bolts** in total.\n\n####Answer: 3'
-  C3_cache_aware_exact       ok=True  up= 122.93 MB edge=   3403 ms cloud=  15891 ms mem=2.91/13.22 GiB E=5934+5508 J EXACT 'he robe takes **3 bolts** in total.\n\n####Answer: 3'
-  C4_cache_aware_int8        ok=True  up=  74.15 MB edge=   3558 ms cloud=  16367 ms mem=2.91/13.22 GiB E=6274+5490 J ' Final Answer\nThe robe takes **3 bolts** in total.'
-  C5_cache_aware_int8abs     ok=True  up=  44.34 MB edge=   2196 ms cloud=  11685 ms mem=2.88/13.07 GiB E=4338+3908 J 'r:  \n\\(2 + 1 = 3\\) bolts.  \n\n\n### Final Answer  \n3'
-  C6_cache_aware_int4        ok=True  up=  22.85 MB edge=   1999 ms cloud=  11366 ms mem=2.88/13.07 GiB E=3467+3835 J 'inal Answer  \nThe robe takes three bolts in total.'
-  A1_adaptive_cache_aware    ok=True  up= 101.75 MB edge=   2207 ms cloud=  12509 ms mem=2.89/13.07 GiB E=3734+4201 J 'inal Answer  \nThe robe takes **3 bolts** in total.'
-
-Exp11 completed. Output: /mnt/mydisk/mery-splitdllm/split-dllm/dasr1/outputs/exp11_illada_gsm8k_k4_t2048_T0_smoke
-                variant  runs  acc  regressions  exact_vs_ref  mean_up_mb  up_reduction_vs_S0  mean_edge_ms  mean_cloud_ms  mean_edge_peak_gib  mean_cloud_peak_gib  mean_edge_energy_j  mean_cloud_energy_j
-          S0_split_full     2  1.0            0             0 1009.523200            0.000000   4495.997467   31927.629538            2.926386            13.361772          10288.2325           10982.2900
-   S1_split_exact_delta     2  1.0            0             2 1010.000724           -0.000473   4548.124016   29326.583519            2.926386            13.361772           9516.5620           10087.4565
-          S2_split_int8     2  1.0            0             0  631.396294            0.379794   5285.632910   37685.928179            2.931342            13.403663          12347.2000           12910.4195
-       S3_split_int8abs     2  1.0            0             0  553.269696            0.471280   4695.788074   34301.162736            2.927409            13.375899          10542.4565           11767.0710
-          S4_split_int4     2  1.0            0             0  336.947712            0.672320   5522.925590   38521.065445            2.933917            13.418442          12550.2430           13177.9945
-   C0_cache_refresh_all     2  1.0            0             2 1009.523200            0.000000   4542.995246   31840.114586            2.917380            13.271192          10366.3525           11259.2735
-          C1_cache_full     2  1.0            0             0 1162.877952           -0.127008   3971.817830   18658.045568            2.921227            13.334653           7042.5890            6482.8375
-         C2_cache_aware     2  1.0            0             2  150.117376            0.850854   4129.643542   19002.257791            2.920821            13.334653           7269.4730            6662.4000
-   C3_cache_aware_exact     2  1.0            0             2  150.172928            0.850799   3956.606085   18202.811744            2.921590            13.334653           6550.8085            6189.2560
-    C4_cache_aware_int8     2  1.0            0             0   88.765344            0.911509   3884.842267   18509.070139            2.918546            13.314415           6639.0470            6316.2340
- C5_cache_aware_int8abs     2  1.0            0             0   60.066176            0.941299   2886.317682   14522.555627            2.904224            13.212486           4891.5575            4769.4420
-    C6_cache_aware_int4     2  1.0            0             0   34.290496            0.966985   3435.241515   16891.569451            2.910524            13.258680           6069.5060            5939.6980
-A1_adaptive_cache_aware     2  1.0            0             0  179.608320            0.830699   3890.291427   19090.280050            2.920034            13.301575           6409.7060            6463.1905
-
-=== 2/2 Fast-dLLM split, iLLaDA GSM8K  (2026-12-08 23:33:50)
-{'EXP11_DATASET': 'gsm8k', 'EXP11_N_QUESTIONS': 30, 'EXP11_NEW_TOKENS': 256, 'EXP11_STEPS': 256, 'EXP11_MODEL': 'llada', 'EXP11_OUTPUT_TAG': '', 'EXP11_VARIANT_NAMES': ['S0_split_full', 'S1_split_exact_delta', 'S2_split_int8', 'C1_cache_full', 'C2_cache_aware', 'C3_cache_aware_exact', 'C4_cache_aware_int8', 'A1_adaptive_cache_aware'], 'EXP12A_N_QUESTIONS': 100, 'EXP12_NEW_TOKENS': 256, 'EXP12_STEPS': 256, 'EXP13_MODEL': 'illada', 'EXP13_DATASET': 'gsm8k', 'EXP13_N_QUESTIONS': 2, 'EXP13_NEW_TOKENS': 2048, 'EXP13_OUTPUT_TAG': '_smoke', 'EXP13_VARIANT_NAMES': ['F0_nocache_fixed', 'F1_nocache_thr0.9', 'K1_dual_fixed', 'K2_dual_thr0.9', 'K2_dual_thr0.8', 'K2_dual_thr0.7', 'K3_dual_thr0.9_int8', 'K4_dual_thr0.9_int8abs', 'K5_dual_thr0.9_int4']}
-Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  6.06it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  6.74it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  7.42it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.69it/s]
-idle power: edge=276.3 W, cloud=177.3 W
-Exp13 | illada | gsm8k n=2 | split after layer 4 | 2048 tokens, blocks of 32 | thresholds [0.9, 0.8, 0.7] | T=0.0 top_p=None
-warmup done
-
-gsm8k_0000 | prompt tokens=89
-  F0_nocache_fixed         ok=True  steps= 448 up=1207.44 MB edge=  4782 ms cloud= 37036 ms "Janet makes \\$18 every day at the farmers' market."
-  F1_nocache_thr0.9        ok=True  steps= 248 up= 640.36 MB edge=  2666 ms cloud= 17933 ms "Janet makes \\$18 every day at the farmers' market."
-  K1_dual_fixed            ok=True  steps= 512 up= 177.35 MB edge=  4153 ms cloud= 21259 ms 'nue: \\(9 \\times 2 = 18\\) dollars.\n\n\n**Answer:** 18'
-  K2_dual_thr0.9           ok=True  steps= 308 up= 123.87 MB edge=  2494 ms cloud= 13708 ms 'nue: \\(9 \\times 2 = 18\\) dollars.\n\n\n**Answer:** 18'
-  K2_dual_thr0.8           ok=True  steps= 253 up= 109.45 MB edge=  2045 ms cloud=  9256 ms 'nue: \\(9 \\times 2 = 18\\) dollars.\n\n\n**Answer:** 18'
-  K2_dual_thr0.7           ok=True  steps= 203 up=  96.34 MB edge=  1586 ms cloud=  9206 ms "\nJanet makes $18 every day at the farmers' market."
-  K3_dual_thr0.9_int8      ok=True  steps= 353 up= 101.89 MB edge=  3153 ms cloud= 16228 ms "\nJanet makes $18 every day at the farmers' market."
-  K4_dual_thr0.9_int8abs   ok=True  steps= 288 up=  59.34 MB edge=  2340 ms cloud= 10655 ms "kes $18 every day at the farmers' market.\n\n#### 18"
-  K5_dual_thr0.9_int4      ok=True  steps= 355 up=  37.72 MB edge=  2910 ms cloud= 15731 ms "\nJanet makes $18 every day at the farmers' market."
-
-gsm8k_0001 | prompt tokens=50
-  F0_nocache_fixed         ok=True  steps= 384 up= 811.60 MB edge=  3825 ms cloud= 24356 ms ' Final Answer\nThe robe takes **3 bolts** in total.'
-  F1_nocache_thr0.9        ok=True  steps= 227 up= 468.90 MB edge=  2353 ms cloud= 15665 ms ' Final Answer\nThe robe takes **3 bolts** in total.'
-  K1_dual_fixed            ok=True  steps= 384 up= 122.89 MB edge=  3233 ms cloud= 17074 ms '## Final Answer  \nThe robe takes 3 bolts in total.'
-  K2_dual_thr0.9           ok=True  steps= 244 up=  86.18 MB edge=  2066 ms cloud= 10912 ms '## Final Answer  \nThe robe takes 3 bolts in total.'
-  K2_dual_thr0.8           ok=True  steps= 205 up=  79.51 MB edge=  1682 ms cloud=  9554 ms '  \nThe robe takes **3 bolts** in total.  \n\n\n####\n3'
-  K2_dual_thr0.7           ok=True  steps= 135 up=  51.28 MB edge=  1072 ms cloud=  6153 ms 'inal Answer  \nThe robe takes **3 bolts** in total.'
-  K3_dual_thr0.9_int8      ok=True  steps= 228 up=  53.69 MB edge=  1925 ms cloud= 10387 ms ' Final Answer\nThe robe takes **3 bolts** in total.'
-  K4_dual_thr0.9_int8abs   ok=True  steps= 217 up=  37.93 MB edge=  1685 ms cloud=  7085 ms ' Final Answer\nThe robe takes **3 bolts** in total.'
-  K5_dual_thr0.9_int4      ok=True  steps= 201 up=  18.47 MB edge=  1709 ms cloud=  8399 ms ' Final Answer\nThe robe takes **3 bolts** in total.'
-
-Exp13 completed. Output: /mnt/mydisk/mery-splitdllm/split-dllm/dasr1/outputs/exp13_illada_gsm8k_k4_t2048_b32_smoke
-               variant  runs  acc  regressions  improvements  mcnemar_p  mean_steps  mean_up_mb  up_reduction_vs_ref  mean_edge_ms  mean_cloud_ms
-      F0_nocache_fixed     2  1.0            0             0        1.0       416.0 1009.523200             0.000000   4303.288598   30696.055729
-     F1_nocache_thr0.9     2  1.0            0             0        1.0       237.5  554.626776             0.445959   2509.475844   16799.156525
-         K1_dual_fixed     2  1.0            0             0        1.0       448.0  150.117376             0.850854   3692.855392   19166.548858
-        K2_dual_thr0.9     2  1.0            0             0        1.0       276.0  105.025856             0.895612   2280.037106   12310.002714
-        K2_dual_thr0.8     2  1.0            0             0        1.0       229.0   94.482000             0.905691   1863.729665    9405.099789
-        K2_dual_thr0.7     2  1.0            0             0        1.0       169.0   73.812624             0.928511   1329.105984    7679.285998
-   K3_dual_thr0.9_int8     2  1.0            0             0        1.0       290.5   77.788936             0.924732   2538.898289   13307.645882
-K4_dual_thr0.9_int8abs     2  1.0            0             0        1.0       252.5   48.635006             0.952061   2012.527812    8869.867867
-   K5_dual_thr0.9_int4     2  1.0            0             0        1.0       278.0   28.094048             0.973003   2309.418352   12065.445244
-
-Emulated split latency (s), RTT 20 ms, edge 3x slower:
-bandwidth_mbps            1       5      10     25     50     100   1000
-variant                                                                 
-F0_nocache_fixed        8130.9  1669.9  862.3  377.7  216.2  135.4  62.7
-F1_nocache_thr0.9       4467.7   918.0  474.3  208.1  119.4   75.0  35.1
-K1_dual_fixed           1242.6   281.8  161.7   89.7   65.7   53.6  42.8
-K2_dual_thr0.7           606.5   134.1   75.0   39.6   27.8   21.9  16.6
-K2_dual_thr0.8           776.6   171.9   96.3   50.9   35.8   28.3  21.5
-K2_dual_thr0.9           866.5   194.3  110.3   59.9   43.1   34.7  27.1
-K3_dual_thr0.9_int8      650.9   153.0   90.8   53.4   41.0   34.8  29.2
-K4_dual_thr0.9_int8abs   410.1    98.8   59.9   36.6   28.8   24.9  21.4
-K5_dual_thr0.9_int4      250.9    71.1   48.6   35.1   30.6   28.4  26.4
-
-Cloud-only with the same cache and decoding (s):
-variant
-F0_nocache_fixed          37.74
-F1_nocache_thr0.9         20.87
-K1_dual_fixed             25.31
-K2_dual_thr0.7             9.98
-K2_dual_thr0.8            12.42
-K2_dual_thr0.9            16.22
-K3_dual_thr0.9_int8       17.57
-K4_dual_thr0.9_int8abs    11.93
-K5_dual_thr0.9_int4       15.94
-
-ILLADA ALL DONE  (2026-12-08 23:40:50)

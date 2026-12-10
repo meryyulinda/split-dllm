@@ -1,0 +1,3 @@
+backend,trace,policy,runs,acc,same_as_bf16,latency_s,speedup_vs_bf16,steps,up_mb,share_bf16,share_int8,share_int4,share_int8_delta,gamma_low_steps,rtt_ms,ctl_mbps,edge_energy_j,edge_energy_above_idle_j,trace_mean_mbps,auto_choice
+fastdllm,direct,bf16,10,0.8,10,17.11785937070381,1.0,71.0,34.672496100000004,1.0,0.0,0.0,0.0,0.0,79.34206421487033,,644.2704999998211,318.05493485498977,,
+dllm_cache,direct,bf16,10,0.8,10,85.44639617212815,1.0,256.0,480.2974659,1.0,0.0,0.0,0.0,0.0,70.91405260143802,,3350.7748999997975,1768.5555869570912,,

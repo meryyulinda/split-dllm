@@ -1,89 +1,0 @@
-2026-12-04 20:24:58 exp25: inclusionAI/LLaDA2.0-mini @ dad945cac317da394b390f82c7b40691d8a881ed
-Fetching 16 files:   0%|          | 0/16 [00:00<?, ?it/s]Fetching 16 files: 100%|██████████| 16/16 [00:00<00:00, 2328.47it/s]
-model files in /mnt/mydisk/huggingface_asus/hub/models--inclusionAI--LLaDA2.0-mini/snapshots/dad945cac317da394b390f82c7b40691d8a881ed
-2026-12-04 20:24:58 free memory: cloud GPU 1 37761 MiB, edge GPU 1 37761 MiB; starting.
-
-=== full run (2026-12-04 20:24:58)
-Loading checkpoint shards:   0%|          | 0/7 [00:00<?, ?it/s]Loading checkpoint shards:  14%|█▍        | 1/7 [00:00<00:01,  5.19it/s]Loading checkpoint shards:  29%|██▊       | 2/7 [00:00<00:01,  4.06it/s]Loading checkpoint shards:  43%|████▎     | 3/7 [00:00<00:01,  3.92it/s]Loading checkpoint shards:  57%|█████▋    | 4/7 [00:01<00:00,  3.86it/s]Loading checkpoint shards:  71%|███████▏  | 5/7 [00:01<00:00,  4.10it/s]Loading checkpoint shards:  86%|████████▌ | 6/7 [00:01<00:00,  4.29it/s]Loading checkpoint shards: 100%|██████████| 7/7 [00:01<00:00,  4.60it/s]
-{"model": "inclusionAI/LLaDA2.0-mini", "revision": "dad945cac317da394b390f82c7b40691d8a881ed", "n_layers": 20, "hidden": 2048, "split": 4, "new_tokens": 256, "block": 32, "threshold": 0.95, "seed": 42, "codecs": ["bf16", "int8_abs", "int4_group"], "sampler": "released", "n": 10, "smoke": false, "torch": "2.5.1+cu124", "transformers": "4.57.1", "python": "3.10.22", "gpus": ["NVIDIA RTX A6000"]}
-ref            gsm8k_0000 ok=True tokens=214 rows=- dup=-
-ref            gsm8k_0001 ok=True tokens=134 rows=- dup=-
-ref            gsm8k_0002 ok=False tokens=256 rows=- dup=-
-ref            gsm8k_0003 ok=True tokens=130 rows=- dup=-
-ref            gsm8k_0004 ok=True tokens=201 rows=- dup=-
-ref            gsm8k_0005 ok=True tokens=256 rows=- dup=-
-ref            gsm8k_0006 ok=True tokens=196 rows=- dup=-
-ref            gsm8k_0007 ok=False tokens=256 rows=- dup=-
-ref            gsm8k_0008 ok=False tokens=256 rows=- dup=-
-ref            gsm8k_0009 ok=True tokens=225 rows=- dup=-
-window         gsm8k_0000 ok=True tokens=214 rows=- dup=-
-window         gsm8k_0001 ok=True tokens=134 rows=- dup=-
-window         gsm8k_0002 ok=False tokens=256 rows=- dup=-
-window         gsm8k_0003 ok=True tokens=130 rows=- dup=-
-window         gsm8k_0004 ok=True tokens=201 rows=- dup=-
-window         gsm8k_0005 ok=True tokens=256 rows=- dup=-
-window         gsm8k_0006 ok=True tokens=196 rows=- dup=-
-window         gsm8k_0007 ok=False tokens=256 rows=- dup=-
-window         gsm8k_0008 ok=False tokens=256 rows=- dup=-
-window         gsm8k_0009 ok=True tokens=225 rows=- dup=-
-cached         gsm8k_0000 ok=True tokens=212 rows=- dup=-
-cached         gsm8k_0001 ok=True tokens=103 rows=- dup=-
-cached         gsm8k_0002 ok=False tokens=256 rows=- dup=-
-cached         gsm8k_0003 ok=True tokens=130 rows=- dup=-
-cached         gsm8k_0004 ok=True tokens=214 rows=- dup=-
-cached         gsm8k_0005 ok=True tokens=246 rows=- dup=-
-cached         gsm8k_0006 ok=True tokens=204 rows=- dup=-
-cached         gsm8k_0007 ok=False tokens=256 rows=- dup=-
-cached         gsm8k_0008 ok=False tokens=256 rows=- dup=-
-cached         gsm8k_0009 ok=False tokens=256 rows=- dup=-
-window_split   gsm8k_0000 ok=True tokens=214 rows=26816 dup=951
-window_split   gsm8k_0001 ok=True tokens=134 rows=11296 dup=379
-window_split   gsm8k_0002 ok=False tokens=256 rows=25888 dup=644
-window_split   gsm8k_0003 ok=True tokens=130 rows=12288 dup=373
-window_split   gsm8k_0004 ok=True tokens=201 rows=28512 dup=1762
-window_split   gsm8k_0005 ok=True tokens=256 rows=28800 dup=1669
-window_split   gsm8k_0006 ok=True tokens=196 rows=15072 dup=348
-window_split   gsm8k_0007 ok=False tokens=256 rows=38208 dup=839
-window_split   gsm8k_0008 ok=False tokens=256 rows=48032 dup=3462
-window_split   gsm8k_0009 ok=True tokens=225 rows=21664 dup=443
-split_bf16     gsm8k_0000 ok=True tokens=212 rows=3808 dup=0
-split_bf16     gsm8k_0001 ok=True tokens=103 rows=2240 dup=0
-split_bf16     gsm8k_0002 ok=False tokens=256 rows=4864 dup=0
-split_bf16     gsm8k_0003 ok=True tokens=130 rows=2528 dup=0
-split_bf16     gsm8k_0004 ok=True tokens=214 rows=4032 dup=0
-split_bf16     gsm8k_0005 ok=True tokens=246 rows=5472 dup=0
-split_bf16     gsm8k_0006 ok=True tokens=204 rows=2624 dup=0
-split_bf16     gsm8k_0007 ok=False tokens=256 rows=5312 dup=0
-split_bf16     gsm8k_0008 ok=False tokens=256 rows=5536 dup=0
-split_bf16     gsm8k_0009 ok=False tokens=256 rows=3104 dup=0
-gate passed: split_bf16 == unsplit cached on all 10 answers
-split_int8_abs gsm8k_0000 ok=True tokens=208 rows=4096 dup=0
-split_int8_abs gsm8k_0001 ok=True tokens=135 rows=2496 dup=0
-split_int8_abs gsm8k_0002 ok=False tokens=256 rows=4512 dup=0
-split_int8_abs gsm8k_0003 ok=True tokens=140 rows=2688 dup=0
-split_int8_abs gsm8k_0004 ok=True tokens=245 rows=3520 dup=0
-split_int8_abs gsm8k_0005 ok=True tokens=235 rows=4768 dup=0
-split_int8_abs gsm8k_0006 ok=True tokens=202 rows=2656 dup=0
-split_int8_abs gsm8k_0007 ok=False tokens=256 rows=5312 dup=0
-split_int8_abs gsm8k_0008 ok=False tokens=256 rows=6080 dup=0
-split_int8_abs gsm8k_0009 ok=False tokens=256 rows=3520 dup=0
-split_int4_group gsm8k_0000 ok=True tokens=220 rows=4096 dup=0
-split_int4_group gsm8k_0001 ok=True tokens=113 rows=2304 dup=0
-split_int4_group gsm8k_0002 ok=False tokens=256 rows=4576 dup=0
-split_int4_group gsm8k_0003 ok=True tokens=145 rows=2560 dup=0
-split_int4_group gsm8k_0004 ok=True tokens=237 rows=4800 dup=0
-split_int4_group gsm8k_0005 ok=True tokens=237 rows=4704 dup=0
-split_int4_group gsm8k_0006 ok=True tokens=256 rows=2752 dup=0
-split_int4_group gsm8k_0007 ok=False tokens=256 rows=5696 dup=0
-split_int4_group gsm8k_0008 ok=False tokens=256 rows=5248 dup=0
-split_int4_group gsm8k_0009 ok=True tokens=247 rows=3616 dup=0
-         variant  answers  accuracy  same_as_ref  same_as_exact_ref  forwards_per_answer  rows_per_answer  up_MB_per_answer  exact_dup_share  near_dup_share  dasr_rows_per_answer  no_cache_rows_per_answer  no_cache_bf16_MB_per_answer
-             ref       10       0.7           10                  0                  NaN              NaN               NaN              NaN             NaN                   NaN                       NaN                          NaN
-          window       10       0.7           10                  0                  NaN              NaN               NaN              NaN             NaN                   NaN                       NaN                          NaN
-          cached       10       0.6            0                 10                  NaN              NaN               NaN              NaN             NaN                   NaN                       NaN                          NaN
-    window_split       10       0.7           10                  0                113.2          25657.6        105.095341         0.042366        0.408164               24570.6                   25657.6                   105.095341
-      split_bf16       10       0.6            0                 10                115.3           3952.0         16.189237         0.000000        0.000759                3952.0                   26566.4                   108.817819
-  split_int8_abs       10       0.6            0                  0                115.5           3964.8          8.129688         0.000000        0.000832                3964.8                   27088.0                   110.954296
-split_int4_group       10       0.7            0                  0                117.7           4035.2          4.263054         0.000000        0.000843                4035.2                   27078.4                   110.915010
-wrote /mnt/mydisk/mery-splitdllm/split-dllm/dasr1/outputs/exp25_llada2_gsm8k
-2026-12-04 20:54:04 exp25 done

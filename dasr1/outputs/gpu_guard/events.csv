@@ -1,0 +1,6 @@
+time,event,count,gpus,foreign
+2026-12-10 18:53:08,START,0,"1,2",
+2026-12-10 21:01:00,START,0,1,
+2026-12-10 23:16:06,BUSY,1,1,GPU 1 pid 4108545 SM 79% /mnt/mydisk/FedTeRA/.venv/bin/python3 scripts/explore/centralized_cpsc.py train --method FullFT --lr 0.0001 --fs 500 --l
+2026-12-11 03:16:43,CLEAN,1,1,
+2026-12-11 03:35:53,BUSY,2,1,GPU 1 pid 862477 SM 9% python

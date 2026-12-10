@@ -1,0 +1,7 @@
+nohup: ignoring input
+2026-12-10 18:53:08 guard: GPUs [1, 2], allow /dasr_framework\.cloud|exp26_controller_traces|exp22_(cloud|edge)\.py/, SM >= 5.0%, quiet 120 s, serving on 127.0.0.1:7001
+nohup: ignoring input
+2026-12-10 21:01:00 guard: GPUs [1], allow /dasr_framework\.cloud|exp26_controller_traces|exp22_(cloud|edge)\.py/, SM >= 5.0%, quiet 120 s, serving on 127.0.0.1:7001
+2026-12-10 23:16:06 BUSY (count 1) GPU 1 pid 4108545 SM 79% /mnt/mydisk/FedTeRA/.venv/bin/python3 scripts/explore/centralized_cpsc.py train --method FullFT --lr 0.0001 --fs 500 --l
+2026-12-11 03:16:43 CLEAN (count 1) 
+2026-12-11 03:35:53 BUSY (count 2) GPU 1 pid 862477 SM 9% python

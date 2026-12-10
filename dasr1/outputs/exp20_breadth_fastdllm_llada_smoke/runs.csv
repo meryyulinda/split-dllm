@@ -1,0 +1,141 @@
+task,seed,case_id,config,paper_name,ok,extracted,same_as_ref,n_steps,text
+gsm8k,42,gsm8k_0000,one_token_per_step,"No cache, one token per step (reference)",True,18.0,True,256,"To determine how much Janet makes every day at the farmers' market, we need to follow these steps:
+
+1. **Calculate the total number of eggs laid per day:**
+   Janet's ducks lay 16 eggs per day.
+
+2. **Calculate the number of eggs used for breakfast and baking:**
+   - She eats 3 eggs for breakfast.
+   - She bakes 4 eggs for her friends.
+   - Total eggs used for breakfast and baking: \( 3 + 4 = 7 \) eggs.
+
+3. **Calculate the number of eggs sold:**
+   - Total eggs laid per day: 16
+   - Eggs used for breakfast and baking: 7
+   - Eggs sold: \( 16 - 7 = 9 \) eggs.
+
+4. **Calculate the revenue from selling the eggs:**
+   - She sells each egg for $2.
+   - Total eggs sold: 9
+   - Revenue from selling eggs: \( 9 \times 2 = 18 \) dollars.
+
+Therefore, Janet makes $18 every day at the farmers' market.
+
+#### Janet makes $18 daily at the farmers' market."
+gsm8k,42,gsm8k_0000,fastdllm,DASR + Fast-dLLM (bf16),True,18.0,False,102,"To determine how much Janet makes every day at the farmers' market, we need to follow these steps:
+
+1. **Calculate the total number of eggs laid by the ducks per day:**
+   Janet's ducks lay 16 eggs per day.
+
+2. **Determine how many eggs Janet uses for breakfast and baking:**
+   - She eats 3 eggs for breakfast.
+   - She bakes 4 eggs for her friends.
+   - Total eggs used for breakfast and baking = 3 + 4 = 7 eggs.
+
+3. **Calculate the number of eggs remaining to be sold:**
+   - Total eggs laid per day = 16 eggs.
+   - Eggs used for breakfast and baking = 7 eggs.
+   - Eggs remaining to be sold = 16 - 7 = 9 eggs.
+
+4. **Calculate the revenue from selling the remaining eggs:**
+   - Janet sells each egg for $2.
+   - Eggs remaining to be sold = 9 eggs.
+   - Revenue from selling eggs = 9 eggs * $2/egg = $18.
+
+Therefore, Janet makes **$18** every day at the farmers' market."
+gsm8k,42,gsm8k_0000,fastdllm_gamma0.8,"DASR + Fast-dLLM (bf16), gamma = 0.8",True,18.0,False,78,"To determine how much Janet makes every day at the farmers' market, we need to follow these steps:
+
+1. **Calculate the total number of eggs laid by the ducks per day:**
+   Janet's ducks lay 16 eggs per day.
+
+2. **Determine the number of eggs Janet uses per day:**
+   - She eats 3 eggs for breakfast.
+   - She bakes 4 eggs for her friends.
+   - Total eggs used per day = 3 + 4 = 7 eggs.
+
+3. **Calculate the number of eggs remaining for sale:**
+   - Total eggs laid per day = 16
+   - Eggs used per day = 7
+   - Eggs remaining for sale per day = 16 - 7 = 9 eggs.
+
+4. **Calculate the revenue from selling the remaining eggs:**
+   - Janet sells each egg for $2.
+   - Eggs remaining for sale per day = 9
+   - Revenue per day = 9 eggs * $2/egg = $18
+
+Therefore, Janet makes $18 every day at the farmers' market.
+
+#### Janet makes $18 at the farmers' market."
+gsm8k,42,gsm8k_0000,fastdllm_gamma0.7,"DASR + Fast-dLLM (bf16), gamma = 0.7",True,18.0,False,61,"To determine how much Janet makes every day at the farmers' market, we need to follow these steps:
+
+1. **Calculate the total number of eggs laid by the ducks per day:**
+   Janet's ducks lay 16 eggs per day.
+
+2. **Determine how many eggs Janet uses for breakfast and baking:**
+   - She eats 3 eggs for breakfast.
+   - She bakes 4 eggs for her friends.
+   - Total eggs used for breakfast and baking = 3 + 4 = 7 eggs.
+
+3. **Calculate the number of eggs remaining to be sold:**
+   - Total eggs laid per day = 16 eggs.
+   - Eggs used for breakfast and baking = 7 eggs.
+   - Eggs remaining to be sold = 16 - 7 = 9 eggs.
+
+4. **Calculate the revenue from selling the remaining eggs:**
+   - Janet sells each egg for $2.
+   - Eggs remaining to be sold = 9 eggs.
+   - Revenue from selling eggs = 9 eggs * $2/egg = $18.
+
+Therefore, Janet makes **$18** every day at the farmers' market."
+gsm8k,42,gsm8k_0001,one_token_per_step,"No cache, one token per step (reference)",True,3.0,True,256,"To determine the total number of bolts required for the robe, we need to consider both the blue fiber and the white fiber.
+
+1. The robe takes 2 bolts of blue fiber.
+2. The robe takes half as much white fiber as blue fiber. Since it takes 2 bolts of blue fiber, half of that is:
+   \[
+   \frac{2}{2} = 1 \text{ bolt of white fiber}
+   \]
+
+Now, we add the bolts of blue fiber and the bolts of white fiber to find the total number of bolts:
+\[
+2 \text{ bolts of blue fiber} + 1 \text{ bolt of white fiber} = 3 \text{ bolts}
+\]
+
+Therefore, the total number of bolts required for the robe is 3.
+
+####"
+gsm8k,42,gsm8k_0001,fastdllm,DASR + Fast-dLLM (bf16),True,3.0,False,81,"To determine the total number of bolts needed for the robe, we need to consider both the blue fiber and the white fiber.
+
+1. The blue fiber is 2 bolts.
+2. The white fiber is half as much as the blue fiber. Since the blue fiber is 2 bolts, half of that is \( \frac{2}{2} = 1 \) bolt.
+
+Now, we add the amount of blue fiber and the amount of white fiber to find the total number of bolts:
+
+\[ 2 \text{ bolts of blue fiber} + 1 \text{ bolt of white fiber} = 3 \text{ bolts} \]
+
+So, the total number of bolts needed for the robe is 3.
+
+####"
+gsm8k,42,gsm8k_0001,fastdllm_gamma0.8,"DASR + Fast-dLLM (bf16), gamma = 0.8",True,3.0,False,64,"To determine the total number of bolts needed for the robe, we need to consider both the blue fiber and the white fiber.
+
+1. The blue fiber is 2 bolts.
+2. The white fiber is half as much as the blue fiber. Since the blue fiber is 2 bolts, half of that is \( \frac{2}{2} = 1 \) bolt.
+
+Now, we add the amount of blue fiber and the amount of white fiber to find the total number of bolts:
+
+\[ 2 \text{ bolts of blue fiber} + 1 \text{ bolt of white fiber} = 3 \text{ bolts} \]
+
+So, the total number of bolts needed for the robe is 3.
+
+####"
+gsm8k,42,gsm8k_0001,fastdllm_gamma0.7,"DASR + Fast-dLLM (bf16), gamma = 0.7",True,3.0,False,55,"To determine the total number of bolts needed for the robe, we need to consider both the blue fiber and the white fiber.
+
+1. The blue fiber requires 2 bolts.
+2. The white fiber requires half as much as the blue fiber. Since the blue fiber is 2 bolts, half of that is \( \frac{2}{2} = 1 \) bolt.
+
+Now, we add the amount of blue fiber and the amount of white fiber to find the total number of bolts:
+
+\[ 2 \text{ bolts of blue fiber} + 1 \text{ bolt of white fiber} = 3 \text{ bolts} \]
+
+So, the total number of bolts needed for the robe is 3.
+
+####"

@@ -1,0 +1,147 @@
+backend,trace,case_id,policy,trace_offset_s,trace_mean_mbps,rtt_ms,latency_s,wall_s,steps,up_mb,edge_s,cloud_s,share_bf16,share_int8,share_int4,share_int8_delta,codec_steps,gamma_low_steps,ctl_codec,ctl_throughput_mbps,ctl_compute_ms,edge_energy_j,edge_energy_above_idle_j,edge_idle_w,text,extracted,ok,same_as_bf16,started,finished,split,guarded
+fastdllm,step_100_10,gsm8k_0000,bf16,0.0,55.0,68.43090895563364,21.789103180053644,22.236876811948605,63,32.974971,1.2560511627197266,21.69141623005271,1.0,0.0,0.0,0.0,"{""bf16"": 63}",0,,,,723.9039999991655,322.80836764490596,18.03740856893796,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses a total of 3 + 4 = 7 eggs per day.
+She sells the remaining eggs at the farmers' market, which is 16 - 7 = 9 eggs per day.
+She sells each egg for $2, so she makes 9 * $2 = $18 per day at the farmers' market.
+The answer is: 18",18.0,True,True,2026-12-10 13:44:41,2026-12-10 13:45:08,4,True
+fastdllm,step_100_10,gsm8k_0000,int8,0.0,55.0,68.2762908982113,19.772577811963856,20.436810606042854,65,16.727317,1.462158712387085,19.696656979620457,0.0,1.0,0.0,0.0,"{""int8"": 65}",0,,,,691.5120000001043,322.88489725290475,18.03740856893796,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses 3 + 4 = 7 eggs per day.
+She sells the remaining eggs at the farmers' market, which is 16 - 7 = 9 eggs per day.
+She sells each egg for $2, so she makes 9 * $2 = $18 per day at the farmers' market.
+The answer is: 18",18.0,True,False,2026-12-10 13:45:09,2026-12-10 13:45:34,4,True
+fastdllm,step_100_10,gsm8k_0000,int4,0.0,55.0,68.28464509453624,16.055281955050305,16.612500349991024,62,8.443814,1.26943670463562,15.983271399512887,0.0,0.0,1.0,0.0,"{""int4"": 62}",0,,,,575.9360000006855,276.2895438362725,18.03740856893796,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses 3 + 4 = 7 eggs per day.
+She sells the remainder of the eggs, which is 16 - 7 = 9 eggs per day.
+She sells each egg for $2, so she makes 9 * $2 = $18 per day at the farmers' market.
+The answer is: 18",18.0,True,False,2026-12-10 13:45:34,2026-12-10 13:45:56,4,True
+fastdllm,step_100_10,gsm8k_0000,auto,0.0,55.0,68.4245809679851,19.937556018005125,20.382421732065268,65,18.113551,1.4870464992523194,19.864447064697742,0.03076923076923077,0.9692307692307692,0.0,0.0,"{""bf16"": 2, ""int8"": 63}",0,int8,9.260877011367826,76.79071280614492,706.2070000004023,338.56093159474096,18.03740856893796,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses 3 + 4 = 7 eggs per day.
+She sells the remaining eggs at the farmers' market, which is 16 - 7 = 9 eggs per day.
+She sells each egg for $2, so she makes 9 * $2 = $18 per day at the farmers' market.
+The answer is: 18",18.0,True,False,2026-12-10 13:45:56,2026-12-10 13:46:22,4,True
+fastdllm,step_100_10,gsm8k_0000,auto_int4,0.0,55.0,68.31808399874717,16.601013111067005,17.047686744015664,64,10.620968,1.2936786556243896,16.36506954394281,0.03125,0.0,0.96875,0.0,"{""bf16"": 2, ""int4"": 62}",0,int4,7.640121047380057,72.73753039513942,590.2800000011921,282.7839090441139,18.03740856893796,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses 3 + 4 = 7 eggs per day.
+She sells the remainder of the eggs, which is 16 - 7 = 9 eggs per day.
+She sells each egg for $2, so she makes 9 * $2 = $18 per day at the farmers' market.
+The answer is: 18",18.0,True,False,2026-12-10 13:46:22,2026-12-10 13:46:44,4,True
+fastdllm,step_100_10,gsm8k_0000,auto_int4_gamma,0.0,55.0,68.52655403781682,11.600307015003636,12.046841818024404,47,9.615298,1.1108976593017579,11.528312461450696,0.0425531914893617,0.0,0.9574468085106383,0.0,"{""bf16"": 2, ""int4"": 45}",38,int4,15.805980202819518,76.80151118958254,427.843999998644,210.55019216157046,18.03740856893796,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses 3 + 4 = 7 eggs per day.
+She sells the remainder of the eggs, which is 16 - 7 = 9 eggs per day.
+She sells each egg for $2, so she makes 9 * $2 = $18 per day at the farmers' market.
+The answer is: 18",18.0,True,False,2026-12-10 13:46:44,2026-12-10 13:47:01,4,True
+fastdllm,step_100_10,gsm8k_0001,bf16,13.0,55.0,68.12505994457752,19.399932711967267,19.849552984000184,50,27.756174,1.155162078857422,19.327334048226476,1.0,0.0,0.0,0.0,"{""bf16"": 50}",0,,,,681.1230000015348,323.0885029183419,18.03740856893796,"The robe takes 2 bolts of blue fiber.
+It also takes half that much white fiber, which is 2/2 = 1 bolt of white fiber.
+In total, the robe takes 2 + 1 = 3 bolts.
+The answer is: 3.",3.0,True,True,2026-12-10 13:47:02,2026-12-10 13:47:26,4,True
+fastdllm,step_100_10,gsm8k_0001,int8,13.0,55.0,68.30142997205257,12.268366084084846,12.705050699063577,46,13.427578,0.9672567539215088,12.197459699586034,0.0,1.0,0.0,0.0,"{""int8"": 46}",0,,,,457.5240000002086,228.35780965212805,18.03740856893796,"The robe takes 2 bolts of blue fiber.
+The robe takes half that much white fiber, so it takes 2/2 = 1 bolt of white fiber.
+In total, the robe takes 2 + 1 = 3 bolts.
+The answer is: 3.",3.0,True,False,2026-12-10 13:47:27,2026-12-10 13:47:44,4,True
+fastdllm,step_100_10,gsm8k_0001,int4,13.0,55.0,68.28850600868464,11.156471494934522,11.60105969000142,46,6.920506,1.0688150691986085,11.085118621587753,0.0,0.0,1.0,0.0,"{""int4"": 46}",0,,,,413.72000000067055,204.4669465394782,18.03740856893796,"The robe takes 2 bolts of blue fiber.
+The robe takes half that much white fiber, so it takes 2/2 = 1 bolt of white fiber.
+In total, the robe takes 2 + 1 = 3 bolts.
+The answer is: 3.",3.0,True,False,2026-12-10 13:47:45,2026-12-10 13:48:01,4,True
+fastdllm,step_100_10,gsm8k_0001,auto,13.0,55.0,68.68330901488662,15.407229896984063,15.854011198040098,47,14.788887,1.0818389377593993,15.311083555221558,0.0425531914893617,0.9574468085106383,0.0,0.0,"{""bf16"": 2, ""int8"": 45}",0,int8,22.937862994745892,75.32535551576629,562.2859999984503,276.3207225628835,18.03740856893796,"The robe takes 2 bolts of blue fiber.
+The robe takes half that much white fiber, so it takes 2/2 = 1 bolt of white fiber.
+In total, the robe takes 2 + 1 = 3 bolts.
+The answer is: 3.",3.0,True,False,2026-12-10 13:48:01,2026-12-10 13:48:22,4,True
+fastdllm,step_100_10,gsm8k_0001,auto_int4,13.0,55.0,68.2157619157806,12.886680138995871,13.330867900047451,46,8.771866,1.000751519203186,12.7034024707973,0.043478260869565216,0.0,0.9565217391304348,0.0,"{""bf16"": 2, ""int4"": 44}",0,int4,21.48572103559864,71.6468212267532,480.6459999997169,240.191689108021,18.03740856893796,"The robe takes 2 bolts of blue fiber.
+The robe takes half that much white fiber, so it takes 2/2 = 1 bolt of white fiber.
+In total, the robe takes 2 + 1 = 3 bolts.
+The answer is: 3.",3.0,True,False,2026-12-10 13:48:23,2026-12-10 13:48:41,4,True
+fastdllm,step_100_10,gsm8k_0001,auto_int4_gamma,13.0,55.0,68.33115604240447,9.713186887907796,10.154462700942531,33,8.002824,0.804720609664917,9.64244980737567,0.06060606060606061,0.0,0.9393939393939394,0.0,"{""bf16"": 2, ""int4"": 31}",24,int4,38.78121232607035,73.48091389699535,364.9639999996871,181.80380746474538,18.03740856893796,"The robe takes 2 bolts of blue fiber.
+The robe takes half that much white fiber, so it takes 2/2 = 1 bolt of white fiber.
+In total, the robe takes 2 + 1 = 3 bolts.
+The answer is: 3.",3.0,True,False,2026-12-10 13:48:41,2026-12-10 13:48:56,4,True
+fastdllm,step_100_10,gsm8k_0002,bf16,6.0,55.0,68.16314603202045,17.162011986016296,17.609811923932284,49,29.304589,1.0056282577514648,17.090630780905485,1.0,0.0,0.0,0.0,"{""bf16"": 49}",0,,,,626.5140000004321,308.8786275063101,18.03740856893796,"The total cost of the house is $80,000 + $50,000 = $130,000.
+The value of the house is $130,000 * 150% = $195,000.
+The profit is $195,000 - $130,000 = $65,000.
+The answer is: 65000",65000.0,False,True,2026-12-10 13:48:57,2026-12-10 13:49:19,4,True
+fastdllm,step_100_10,gsm8k_0002,int8,6.0,55.0,68.14846093766391,15.533305903081782,15.979314672993496,50,14.776146,1.0219969625473022,15.308181075379252,0.0,1.0,0.0,0.0,"{""int8"": 50}",0,,,,575.9399999994785,287.7145725910695,18.03740856893796,"The total cost of the house is $80,000 + $50,000 = $130,000.
+The new value of the house is $130,000 * 1.5 = $195,000.
+The profit is $195,000 - $130,000 = $65,000.
+The final answer: 65000",65000.0,False,False,2026-12-10 13:49:19,2026-12-10 13:49:41,4,True
+fastdllm,step_100_10,gsm8k_0002,int4,6.0,55.0,68.4970689471811,13.83439901098609,14.391035915003158,49,7.556429,1.0162413749694825,13.71194364130497,0.0,0.0,1.0,0.0,"{""int4"": 49}",0,,,,525.4259999990463,265.84900546987444,18.03740856893796,"The total cost of the house is $80,000 + $50,000 = $130,000.
+The new value of the house is $130,000 * 150% = $195,000.
+The profit is $195,000 - $130,000 = $65,000.
+#### 65000
+The answer is: 65000",65000.0,False,False,2026-12-10 13:49:41,2026-12-10 13:50:00,4,True
+fastdllm,step_100_10,gsm8k_0002,auto,6.0,55.0,69.03783394955099,14.807845846982673,15.475491202087142,49,16.018951,1.0074341831207276,14.73658492974937,0.04081632653061224,0.9591836734693877,0.0,0.0,"{""bf16"": 2, ""int8"": 47}",0,int8,41.70718203857036,73.94136949074374,559.5120000001043,280.3742423830537,18.03740856893796,"The total cost of the house is $80,000 + $50,000 = $130,000.
+The new value of the house is $130,000 * 1.5 = $195,000.
+The profit is $195,000 - $130,000 = $65,000.
+The final answer: 65000",65000.0,False,False,2026-12-10 13:50:00,2026-12-10 13:50:21,4,True
+fastdllm,step_100_10,gsm8k_0002,auto_int4,6.0,55.0,68.27119702938944,13.960442219977267,14.40629473188892,49,9.572709,1.0126257610321046,13.89042218402028,0.04081632653061224,0.0,0.9591836734693877,0.0,"{""bf16"": 2, ""int4"": 47}",0,int4,12.055502343650984,74.04018991760837,528.7479999996722,268.89577595605317,18.03740856893796,"The total cost of the house is $80,000 + $50,000 = $130,000.
+The new value of the house is $130,000 * 150% = $195,000.
+The profit is $195,000 - $130,000 = $65,000.
+#### 65000
+The answer is: 65000",65000.0,False,False,2026-12-10 13:50:21,2026-12-10 13:50:41,4,True
+fastdllm,step_100_10,gsm8k_0002,auto_int4_gamma,6.0,55.0,68.33116302732378,10.797910223947838,11.244606451014988,34,8.685353,0.7555144367218017,10.726777603849769,0.058823529411764705,0.0,0.9411764705882353,0.0,"{""bf16"": 2, ""int4"": 32}",25,int4,7.893422443856374,73.8493874512839,406.02500000037253,203.20143924649972,18.03740856893796,"The total cost of the house is $80,000 + $50,000 = $130,000.
+The new value of the house is $130,000 * 1.5 = $195,000.
+The profit is $195,000 - $130,000 = $65,000.
+The answer is: 65000",65000.0,False,False,2026-12-10 13:50:41,2026-12-10 13:50:57,4,True
+fastdllm,step_100_10,gsm8k_0003,bf16,19.0,55.0,68.13795189373195,10.164183959015645,10.718375993077643,41,26.207743,0.8603703365325928,10.092999581247568,1.0,0.0,0.0,0.0,"{""bf16"": 41}",0,,,,395.63699999824166,202.3052730156041,18.03740856893796,"James runs 3 sprints 3 times a week, so he runs 3 * 3 = 9 sprints per week.
+Each sprint is 60 meters, so he runs 9 * 60 = 540 meters per week.
+#### 540
+The answer is: 540",540.0,True,True,2026-12-10 13:50:57,2026-12-10 13:51:13,4,True
+fastdllm,step_100_10,gsm8k_0003,int8,19.0,55.0,68.2853499893099,9.39279279706534,9.94755948788952,41,13.111951,0.9339312658309936,9.321138938888907,0.0,1.0,0.0,0.0,"{""int8"": 41}",0,,,,363.04099999926984,183.6128052523913,18.03740856893796,"James runs 3 sprints 3 times a week, so he runs 3 * 3 = 9 sprints per week.
+Each sprint is 60 meters, so he runs 9 * 60 = 540 meters per week.
+#### 540
+The answer is: 540",540.0,True,True,2026-12-10 13:51:13,2026-12-10 13:51:28,4,True
+fastdllm,step_100_10,gsm8k_0003,int4,19.0,55.0,68.62379307858646,9.046784655074589,9.502418886986561,41,6.757823,1.0257830715179443,8.867743762210011,0.0,0.0,1.0,0.0,"{""int4"": 41}",0,,,,358.4769999999553,187.077988142186,18.03740856893796,"James runs 3 sprints 3 times a week, so he runs 3 * 3 = 9 sprints per week.
+Each sprint is 60 meters, so he runs 9 * 60 = 540 meters per week.
+#### 540
+The answer is: 540",540.0,True,True,2026-12-10 13:51:28,2026-12-10 13:51:43,4,True
+fastdllm,step_100_10,gsm8k_0003,auto,19.0,55.0,69.0079580526799,9.741712585906498,10.295562978019007,42,14.505498,0.9204022750854493,9.560997007414699,0.047619047619047616,0.9523809523809523,0.0,0.0,"{""bf16"": 2, ""int8"": 40}",0,int8,44.281372520184014,73.29445432808149,393.09899999946356,207.39372411770313,18.03740856893796,"James runs 3 sprints 3 times a week, so he runs 3 * 3 = 9 sprints per week.
+Each sprint is 60 meters, so he runs 9 * 60 = 540 meters per week.
+#### 540
+The answer is: 540",540.0,True,True,2026-12-10 13:51:43,2026-12-10 13:51:59,4,True
+fastdllm,step_100_10,gsm8k_0003,auto_int4,19.0,55.0,68.32236202899367,9.166475852020085,9.72236040898133,41,8.657063,0.9866865701675415,9.093997951596975,0.04878048780487805,0.0,0.9512195121951219,0.0,"{""bf16"": 2, ""int4"": 39}",0,int4,39.03676627290827,74.76550613031719,361.660000000149,186.293813048886,18.03740856893796,"James runs 3 sprints 3 times a week, so he runs 3 * 3 = 9 sprints per week.
+Each sprint is 60 meters, so he runs 9 * 60 = 540 meters per week.
+#### 540
+The answer is: 540",540.0,True,True,2026-12-10 13:51:59,2026-12-10 13:52:14,4,True
+fastdllm,step_100_10,gsm8k_0003,auto_int4_gamma,19.0,55.0,78.22489098180085,6.6882438289467245,7.208055042894557,25,7.71055,0.6312119598388672,6.595959400758147,0.08,0.0,0.92,0.0,"{""bf16"": 2, ""int4"": 23}",16,int4,35.64566506901078,73.64101130612195,269.58200000040233,139.56736620431957,18.03740856893796,"James runs 3 sprints 3 times a week, so he runs a total of 3 * 3 = 9 sprints per week.
+Each sprint is 60 meters, so he runs a total of 9 * 60 = 540 meters per week.
+#### 540
+The answer is: 540",540.0,True,False,2026-12-10 13:52:14,2026-12-10 13:52:26,4,True
+fastdllm,step_100_10,gsm8k_0004,bf16,12.0,55.0,80.94610704574734,28.723514333949424,29.27704753295984,73,37.907022,1.5146166439056397,28.479879731312394,1.0,0.0,0.0,0.0,"{""bf16"": 73}",0,,,,1054.1339999996126,526.0519319553988,18.03740856893796,"Wendi feeds each of her chickens three cups of feed per day, so she needs a total of 3 * 20 = 60 cups of feed per day.
+In the morning, she gives her chickens 15 cups of feed.
+In the afternoon, she gives her chickens 25 cups of feed.
+So far, she has given her chickens 15 + 25 = 40 cups of feed.
+Therefore, she needs to give her chickens 60 - 40 = 20 cups of feed in the final meal of the day.
+The answer is: 20",20.0,True,True,2026-12-10 13:52:26,2026-12-10 13:53:01,4,True
+fastdllm,step_100_10,gsm8k_0004,int8,12.0,55.0,78.42936902306974,19.77834986394737,20.542168078012764,73,18.965406,1.5051133441925049,19.70622906461358,0.0,1.0,0.0,0.0,"{""int8"": 73}",0,,,,751.8440000005066,381.3165214855954,18.03740856893796,"Wendi feeds each of her chickens 3 cups of feed per day, so she needs a total of 3 * 20 = 60 cups of feed per day.
+In the morning, she gives her chickens 15 cups of feed.
+In the afternoon, she gives her chickens 25 cups of feed.
+So far, she has given her chickens 15 + 25 = 40 cups of feed.
+Therefore, she needs to give her chickens 60 - 40 = 20 cups of feed in the final meal of the day.
+The answer is: 20",20.0,True,False,2026-12-10 13:53:01,2026-12-10 13:53:27,4,True
+fastdllm,step_100_10,gsm8k_0004,int4,12.0,55.0,68.29485506750643,23.19306266901549,23.865693079074845,96,11.135473,1.9086093044281005,23.12105762027204,0.0,0.0,1.0,0.0,"{""int4"": 96}",0,,,,886.9679999984801,456.49274315033216,18.03740856893796,"Wendi feeds each of her chickens 3 cups of feed per day, so the total amount of feed she needs to give her flock is 3 cups x 20 chickens = 60 cups.
+In the morning, she gives her chickens 15 cups of feed.
+In the afternoon, she gives her chickens another 25 cups of feed.
+So far, she has given her chickens a total of 15 cups + 25 cups = 40 cups of feed.
+To find out how many cups of feed she needs to give her chickens in the final meal, we subtract the amount she has already given from the total amount she needs to give: 60 cups - 40 cups = 20 cups.
+Therefore, Wendi needs to give her chickens 20 cups of feed in the final meal of the day.
+The answer is: 20",20.0,True,False,2026-12-10 13:53:27,2026-12-10 13:53:56,4,True
+fastdllm,step_100_10,gsm8k_0004,auto,12.0,55.0,68.32599604967982,21.11133519501891,21.669721086043864,73,20.516412,1.5042002296447754,21.03859061188996,0.0273972602739726,0.9726027397260274,0.0,0.0,"{""bf16"": 2, ""int8"": 71}",0,int8,17.219245764185736,88.4021504787193,807.2029999997467,416.3373871958435,18.03740856893796,"Wendi feeds each of her chickens 3 cups of feed per day, so she needs a total of 3 * 20 = 60 cups of feed per day.
+In the morning, she gives her chickens 15 cups of feed.
+In the afternoon, she gives her chickens 25 cups of feed.
+So far, she has given her chickens 15 + 25 = 40 cups of feed.
+Therefore, she needs to give her chickens 60 - 40 = 20 cups of feed in the final meal of the day.
+The answer is: 20",20.0,True,False,2026-12-10 13:53:56,2026-12-10 13:54:23,4,True
+fastdllm,step_100_10,gsm8k_0004,auto_int4,12.0,55.0,69.24680701922625,18.747567587997764,19.412536403047852,72,12.019265,1.4907346534729005,18.674495059996843,0.027777777777777776,0.0,0.9722222222222222,0.0,"{""bf16"": 2, ""int4"": 70}",0,int4,26.212568943670735,89.65337398488569,716.4189999997616,366.2671495386062,18.03740856893796,"Wendi feeds each of her chickens 3 cups of feed per day, so she needs a total of 3 * 20 = 60 cups of feed per day.
+In the morning, she gives her chickens 15 cups of feed.
+In the afternoon, she gives her chickens 25 cups of feed.
+So far, she has given her chickens 15 + 25 = 40 cups of feed.
+Therefore, she needs to give her chickens 60 - 40 = 20 cups of feed in the final meal of the day.
+The answer is: 20",20.0,True,False,2026-12-10 13:54:23,2026-12-10 13:54:47,4,True
+fastdllm,step_100_10,gsm8k_0004,auto_int4_gamma,12.0,55.0,68.41128598898649,14.896309147006832,15.342305183992721,54,10.954438,1.1708793287277222,14.823947010561824,0.037037037037037035,0.0,0.9629629629629629,0.0,"{""bf16"": 2, ""int4"": 52}",45,int4,46.39750589528533,86.95185691203912,572.106000000611,295.3705730075994,18.03740856893796,"Wendi feeds each of her chickens 3 cups of feed per day, so she needs a total of 3 * 20 = 60 cups of feed per day.
+In the morning, she gives her chickens 15 cups of feed.
+In the afternoon, she gives her chickens 25 cups of feed.
+So far, she has given her chickens 15 + 25 = 40 cups of feed.
+Therefore, she needs to give her chickens 60 - 40 = 20 cups of feed in the final meal of the day.
+#### 20",20.0,True,False,2026-12-10 13:54:47,2026-12-10 13:55:08,4,True
+fastdllm,step_100_10,gsm8k_0005,bf16,5.0,55.0,77.08637695759535,34.45790103706531,35.43464322795626,90,38.652523,1.7799613180160523,34.38666717708111,1.0,0.0,0.0,0.0,"{""bf16"": 90}",0,,,,1255.001000000164,615.8518626029663,18.03740856893796,"First, let's calculate the cost of the first 8 glasses, which are priced at $5 each. The cost of the first 8 glasses is 8 * $5 = $40.
+Next, let's calculate the cost of the remaining 8 glasses, which are priced at 60% of the original price. The cost of the remaining 8 glasses is 8 * 0.6 * $5 = $24.
+Finally, let's add the cost of the first 8 glasses and the cost of the remaining 8 glasses to find the total cost. The total cost is $40 + $24 = $64.
+Therefore, Kylar needs to pay $64 for the glasses.
+The answer is: 64",64.0,True,True,2026-12-10 13:55:08,2026-12-10 13:55:49,4,True

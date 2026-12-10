@@ -1,0 +1,38 @@
+{
+  "experiment": "Exp26 Part B: final DASR framework, codec controller on uplink traces, real edge",
+  "cloud": "127.0.0.1:7002",
+  "split_layer_1based": 20,
+  "new_tokens": 256,
+  "plan": [
+    {
+      "backend": "dllm_cache",
+      "trace": "direct",
+      "n": 10,
+      "policies": [
+        "bf16"
+      ]
+    }
+  ],
+  "traces": {
+    "direct": {
+      "name": "direct",
+      "direct": true,
+      "mean_mbps": NaN,
+      "period_s": 1.0
+    }
+  },
+  "trace_offset_step_s": 13.0,
+  "extra_delay_ms": 0.0,
+  "edge_slowdown": 1.0,
+  "dllm_refresh": "adaptive",
+  "controller": "dasr_framework/controller.py EdgeCodecController (per_request, lam 0.10, warmup 2, net_share 0.5)",
+  "edge_gpu": "NVIDIA GeForce RTX 3060",
+  "edge_idle_w": 17.397732451366622,
+  "energy_mode": "counter",
+  "torch": "2.5.1+cu124",
+  "transformers": "4.46.2",
+  "python": "3.10.22",
+  "smoke": false,
+  "guard": "127.0.0.1:7001",
+  "answers_redone_after_guard": 0
+}
