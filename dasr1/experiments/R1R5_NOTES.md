@@ -38,9 +38,9 @@ it overlapped is run again. Events: `outputs/gpu_guard/events.csv`.
        -o ExitOnForwardFailure=yes -R 7000:127.0.0.1:7000 -R 7002:127.0.0.1:7002 -R 7001:127.0.0.1:7001; \
        sleep 10; done ) > r1r5_tunnel.log 2>&1 &
    ```
-7. [3060] smoke (~20 min), then full (~8 h + pauses):
+7. [3060] smoke (~20 min), then full (~8 h + pauses); `source ~/dasr_env.sh` first (Python 3.10 venv, offline model):
    ```
-   cd ~/work/split-dllm/dasr1
+   source ~/dasr_env.sh; cd ~/work/split-dllm/dasr1
    SMOKE=1 bash experiments/run_r1r5.sh > r1r5_smoke.log 2>&1; grep -E "OK |FAIL|CHECK" r1r5_smoke.log
    nohup bash experiments/run_r1r5.sh > r1r5_edge.log 2>&1 &
    ```

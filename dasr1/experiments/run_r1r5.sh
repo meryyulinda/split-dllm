@@ -35,8 +35,16 @@ fi
 
 log "=== preflight (edge $WHO)"
 python - "$GUARD" "$CLOUD4" "$CLOUD20" <<'PY' || { log "PREFLIGHT FAILED"; exit 1; }
-import socket, sys
-import pynvml, torch
+import socket, subprocess, sys
+import accelerate, pynvml, torch, transformers
+print("python", sys.version.split()[0], "| torch", torch.__version__, "| transformers", transformers.__version__,
+      "| accelerate", accelerate.__version__)
+for repo in ("../../dLLM-cache-official", "../../Fast-dLLM"):
+    print(repo, subprocess.run(["git", "-C", repo, "rev-parse", "--short", "HEAD"], capture_output=True,
+                               text=True).stdout.strip())
+from huggingface_hub import constants
+ref = __import__("pathlib").Path(constants.HF_HUB_CACHE, "models--Dream-org--Dream-v0-Instruct-7B", "refs", "main")
+print("Dream snapshot", ref.read_text().strip() if ref.is_file() else "?")
 pynvml.nvmlInit()
 h = pynvml.nvmlDeviceGetHandleByIndex(int((__import__("os").environ.get("CUDA_VISIBLE_DEVICES") or "0").split(",")[0]))
 print("edge GPU", torch.cuda.get_device_name(0), "| torch", torch.__version__,
