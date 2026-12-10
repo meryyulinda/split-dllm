@@ -150,9 +150,22 @@ class EdgeEnergy:
         with self._lock:
             return self._acc_j
 
-    def idle_w(self, seconds=10.0):
+    def power_w(self):
+        return self.nv.nvmlDeviceGetPowerUsage(self.h) / 1e3
+
+    def idle_w(self, seconds=20.0, settle_max_s=180.0):
+        """Idle power with the models loaded. A GPU keeps drawing more for a while after it
+        computed, so this first waits until the power reading has settled (spread under 1.5 W
+        over 10 s, at most settle_max_s), then averages the energy over `seconds`."""
         if not self.ok:
             return None
+        win, t_start = [], time.perf_counter()
+        while time.perf_counter() - t_start < settle_max_s:
+            win = (win + [self.power_w()])[-10:]
+            if len(win) == 10 and max(win) - min(win) < 1.5:
+                break
+            time.sleep(1.0)
+        self.settled_s = time.perf_counter() - t_start
         e0, t0 = self.read_j(), time.perf_counter()
         time.sleep(seconds)
         return (self.read_j() - e0) / (time.perf_counter() - t0)
@@ -244,7 +257,7 @@ def main(argv=None):
     ap.add_argument("--slowdown", type=float, default=1.0, help="1 = the real edge GPU")
     ap.add_argument("--max-new-tokens", type=int, default=256)
     ap.add_argument("--split", type=int, default=4)
-    ap.add_argument("--idle-seconds", type=float, default=10.0)
+    ap.add_argument("--idle-seconds", type=float, default=20.0)
     ap.add_argument("--guard", default=None,
                     help="lab GPU guard host:port (experiments/gpu_guard.py); none = unguarded")
     ap.add_argument("--smoke", action="store_true",
@@ -298,9 +311,6 @@ def main(argv=None):
     guard = GuardClient(a.guard, log=lambda m: print(m, flush=True)) if a.guard else None
     redone = 0
     energy = EdgeEnergy(0)
-    idle_w = energy.idle_w(a.idle_seconds) if energy.ok else None
-    if idle_w is not None:
-        print(f"edge GPU idle power {idle_w:.1f} W", flush=True)
 
     # warm-up over the direct tunnel (kernels, caches); not recorded
     edge.connect()
@@ -310,6 +320,10 @@ def main(argv=None):
                               temperature=0.1 if b == "dllm_cache" else 0.0, refresh=a.refresh))
     edge.close()
     print("warm-up done", flush=True)
+    # idle power after the warm-up, with the models loaded, as during the answers
+    idle_w = energy.idle_w(a.idle_seconds) if energy.ok else None
+    if idle_w is not None:
+        print(f"edge GPU idle power {idle_w:.1f} W (settled after {energy.settled_s:.0f} s)", flush=True)
 
     def request(backend, case, policy):
         kw = dict(POLICIES[policy])
@@ -378,6 +392,7 @@ def main(argv=None):
                     "ctl_compute_ms": ctl.get("compute_ms"),
                     "edge_energy_j": ej,
                     "edge_energy_above_idle_j": (ej - idle_w * wall) if (ej is not None and idle_w) else None,
+                    "edge_idle_w": idle_w,
                     "text": res["text"], "extracted": score.get("extracted"), "ok": bool(score["ok"]),
                     "same_as_bf16": (res["text"] == ref_text) if ref_text is not None else None,
                     "started": started, "finished": time.strftime("%F %T"), "split": a.split,

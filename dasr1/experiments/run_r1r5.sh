@@ -95,6 +95,11 @@ if "r1" in parts:
     want[f"r1_{who}_k20_dllm{sfx}"] = n
 if "r5" in parts:
     want[f"r5_{who}{sfx}"] = len(r5_traces) * n * (6 + 5)
+import pynvml
+pynvml.nvmlInit()
+import os
+gpu = int(os.environ.get("CUDA_VISIBLE_DEVICES", "0").split(",")[0] or 0)     # PCI order, as nvidia-smi
+limit_w = pynvml.nvmlDeviceGetEnforcedPowerLimit(pynvml.nvmlDeviceGetHandleByIndex(gpu)) / 1e3
 bad = 0
 for tag, rows in want.items():
     f = Path("outputs") / f"exp26_traces_{tag}" / "runs.csv"
@@ -107,13 +112,21 @@ for tag, rows in want.items():
     for c in ("edge_s", "edge_energy_j", "latency_s", "steps", "up_mb", "rtt_ms"):
         if c not in r or r[c].isna().any():
             problems.append(f"{c} missing")
+    if "edge_energy_j" in r and "wall_s" in r:
+        w = r["edge_energy_j"] / r["wall_s"]
+        if (w > limit_w * 1.05).any() or (w < 3).any():
+            problems.append(f"edge power {w.min():.0f}-{w.max():.0f} W outside 3-{limit_w:.0f} W")
+    if "edge_energy_above_idle_j" not in r or r["edge_energy_above_idle_j"].isna().any() \
+            or (r["edge_energy_above_idle_j"] < 0).any():
+        problems.append("energy above idle missing or negative (idle power measured wrong)")
     if "guarded" not in r or not r["guarded"].astype(str).str.lower().eq("true").all():
         problems.append("not every answer guarded")
     bf = r[r["policy"] == "bf16"]
     per_step = (bf.groupby("backend")["edge_s"].sum() / bf.groupby("backend")["steps"].sum() * 1e3).round(2)
     bad += bool(problems)
     print(f"{'OK  ' if not problems else 'FAIL'} {tag}: {len(r)} answers, accuracy {r['ok'].mean():.2f}, "
-          f"edge ms/step (bf16) {per_step.to_dict()}, energy J/answer {r['edge_energy_j'].mean():.0f}"
+          f"edge ms/step (bf16) {per_step.to_dict()}, energy J/answer {r['edge_energy_j'].mean():.0f} "
+          f"(above idle {r['edge_energy_above_idle_j'].mean():.0f}, idle {r['edge_idle_w'].iloc[0] if 'edge_idle_w' in r else float('nan'):.1f} W)"
           + (f" | {'; '.join(problems)}" if problems else ""))
 sys.exit(1 if bad else 0)
 PY
