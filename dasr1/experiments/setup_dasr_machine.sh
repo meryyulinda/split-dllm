@@ -1,15 +1,20 @@
 #!/usr/bin/env bash
-# One-time setup of the rented edge for R1 / R5 (one RTX 3060 12 GB, vast.ai, PyTorch 2.5
-# template, Python <= 3.12). Same library versions as the lab (torch 2.5.1, transformers 4.46.2).
-# Run in the home directory of the rented machine:
-#   curl -O https://raw.githubusercontent.com/meryyulinda/split-dllm/main/dasr1/experiments/setup_r1r5_edge.sh
-#   bash setup_r1r5_edge.sh 2>&1 | tee setup.log
-# Disk: about 40 GB (code, environment, the Dream checkpoint).
-# Everything as on the lab server (December 2026): Python 3.10, torch 2.5.1+cu124, transformers
-# 4.46.2, accelerate 1.15.0, dLLM-Cache 17235bf, Fast-dLLM a9b81e4, Dream snapshot 05334cb,
-# loaded offline afterwards so nothing updates itself. The runs then start with:
-#   source ~/dasr_env.sh
+# One-time setup of a rented machine for the December 2026 runs (RUNS_DEC12.md), identical on
+# both machines and to the lab: Python 3.10, torch 2.5.1+cu124, transformers 4.46.2,
+# accelerate 1.15.0, dLLM-Cache 17235bf, Fast-dLLM a9b81e4, Dream snapshot 05334cb, loaded
+# offline afterwards so nothing updates itself.
+#   ROLE=edge   the RTX 3060 (12 GB): checks that every edge half of R1 / R5 fits
+#   ROLE=cloud  the RTX A6000 (48 GB): checks that the clouds, the reference edge, Exp22 and the
+#               L1 check can load
+# Run in the home directory of the rented machine (vast.ai, PyTorch template):
+#   curl -O https://raw.githubusercontent.com/meryyulinda/split-dllm/main/dasr1/experiments/setup_dasr_machine.sh
+#   ROLE=edge bash setup_dasr_machine.sh 2>&1 | tee setup.log        (or ROLE=cloud)
+# Disk: about 40 GB. Afterwards every run starts with:  source ~/dasr_env.sh
+# The machine's description (GPU, driver, power limit, clocks, CPU, memory, packages, commits)
+# goes to ~/work/split-dllm/dasr1/outputs/env_<ROLE>.txt.
 set -euo pipefail
+ROLE="${ROLE:?set ROLE=edge or ROLE=cloud}"
+case "$ROLE" in edge|cloud) ;; *) echo "ROLE must be edge or cloud"; exit 1;; esac
 DLLM_CACHE_COMMIT=17235bffc8c5b587a2dc6f7dc76fcd01eab76e3a
 FASTDLLM_COMMIT=a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b
 DREAM_REVISION=05334cb9faaf763692dcf9d8737c642be2b2a6ae
@@ -63,8 +68,14 @@ h = pynvml.nvmlDeviceGetHandleByIndex(0)
 print("versions ok:", torch.__version__, transformers.__version__, "|", torch.cuda.get_device_name(0),
       "| energy counter", pynvml.nvmlDeviceGetTotalEnergyConsumption(h) / 1e3, "J")
 PY
-# load every edge half the runs need, one at a time (downloads their shards; checks the 12 GB)
-for spec in "4 fastdllm,dllm_cache" "20 fastdllm" "20 dllm_cache"; do
+if [ "$ROLE" = "edge" ]; then
+  # load every edge half the runs need, one at a time (checks the 12 GB)
+  specs=("4 fastdllm,dllm_cache" "20 fastdllm" "20 dllm_cache")
+else
+  # the reference edge runs next to the two clouds on the same A6000
+  specs=("4 fastdllm,dllm_cache" "20 fastdllm,dllm_cache")
+fi
+for spec in "${specs[@]}"; do
   set -- $spec
   PYTHONPATH=.. python - "$1" "$2" <<'PY'
 import sys, torch
@@ -76,8 +87,13 @@ print(f"split {split} {backends}: {torch.cuda.max_memory_allocated(0) / 2**30:.1
       f"{torch.cuda.get_device_name(0)} ({torch.cuda.get_device_properties(0).total_memory / 2**30:.1f} GiB)")
 PY
 done
+if [ "$ROLE" = "cloud" ]; then
+  python -c "import sys; sys.path.insert(0, 'experiments'); import exp22_cloud, exp22_edge, exp26_controller_traces, r1_factor; import src.net_relay; print('cloud-side programs import')"
+fi
 python -c "import sys; sys.path.insert(0, 'experiments'); from exp10d_gsm8k_refresh import load_cases; print(len(load_cases(n=10, start=0)), 'GSM8K questions ready')"
 nvidia-smi --query-gpu=name,memory.total,power.limit,driver_version --format=csv,noheader
 df -h ~ | tail -1
 git -C ~/work/dLLM-cache-official rev-parse --short HEAD; git -C ~/work/Fast-dLLM rev-parse --short HEAD
-echo "setup done: source ~/dasr_env.sh; cd ~/work/split-dllm/dasr1"
+bash experiments/describe_machine.sh "$ROLE" > "outputs/env_${ROLE}.txt" 2>&1
+echo "machine description: outputs/env_${ROLE}.txt"
+echo "setup done ($ROLE): source ~/dasr_env.sh; cd ~/work/split-dllm/dasr1"

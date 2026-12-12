@@ -18,6 +18,7 @@ Configurations (paper names in brackets):
     dllm_cache        [DASR + dLLM-Cache (bf16)] = the cache itself (bf16 rows are exact)
     dllm_cache_int8   [DASR + dLLM-Cache (INT8)]
     adaptive          [DASR + dLLM-Cache, adaptive refresh (bf16)]
+    dllm_cache_demo   [DASR + dLLM-Cache (bf16)] with dLLM-Cache's demonstration schedule (Kp=100, Kr=7)
   fastdllm    (greedy, blocks of 32; seeds do not matter)
     one_token_per_step   [no cache, one token per step, reference]
     fastdllm             [DASR + Fast-dLLM (bf16)], gamma 0.9
@@ -89,6 +90,8 @@ CONFIGS = {
                                 rows="cache_aware", encoding="int8_delta"),
         "adaptive": dict(paper="DASR + dLLM-Cache, adaptive refresh (bf16)", policy=ADAPTIVE,
                          rows="cache_aware", encoding="bf16"),
+        "dllm_cache_demo": dict(paper="DASR + dLLM-Cache (bf16), demonstration schedule Kp=100, Kr=7",
+                                policy=("fixed", 100, 7, 0.25), rows="cache_aware", encoding="bf16"),
     },
     "fastdllm": {
         "one_token_per_step": dict(paper="No cache, one token per step (reference)",

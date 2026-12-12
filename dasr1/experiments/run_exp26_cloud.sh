@@ -7,6 +7,7 @@
 #   GPU=2 ...                the GPU to use (default 1)
 #   SPLIT=20 PORT=7002 ...   split layer and port (default 4 and 7000)
 #   SKIP_IDLE_CHECK=1 ...    start at once
+#   KEEP=1 ...               restart the server whenever it exits or is killed (15 s later)
 # then, once it prints "listening", open the tunnel (port/address from Vast's Connect button):
 #   nohup ssh -i ~/.ssh/id_ed25519_meryvast -p <PORT> root@<ADDRESS> -N -o ServerAliveInterval=30 \
 #     -o ExitOnForwardFailure=yes -R 7000:127.0.0.1:7000 > exp26_tunnel.log 2>&1 &
@@ -35,4 +36,10 @@ nvidia-smi pmon -i "$GPU" -s um -d 5 -o T > "gpu_pmon_exp26_k${SPLIT}.log" 2>&1 
 PMON=$!
 trap 'kill $PMON 2>/dev/null' EXIT
 echo "$(date '+%F %T') starting the DASR cloud server on GPU $GPU (split $SPLIT, port $PORT, 127.0.0.1 only)"
-CUDA_VISIBLE_DEVICES=$GPU PYTHONPATH=..${PYTHONPATH:+:$PYTHONPATH} python -m dasr_framework.cloud --split "$SPLIT" --port "$PORT"
+while true; do
+  CUDA_VISIBLE_DEVICES=$GPU PYTHONPATH=..${PYTHONPATH:+:$PYTHONPATH} python -m dasr_framework.cloud --split "$SPLIT" --port "$PORT"
+  code=$?
+  [ "${KEEP:-0}" = "1" ] || exit $code
+  echo "$(date '+%F %T') cloud server exited (code $code); restarting in 15 s"
+  sleep 15
+done

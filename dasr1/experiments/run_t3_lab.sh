@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# T3 (December 2026, R1R5_NOTES.md): the Fast-dLLM half of Table 3, decoding threshold gamma on
+# T3 (December 2026, RUNS_DEC12.md): the Fast-dLLM half of Table 3, decoding threshold gamma on
 # the first 100 GSM8K problems, accuracy only (one GPU, timing not measured, so the GPU may be
 # shared, but NOT one of the timing runs' GPUs 1 and 2, whose guard would pause them).
 #   Dream: one token per step (reference, again) and gamma = 0.8; gamma 0.9, INT8 and 0.7 are

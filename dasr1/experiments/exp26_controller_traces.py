@@ -43,7 +43,7 @@ idle power measured at the start.
 Output: outputs/exp26_traces_<tag>[_smoke]/ runs.csv, summary.csv, metadata.json, traces/,
 relay logs. Re-running the same command resumes (finished answers are kept).
 
-Also used for R1 / R5 (December 2026, see R1R5_NOTES.md):
+Also used for R1 / R5 (December 2026, see RUNS_DEC12.md):
   trace "direct"  no relay, the plain path to the cloud (edge-time measurements of R1)
   --guard ADDR    the lab's GPU guard (experiments/gpu_guard.py): every answer waits while
                   another job computes on the lab GPUs and is run again if one did during it
