@@ -1,33 +1,27 @@
 #!/usr/bin/env bash
 # The cloud machine's (RTX A6000) part of the December 2026 runs (RUNS_DEC12.md), from dasr1/.
+# Emulated edges keep the paper's convention s = 3 (edge 3x slower than an A6000).
 #
-#   SMOKE=1 bash experiments/run_cloud_queue.sh > cloud_smoke.log 2>&1     (~30 min, at the start)
-#     a quick run of everything below on 1-2 questions, so that a problem shows up before the
-#     night; it stops and restarts the two clouds the 3060 uses.
+#   bash experiments/run_cloud_queue.sh start-clouds        the two clouds the 3060 uses
 #   nohup bash experiments/run_cloud_queue.sh > cloud_queue.log 2>&1 &
 #     waits until the lab watcher has copied the 3060's results here and created ~/work/EDGE_DONE
-#     (the 3060 must not load this GPU while the reference measures), then:
-#       1. reference edge: R1 with the A6000 as the edge (run_r1r5.sh WHO=a6000_ref), next to
-#          the two clouds on this GPU; the cloud waits while the edge computes, so the edge's
-#          own time (CUDA events) is not affected. Its energy includes the idle clouds and is
-#          not used.
-#       2. r1_factor.py: edge factor per backend and split, measured link -> outputs/r2_settings.env
-#       3. stops the two clouds (Exp22 starts its own)
-#       4. R2: Exp22, one cloud GPU serving several users, Fast-dLLM, with the measured factor:
-#          cloud-only, split 4 and split 20; standard link (100 Mbit/s, 20 ms) and the measured
-#          link; 1, 2, 4, 8, 12, 16 users; the edge records on this GPU, then replays
-#       5. checks that every result is complete, then prints "A6000 QUEUE FINISHED"
-#          (or "A6000 QUEUE STOPPED WITH PROBLEMS"); the watcher destroys the machine only after
-#          the first and after verifying its own copy.
-# Every step's output stays in outputs/; outputs/gpu_monitor_a6000*.csv samples the GPU every 5 s.
+#     (nothing else may load this GPU while the 3060 is timed), then, on this GPU alone:
+#       1. stops the two clouds of the 3060 runs
+#       2. Exp22 with dLLM-Cache, quick check first (cloud-only and split 4, 1-2 users,
+#          2 questions): one cache state per user (exp22_cloud.py, CacheMux) is new code
+#       3. Exp22 with Fast-dLLM (Fig. 3): cloud-only, split 4, split 20; standard link
+#          (100 Mbit/s, 20 ms); 1, 2, 4, 8, 12, 16 users; s = 3
+#       4. Exp22 with dLLM-Cache, if step 2 passed: cloud-only, split 4, split 20; standard
+#          link; 1, 4, 8, 16 users; s = 3; greedy decoding
+#       5. checks every result, then prints "A6000 QUEUE FINISHED" (or "A6000 QUEUE STOPPED
+#          WITH PROBLEMS": the watcher then keeps the machine)
+# Output: outputs/exp22_multiuser_a6000_{dllm_smoke,fast,dllm}/; outputs/gpu_monitor_a6000_queue.csv
 set -uo pipefail
 cd "$(dirname "$0")/.."
 export PYTHONPATH="..${PYTHONPATH:+:$PYTHONPATH}"
 export CUDA_DEVICE_ORDER=PCI_BUS_ID
 export HF_HUB_OFFLINE=1
 export CUDA_VISIBLE_DEVICES=0
-SMOKE="${SMOKE:-0}"
-SFX=""; [ "$SMOKE" = "1" ] && SFX="_smoke"
 DONE_FLAG="$HOME/work/EDGE_DONE"
 log() { echo "$(date '+%F %T') $*"; }
 problems=0
@@ -53,73 +47,52 @@ stop_clouds() {
 }
 [ "${1:-}" = "start-clouds" ] && { start_clouds; exit $?; }
 
-bash experiments/gpu_monitor.sh "outputs/gpu_monitor_a6000_queue${SFX}.csv" &
-MON=$!
-trap 'kill $MON 2>/dev/null' EXIT
-
-if [ "$SMOKE" != "1" ]; then
-  log "waiting for $DONE_FLAG (the 3060's results copied here by the lab watcher)"
-  until [ -f "$DONE_FLAG" ]; do sleep 60; done
-  log "3060 finished; starting"
-fi
-
-# 1. reference edge (R1 on the A6000)
-start_clouds
-WHO=a6000_ref PARTS=r1 SMOKE=$SMOKE GUARD=none bash experiments/run_r1r5.sh || true
-python experiments/check_r1r5.py --who a6000_ref --parts r1 $([ "$SMOKE" = "1" ] && echo --smoke) \
-  || fail "reference R1 incomplete"
-
-# 2. factor and measured link
-if [ "$SMOKE" = "1" ]; then
-  printf 'SLOWDOWN_K4=3\nSLOWDOWN_K20=3\nLINK_MBPS=100\nLINK_RTT_MS=50\n' > outputs/r2_settings_smoke.env
-  SETTINGS=outputs/r2_settings_smoke.env
-else
-  python experiments/r1_factor.py --edge 3060 --ref a6000_ref || fail "r1_factor failed"
-  SETTINGS=outputs/r2_settings.env
-fi
-[ -f "$SETTINGS" ] && source "$SETTINGS"
-log "R2 settings: split4 ${SLOWDOWN_K4:-?}x, split20 ${SLOWDOWN_K20:-?}x, link ${LINK_MBPS:-?} Mbit/s ${LINK_RTT_MS:-?} ms"
-
-# 3-4. R2 (Exp22) on this GPU alone
-stop_clouds
-if [ -n "${SLOWDOWN_K4:-}" ] && [ -n "${LINK_MBPS:-}" ]; then
-  M=$(printf '%.0f' "$LINK_MBPS"); R=$(printf '%.0f' "$LINK_RTT_MS")
-  export GPU_C=0 GPU_E=0 SKIP_IDLE_CHECK=1 TAG=a6000_r1 LINKS="paper:100:20 measured:$M:$R"
-  if [ "$SMOKE" = "1" ]; then     # run_exp22.sh's own smoke: cloud-only and split 4, 1-2 users, 2 questions
-    SMOKE=1 SLOWDOWN="$SLOWDOWN_K4" bash experiments/run_exp22.sh
-  else
-    CONFIGS="cloud_only:0" SLOWDOWN=1 bash experiments/run_exp22.sh
-    CONFIGS="split4:4" SLOWDOWN="$SLOWDOWN_K4" bash experiments/run_exp22.sh
-    CONFIGS="split20:20" SLOWDOWN="$SLOWDOWN_K20" bash experiments/run_exp22.sh
-  fi
-  python - "$SMOKE" <<'PY' || fail "R2 incomplete"
+check_r2() {  # $1 = folder tag, $2 = users list, $3 = configs ; summary must cover all, answers non-empty
+  python - "$@" <<'PY'
 import sys
 from pathlib import Path
 import pandas as pd
-smoke = sys.argv[1] == "1"
-d = Path("outputs") / ("exp22_multiuser_a6000_r1_smoke" if smoke else "exp22_multiuser_a6000_r1")
-f = d / "summary.csv"
+tag, users, configs = sys.argv[1], [int(u) for u in sys.argv[2].split(",")], sys.argv[3].split()
+f = Path("outputs") / f"exp22_multiuser_{tag}" / "summary.csv"
 if not f.is_file():
-    sys.exit(f"R2: no {f}")
+    sys.exit(f"{tag}: no summary.csv")
 s = pd.read_csv(f)
-want = ({(c, "paper", u) for c in ("cloud_only", "split4") for u in (1, 2)} if smoke else
-        {(c, l, u) for c in ("cloud_only", "split4", "split20") for l in ("paper", "measured")
-         for u in (1, 2, 4, 8, 12, 16)})
+want = {(c, "paper", u) for c in configs for u in users}
 have = {(r.config, r.link, int(r.users)) for r in s.itertuples()}
 missing = sorted(want - have)
-print(f"R2: {len(have & want)} of {len(want)} (configuration, link, users) done"
-      + (f"; missing {missing[:6]}" if missing else ""))
+same = s["same_as_one_user"].dropna()
+print(f"{tag}: {len(want & have)} of {len(want)} (configuration, link, users) done; accuracy "
+      f"{s['acc'].min():.2f}-{s['acc'].max():.2f}; answers same as one user "
+      f"{same.mean() if len(same) else float('nan'):.2f}" + (f"; missing {missing[:6]}" if missing else ""))
 sys.exit(1 if missing else 0)
 PY
-else
-  fail "no R2 settings; R2 skipped"
+}
+
+bash experiments/gpu_monitor.sh "outputs/gpu_monitor_a6000_queue.csv" &
+MON=$!
+trap 'kill $MON 2>/dev/null' EXIT
+
+log "waiting for $DONE_FLAG (the 3060's results copied here by the lab watcher)"
+until [ -f "$DONE_FLAG" ]; do sleep 60; done
+log "3060 finished; starting"
+stop_clouds
+export GPU_C=0 GPU_E=0 SKIP_IDLE_CHECK=1 SLOWDOWN=3 LINKS="paper:100:20"
+
+log "=== dLLM-Cache multi-user, quick check"
+BACKEND=dllm_cache SMOKE=1 TAG=a6000_dllm bash experiments/run_exp22.sh
+if check_r2 a6000_dllm_smoke 1,2 "cloud_only split4"; then dllm_ok=1; else dllm_ok=0; fail "dLLM-Cache multi-user check failed; its full run is skipped"; fi
+
+log "=== Fast-dLLM multi-user (Fig. 3)"
+BACKEND=fastdllm TAG=a6000_fast USERS=1,2,4,8,12,16 CONFIGS="cloud_only:0 split4:4 split20:20" \
+  bash experiments/run_exp22.sh
+check_r2 a6000_fast 1,2,4,8,12,16 "cloud_only split4 split20" || fail "Fast-dLLM multi-user incomplete"
+
+if [ "$dllm_ok" = 1 ]; then
+  log "=== dLLM-Cache multi-user (Fig. 3)"
+  BACKEND=dllm_cache TAG=a6000_dllm USERS=1,4,8,16 CONFIGS="cloud_only:0 split4:4 split20:20" \
+    bash experiments/run_exp22.sh
+  check_r2 a6000_dllm 1,4,8,16 "cloud_only split4 split20" || fail "dLLM-Cache multi-user incomplete"
 fi
 
-if [ "$SMOKE" = "1" ]; then
-  start_clouds        # back up for the 3060
-  log "CLOUD SMOKE DONE with $problems problem(s)"
-elif [ "$problems" = "0" ]; then
-  log "A6000 QUEUE FINISHED"
-else
-  log "A6000 QUEUE STOPPED WITH PROBLEMS ($problems); see above"
-fi
+if [ "$problems" = "0" ]; then log "A6000 QUEUE FINISHED"
+else log "A6000 QUEUE STOPPED WITH PROBLEMS ($problems); see above"; fi

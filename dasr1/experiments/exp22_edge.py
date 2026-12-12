@@ -52,11 +52,22 @@ import transformers  # noqa: E402
 
 from exp10_common import ROOT, cfg, describe  # noqa: E402
 from exp21_edge import session_cfg  # noqa: E402
-from src.remote_split import F_BYE, EdgeRunner, connect, load_edge_model, send_frame  # noqa: E402
+from src.remote_split import (F_BYE, EdgeRunner, connect, import_dllm_cache,  # noqa: E402
+                              load_edge_model, send_frame)
 
 MODEL_NAME = getattr(cfg, "MODEL_NAME", "Dream-org/Dream-v0-Instruct-7B")
 FAST_REPO = getattr(cfg, "FASTDLLM_REPO", "../../Fast-dLLM")
 KEYS = ["config", "link", "users"]
+BACKEND = "fastdllm"        # set by --backend
+
+
+def user_cfg(split, case_id):
+    """Session settings of one answer. dLLM-Cache: the official GSM8K schedule, but greedy
+    (temperature 0), so that a user's steps match its recording exactly when replayed."""
+    c = session_cfg(BACKEND, split, "bf16", case_id)
+    if BACKEND == "dllm_cache":
+        c["temperature"] = 0.0
+    return c
 
 
 def parse_links(text):
@@ -77,7 +88,7 @@ def record_pass(runner, link, prompts, split, k_cfg, mask_id):
     rec = {}
     try:
         for qi, (case, ids) in enumerate(prompts):
-            c = session_cfg("fastdllm", split, "bf16", case["case_id"])
+            c = user_cfg(split, case["case_id"])
             c.update(user=0, users=0, link=link["name"], config=k_cfg)
             rec[qi] = []
             runner.session(sock, c, ids, mask_id, record=rec[qi])
@@ -107,7 +118,7 @@ def run_users(runner, link, n_users, q, prompts, pool, split, k_cfg, mask_id, re
                 for j in range(q):
                     qi = (off + j) % pool
                     case, ids = prompts[qi]
-                    c = session_cfg("fastdllm", split, "bf16", case["case_id"])
+                    c = user_cfg(split, case["case_id"])
                     c.update(user=u, users=n_users, link=link["name"], config=k_cfg)
                     t0 = time.time()
                     answer, info = runner.session(sock, c, ids, mask_id,
@@ -185,11 +196,14 @@ def main():
     ap.add_argument("--tag", default="lab")
     ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--edge", choices=["replay", "compute"], default="replay")
+    ap.add_argument("--backend", choices=["fastdllm", "dllm_cache"], default="fastdllm")
     ap.add_argument("--guard", default=None,
                     help="lab GPU guard host:port (experiments/gpu_guard.py): every timed block "
                          "and the recording pass wait while another job computes, and are run "
                          "again if one did during them")
     a = ap.parse_args()
+    global BACKEND
+    BACKEND = a.backend
     from gpu_guard import GuardClient, guarded
     guard = GuardClient(a.guard, log=lambda m: print(m, flush=True)) if a.guard else None
     if a.split == 0:
@@ -205,16 +219,20 @@ def main():
     cases = load_cases(n=a.pool, start=0)
     prompts = [(c, prepare_input(tok, c["prompt"], "cpu")[0][0].tolist()) for c in cases]
     dev = torch.device(a.device)
-    models = {}
-    if a.split > 0:
+    models, api = {}, None
+    if a.split > 0 and BACKEND == "fastdllm":
         repo = Path(FAST_REPO)
         models["fastdllm"] = load_edge_model("fastdllm", MODEL_NAME, a.split, dev,
                                              repo if repo.is_absolute() else (ROOT / repo))
-    runner = EdgeRunner(models, dev, slowdown=a.slowdown if a.split > 0 else 1.0)
+    elif a.split > 0:
+        crepo = Path(getattr(cfg, "EXP9A_OFFICIAL_CACHE_REPO", "../../dLLM-cache-official"))
+        api = import_dllm_cache(crepo if crepo.is_absolute() else (ROOT / crepo))
+        models["dllm_cache"] = load_edge_model("dllm_cache", MODEL_NAME, a.split, dev)
+    runner = EdgeRunner(models, dev, api=api, slowdown=a.slowdown if a.split > 0 else 1.0)
     links = parse_links(a.links)
     users = [int(u) for u in a.users.split(",")]
     old = pd.read_csv(runs_path) if runs_path.is_file() else pd.DataFrame()
-    print(f"Exp22 edge | {torch.cuda.get_device_name(dev)} | {a.config} (split {a.split}) | "
+    print(f"Exp22 edge | {BACKEND} | {torch.cuda.get_device_name(dev)} | {a.config} (split {a.split}) | "
           f"links {[l['name'] for l in links]} | users {users} | slowdown {a.slowdown:g} | "
           f"edge {a.edge}", flush=True)
     replays = None
@@ -244,7 +262,7 @@ def main():
             for r in rows:
                 case = prompts[r["question"]][0]
                 text = describe(tok, r.pop("answer_ids"))["text"]
-                r.update({"config": a.config, "split": a.split, "link": link["name"],
+                r.update({"config": a.config, "split": a.split, "link": link["name"], "backend": BACKEND,
                           "mbps": link["mbps"], "rtt_ms": link["rtt_ms"], "users": n,
                           "slowdown": runner.slow, "edge_mode": a.edge,
                           "latency_s": r["edge_wall_s"],
@@ -266,7 +284,11 @@ def main():
     summary.to_csv(out_dir / "summary.csv", index=False)
     meta_path = out_dir / "metadata.json"
     meta = json.loads(meta_path.read_text()) if meta_path.is_file() else {}
-    meta.update({"experiment": "Exp22 several users on one cloud GPU (Fast-dLLM, bf16)",
+    meta.update({"experiment": f"Exp22 several users on one cloud GPU ({BACKEND}, bf16)",
+                 "backend": BACKEND,
+                 "decoding": ("Fast-dLLM DualCache, threshold 0.9 (greedy)" if BACKEND == "fastdllm" else
+                              "dLLM-Cache official GSM8K schedule (Kp=25, Kr=2), entropy, greedy "
+                              "(temperature 0) so replays match; one cache state per user (CacheMux)"),
                  "tag": a.tag, "pool": a.pool, "min_q": a.min_q, "model": MODEL_NAME,
                  "torch": torch.__version__, "transformers": transformers.__version__,
                  "python": platform.python_version(), "host": platform.node()})

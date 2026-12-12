@@ -11,8 +11,8 @@
 #     results to the cloud machine, creates ~/work/EDGE_DONE there (which starts the cloud's
 #     queue), checks that the flag exists, and destroys the 3060;
 #   * CLOUD (A6000) finished = its queue log says "A6000 QUEUE FINISHED" AND the copy here
-#     passes the checks (reference R1 complete, R2 complete, r2_settings.env present). Then it
-#     destroys the A6000 and stops;
+#     passes the checks (multi-user runs of both backends complete). Then it destroys the
+#     A6000 and stops;
 #   * a machine whose run stopped with problems, or on which no job is running any more, is
 #     KEPT (logged as STALLED / STOPPED) so the run can be continued; the credit rules still apply.
 #
@@ -42,7 +42,7 @@ sshx() {  # $1 = edge|cloud, rest = remote command
 
 EDGE_RESULTS='outputs/exp26_traces_r1_3060* outputs/exp26_traces_r5_3060* outputs/link_probe_3060*.csv outputs/gpu_monitor_3060*.csv outputs/env_3060*.txt outputs/env_edge.txt outputs/edge_power_limit_3060.txt'
 EDGE_LOGS='r1r5_*.log tunnel.log ../../setup.log'
-CLOUD_RESULTS='outputs/exp26_traces_r1_a6000_ref* outputs/exp22_multiuser_a6000_r1* outputs/r1_factor.csv outputs/r2_settings*.env outputs/gpu_monitor_a6000*.csv outputs/env_a6000_ref*.txt outputs/env_cloud.txt outputs/edge_power_limit_a6000_ref.txt outputs/dasr_cloud_logs outputs/exp22_cloud_logs'
+CLOUD_RESULTS='outputs/exp26_traces_r1_a6000_ref* outputs/exp22_multiuser_a6000_* outputs/gpu_monitor_a6000*.csv outputs/env_a6000_ref*.txt outputs/env_cloud.txt outputs/edge_power_limit_a6000_ref.txt outputs/dasr_cloud_logs outputs/exp22_cloud_logs'
 CLOUD_LOGS='cloud_queue.log cloud_smoke.log cloud_k4.log cloud_k20.log exp22_cloud_*.log exp22_relay_*.log gpu_pmon_exp22_*.log gpu_pmon_exp26_*.log ../../setup.log'
 
 pull() {  # $1 = edge|cloud, $2 = results|logs, $3 = timeout s ; tar over ssh, only paths that exist
@@ -102,21 +102,21 @@ destroy() {  # $1 = id ; tries 3 times and checks that it is gone
 
 verify_edge() { "$PY" experiments/check_r1r5.py --who 3060 --root outputs; }
 verify_cloud() {
-  "$PY" experiments/check_r1r5.py --who a6000_ref --parts r1 --root outputs || return 1
-  [ -s outputs/r2_settings.env ] || { echo "no outputs/r2_settings.env"; return 1; }
   "$PY" - <<'PY'
 import sys
 from pathlib import Path
 import pandas as pd
-f = Path("outputs/exp22_multiuser_a6000_r1/summary.csv")
-if not f.is_file():
-    sys.exit("R2: no summary.csv")
-s = pd.read_csv(f)
-want = {(c, l, u) for c in ("cloud_only", "split4", "split20") for l in ("paper", "measured")
-        for u in (1, 2, 4, 8, 12, 16)}
-missing = sorted(want - {(r.config, r.link, int(r.users)) for r in s.itertuples()})
-print(f"R2 copy: {len(want) - len(missing)} of {len(want)} done" + (f"; missing {missing[:5]}" if missing else ""))
-sys.exit(1 if missing else 0)
+bad = 0
+for tag, users in (("a6000_fast", (1, 2, 4, 8, 12, 16)), ("a6000_dllm", (1, 4, 8, 16))):
+    f = Path(f"outputs/exp22_multiuser_{tag}/summary.csv")
+    if not f.is_file():
+        print(f"{tag}: no summary.csv"); bad += 1; continue
+    s = pd.read_csv(f)
+    want = {(c, "paper", u) for c in ("cloud_only", "split4", "split20") for u in users}
+    missing = sorted(want - {(r.config, r.link, int(r.users)) for r in s.itertuples()})
+    print(f"{tag} copy: {len(want) - len(missing)} of {len(want)} done" + (f"; missing {missing[:5]}" if missing else ""))
+    bad += bool(missing)
+sys.exit(1 if bad else 0)
 PY
 }
 

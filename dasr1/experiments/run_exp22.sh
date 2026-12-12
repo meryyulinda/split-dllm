@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Exp22: several users on one cloud GPU (Fast-dLLM backend, Dream, GSM8K, bf16 rows).
+# Exp22: several users on one cloud GPU (Dream, GSM8K, bf16 rows); BACKEND=fastdllm (default)
+# or BACKEND=dllm_cache (one cache state per user, greedy decoding; see exp22_cloud.py).
 # Runs in the background and waits until both GPUs are idle (checked every 5 min):
 #   nohup bash experiments/run_exp22.sh > exp22.log 2>&1 &
 #   GPU_C=1 GPU_E=2 ...     cloud GPU, edge GPU (default 1 and 2)
@@ -27,6 +28,7 @@ USERS="${USERS:-1,2,4,8,12,16}"
 POOL="${POOL:-16}"; MINQ="${MINQ:-6}"
 SLOWDOWN="${SLOWDOWN:-3}"                           # edge 3x slower than an A6000, as in the paper
 EDGE="${EDGE:-replay}"
+BACKEND="${BACKEND:-fastdllm}"
 WAIT_SECONDS="${WAIT_SECONDS:-300}"
 CLOUD_PORT=6200
 if [ "${SMOKE:-0}" = "1" ]; then
@@ -67,8 +69,10 @@ RELAYS=()
 for item in $CONFIGS; do
   name="${item%%:*}"; k="${item##*:}"
   log="exp22_cloud_${name}_${TAG}.log"
+  pkill -f "exp22_cloud.py --split [0-9]* --port $CLOUD_PORT" 2>/dev/null; sleep 2   # a leftover cloud of a stopped run
   echo "$(date '+%F %T') === $name (split $k): starting the cloud program on GPU $GPU_C"
-  CUDA_VISIBLE_DEVICES=$GPU_C python experiments/exp22_cloud.py --split "$k" --port $CLOUD_PORT > "$log" 2>&1 &
+  CUDA_VISIBLE_DEVICES=$GPU_C python experiments/exp22_cloud.py --split "$k" --port $CLOUD_PORT \
+    --backend "$BACKEND" > "$log" 2>&1 &
   CLOUD=$!
   ready=0
   for _ in $(seq 1 180); do       # up to 30 min to load
@@ -94,7 +98,7 @@ for item in $CONFIGS; do
   sleep 3
   CUDA_VISIBLE_DEVICES=$GPU_E python experiments/exp22_edge.py --config "$name" --split "$k" \
     --links "$spec" --users "$USERS" --pool "$POOL" --min-q "$MINQ" --slowdown "$SLOWDOWN" \
-    --tag "$TAG" --edge "$EDGE" ${GUARD:+--guard "$GUARD"} || echo "$(date '+%F %T') edge program for $name failed (re-run this script to resume)"
+    --tag "$TAG" --edge "$EDGE" --backend "$BACKEND" ${GUARD:+--guard "$GUARD"} || echo "$(date '+%F %T') edge program for $name failed (re-run this script to resume)"
   kill ${RELAYS[@]+"${RELAYS[@]}"} "$CLOUD" 2>/dev/null
   wait "$CLOUD" 2>/dev/null
   RELAYS=(); CLOUD=""
