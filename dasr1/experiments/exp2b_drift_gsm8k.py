@@ -16,7 +16,9 @@ Output: outputs/exp2b_drift_gsm8k<tag>/
                      committed by the step before that transition
   commits.csv        tokens committed per step and problem
   summary.csv        per layer: mean drift and mean active-row ratios over problems and transitions
-  metadata.json      settings, versions, GPU, answers
+  answers.csv        the generated answers
+  metadata.json      settings, versions, GPU
+A restarted run keeps the problems already finished.
 """
 import argparse
 import json
@@ -67,8 +69,16 @@ def main():
     mask_id = int(tok.mask_token_id)
     cases = load_cases(n=a.n, start=0)
     records, commits, answers = [], [], []
+    if (out / "answers.csv").is_file():          # resume after a stop
+        answers = pd.read_csv(out / "answers.csv").to_dict("records")
+        done = {a_["case_id"] for a_ in answers}
+        records = [r for r in pd.read_csv(out / "hidden_drift.csv").to_dict("records") if r["case_id"] in done]
+        commits = [r for r in pd.read_csv(out / "commits.csv").to_dict("records") if r["case_id"] in done]
+        print(f"resume: {len(done)} problems kept", flush=True)
     t_start = time.time()
     for case in cases:
+        if any(a_["case_id"] == case["case_id"] for a_ in answers):
+            continue
         set_seed(a.seed)
         inputs = prepare_prompt(tok, case["prompt"])
         n_prompt = inputs["input_ids"].shape[1]
@@ -102,6 +112,7 @@ def main():
               flush=True)
         pd.DataFrame(records).to_csv(out / "hidden_drift.csv", index=False)
         pd.DataFrame(commits).to_csv(out / "commits.csv", index=False)
+        pd.DataFrame(answers).to_csv(out / "answers.csv", index=False)
 
     df = pd.DataFrame(records)
     act = [c for c in df.columns if c.startswith("active_ratio_")]
@@ -116,7 +127,7 @@ def main():
         "seed": a.seed, "layers": SELECTED_LAYERS, "drift_eps": DRIFT_EPSILON,
         "gpu": torch.cuda.get_device_name(0), "torch": torch.__version__,
         "transformers": transformers.__version__, "python": platform.python_version(),
-        "seconds": round(time.time() - t_start, 1), "answers": answers,
+        "seconds_this_run": round(time.time() - t_start, 1),
     }, indent=2))
     pd.set_option("display.width", 200)
     print("\nper layer (means over problems and transitions):")

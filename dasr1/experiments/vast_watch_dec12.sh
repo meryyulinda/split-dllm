@@ -181,6 +181,29 @@ edge_alive=1; cloud_alive=1
 [ "$cloud_alive" = 0 ] || sshx cloud true || { log "cannot ssh to the A6000; stopping (nothing destroyed)"; exit 1; }
 log "watching 3060 $EDGE_ID ($est) and A6000 $CLOUD_ID ($cst) | credit \$$credit | together \$$price/h"
 log "check: the credit above must equal the balance in the Vast console"
+# keep a record of both machines (Vast forgets a destroyed instance): the full record, with
+# addresses, in vast_logs/ (not committed); a record without addresses in outputs/
+mkdir -p vast_logs
+"$VASTAI" show instances --raw > "vast_logs/instances_$(date +%Y%m%d_%H%M).json" 2>/dev/null
+"$VASTAI" show instances --raw 2>/dev/null | python3 -c '
+import csv, json, sys, time
+d = json.load(sys.stdin); d = d.get("instances", d) if isinstance(d, dict) else d
+role = {sys.argv[1]: "edge_3060", sys.argv[2]: "cloud_a6000"}
+keys = ["instance_id", "role", "machine_id", "host_id", "gpu_name", "num_gpus", "gpu_ram", "cpu_name",
+        "cpu_cores_effective", "cpu_ram", "disk_space", "geolocation", "dph_total", "inet_up", "inet_down",
+        "inet_up_cost", "inet_down_cost", "driver_version", "cuda_max_good", "image_uuid", "start_date", "recorded"]
+f = "outputs/rented_machines_dec12.csv"
+import os; new = not os.path.isfile(f)
+with open(f, "a", newline="") as fh:
+    w = csv.DictWriter(fh, fieldnames=keys)
+    if new: w.writeheader()
+    for i in d:
+        if str(i.get("id")) in role:
+            row = {k: i.get(k) for k in keys}
+            row.update(instance_id=i.get("id"), role=role[str(i.get("id"))], recorded=time.strftime("%F %T"))
+            w.writerow(row)
+            print("%s: instance %s, machine %s, host %s, %s, %s, $%s/h" % (row["role"], row["instance_id"], row["machine_id"], row["host_id"], row["gpu_name"], row["geolocation"], row["dph_total"]))
+' "$EDGE_ID" "$CLOUD_ID" | while read -r line; do log "$line"; done
 log "destroy below \$$MIN_CREDIT or ${RESERVE_H} h of credit; copy every ${SYNC_MIN} min (${FAST_SYNC_MIN} min when low); max ${MAX_HOURS} h"
 edge_hold=0; cloud_hold=0
 start=$(date +%s); last_sync=0; last_stall_note=0; noted_edge_stop=0; noted_cloud_stop=0

@@ -8,7 +8,7 @@ Labels: **[LAB]** lab server, **[A6000]** rented cloud machine,
 |---|---|---|---|
 | T3b | HumanEval: Fast-dLLM gamma 0.8, dLLM-Cache demo schedule (Kp=100, Kr=7) | lab, any GPU with 17 GB free | ~2 h |
 | Drift | Dream layer-by-layer drift, 5 GSM8K problems, 256 steps | lab (same script) | ~20 min |
-| L1 | released runtime = prototype, 10 GSM8K problems | lab, a GPU with 28 GB free | ~40 min |
+| L1 | released runtime = prototype, 10 GSM8K problems | lab (same script, L1=1), 28 GB free | ~40 min |
 | R1 | edge timing, 10 GSM8K, bf16, both backends, split 4 and 20 | 3060 -> A6000 | ~1 h |
 | R5 | Table 5: controller on Step / Wi-Fi / T-Mobile, both backends, 10 problems | 3060 -> A6000 | ~8 h |
 | Ref | R1 with the A6000 as the edge (for the factor) | A6000 alone, after the 3060 | ~1.2 h |
@@ -33,17 +33,15 @@ git commit -m "First 3060 results archived" && git push
 ```
 
 ## Lab (any time, free)
+Answers only, so other jobs computing on the same GPU do not matter; each step waits until a GPU
+has enough free memory (17 GB, 28 GB for L1), retries after a crash or out-of-memory, and keeps
+finished problems. If the script itself is stopped, run the same command again.
 ```
-bash ~/gpu_status.sh 17
 cd /mnt/mydisk/mery-splitdllm/split-dllm/dasr1
-SMOKE=1 GPU=<g> bash experiments/run_lab_extras.sh > lab_extras_smoke.log 2>&1; tail -12 lab_extras_smoke.log
-GPU=<g> nohup bash experiments/run_lab_extras.sh > lab_extras.log 2>&1 &
+SMOKE=1 bash experiments/run_lab_extras.sh > lab_extras_smoke.log 2>&1; grep -E "^20|reference|L1" lab_extras_smoke.log | tail -15
+L1=1 nohup bash experiments/run_lab_extras.sh > lab_extras.log 2>&1 &
 ```
-L1 (needs about 28 GB on one GPU):
-```
-SKIP_IDLE_CHECK=1 GPU=<g> PORT=7100 N=10 TAG=n10 nohup bash experiments/run_dasr_smoke.sh > dasr_smoke_n10.log 2>&1 &
-cat outputs/dasr_smoke_n10/report.json
-```
+(`GPU=2` restricts it to one GPU; default is the GPU with the most free memory.)
 
 ## Rented machines
 1. Rent (PyTorch template, Python <= 3.12):
@@ -85,6 +83,10 @@ cat outputs/dasr_smoke_n10/report.json
      nohup bash experiments/vast_watch_dec12.sh > vast_watch_dec12.log 2>&1 &
    tail -5 vast_watch_dec12.log
    ```
+   The watcher also records both machines (instance, machine and host ID, GPU, location, price) in
+   `outputs/rented_machines_dec12.csv` (no addresses) and the full record in `vast_logs/`.
+   Anything stopped can be restarted with the same command: the 3060 run and the A6000 queue keep
+   finished answers, and a restarted watcher picks up whichever machines still exist.
 9. [LAB] afterwards: `git add outputs && git commit -m "Dec 2026 runs" && git push` (not vast_logs/).
 
 Progress: [3060] `tail -2 r1r5_edge.log`; [A6000] `tail -3 cloud_queue.log`; [LAB] `tail -3 vast_watch_dec12.log`.
