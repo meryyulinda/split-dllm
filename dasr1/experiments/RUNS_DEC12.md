@@ -1,4 +1,7 @@
-# December 2026 runs: one real deployment, measured edge factor, Table 5, Fig. 3
+# December 2026 runs: one real deployment, Table 5, Fig. 3
+
+Decision after the runs: every emulated latency keeps the edge slowdown s = 3, so the Ref run
+and the measured factor were dropped. Fig. 3 (R2) uses s = 3 and the standard link.
 
 Labels: **[LAB]** lab server, **[A6000]** rented cloud machine,
 **[3060]** rented edge. ssh lines stand alone. Placeholders: `<A_ADDR> <A_PORT>` = the A6000's
@@ -11,8 +14,7 @@ Labels: **[LAB]** lab server, **[A6000]** rented cloud machine,
 | L1 | released runtime = prototype, 10 GSM8K problems | lab (same script, L1=1), 28 GB free | ~40 min |
 | R1 | edge timing, 10 GSM8K, bf16, both backends, split 4 and 20 | 3060 -> A6000 | ~1 h |
 | R5 | Table 5: controller on Step / Wi-Fi / T-Mobile, both backends, 10 problems | 3060 -> A6000 | ~8 h |
-| Ref | R1 with the A6000 as the edge (for the factor) | A6000 alone, after the 3060 | ~1.2 h |
-| R2 | Fig. 3: Exp22 Fast-dLLM with the measured factor and link | A6000 alone | ~2 h |
+| R2 | Fig. 3: Exp22, Fast-dLLM and dLLM-Cache, s = 3, standard link (100 Mbit/s, 20 ms) | A6000 alone, after the 3060 | ~4 h |
 
 Lab runs need no quiet GPU (accuracy and answers only). Everything timed runs on the rented
 machines, which nobody else uses.
@@ -21,8 +23,7 @@ What is recorded besides the answers: edge/cloud/network time per answer, steps,
 step, round trip, edge energy (NVML counter) and energy above idle, idle power; per machine
 `outputs/env_*.txt` (GPU, driver, power limit, clocks, CPU, packages, commits),
 `outputs/gpu_monitor_*.csv` (power, clocks, temperature, use every 5 s),
-`outputs/link_probe_3060.csv` (round trip, uplink, downlink before R1, after R1, after R5),
-`outputs/r1_factor.csv` and `outputs/r2_settings.env` (factors and measured link).
+`outputs/link_probe_3060.csv` (round trip, uplink, downlink before R1, after R1, after R5).
 
 ## Before anything: keep the first 3060's results apart [LAB]
 The new 3060 writes folders with the same names; the old ones go to outputs/first_3060/:
@@ -47,7 +48,7 @@ L1=1 nohup bash experiments/run_lab_extras.sh > lab_extras.log 2>&1 &
 1. Rent (PyTorch template, Python <= 3.12):
    - A6000 48 GB, >= 50 GB disk, **direct ssh port** (open ports), price <= about $0.55/h;
    - RTX 3060 12 GB, >= 40 GB disk, upload <= $10/TB, about $0.10/h;
-   - in different places (the link between them is the measured link of the paper).
+   - in different places, so that the link between them is a real Internet path (RQ2 of the paper).
 2. [LAB] two terminals, one per machine:
    `ssh -i ~/.ssh/id_ed25519_meryvast -p <A_PORT> root@<A_ADDR>`
    `ssh -i ~/.ssh/id_ed25519_meryvast -p <E_PORT> root@<E_ADDR>`
