@@ -1,0 +1,1864 @@
+nohup: ignoring input
+2026-12-12 19:43:33 no GPU (auto) has 17 GiB free; checking again in 5 min
+2026-12-12 19:48:33 no GPU (auto) has 17 GiB free; checking again in 5 min
+2026-12-12 19:53:33 no GPU (auto) has 17 GiB free; checking again in 5 min
+2026-12-12 19:58:33 no GPU (auto) has 17 GiB free; checking again in 5 min
+2026-12-12 20:03:33 no GPU (auto) has 17 GiB free; checking again in 5 min
+2026-12-12 20:08:33 no GPU (auto) has 17 GiB free; checking again in 5 min
+2026-12-12 20:13:33 no GPU (auto) has 17 GiB free; checking again in 5 min
+2026-12-12 20:18:33 no GPU (auto) has 17 GiB free; checking again in 5 min
+2026-12-12 20:23:33 no GPU (auto) has 17 GiB free; checking again in 5 min
+2026-12-12 20:28:33 no GPU (auto) has 17 GiB free; checking again in 5 min
+2026-12-12 20:33:34 === HumanEval, Fast-dLLM gamma 0.8 (attempt 1) on GPU 2: NVIDIA RTX A6000, 17671 MiB
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  7.60it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  7.00it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  7.52it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  8.06it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.78it/s]
+/mnt/mydisk/mery-splitdllm/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`. This was detected when initializing the generation config instance, which means the corresponding file may hold incorrect parameterization and should be fixed.
+  warnings.warn(
+/mnt/mydisk/mery-splitdllm/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+Exp20 | fastdllm | one GPU (cuda:0) | tasks ['humaneval'] | configs ['one_token_per_step', 'fastdllm_gamma0.8']
+
+=== humaneval, seed 42: 164 of 164 problems to run  (2026-12-12 20:33:44)
+  HumanEval_0    one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_1    one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_2    one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_3    one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_4    one_token_per_step=Y fastdllm_gamma0.8=-
+  HumanEval_5    one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_6    one_token_per_step=- fastdllm_gamma0.8=Y
+  HumanEval_7    one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_8    one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_9    one_token_per_step=- fastdllm_gamma0.8=Y
+  HumanEval_10   one_token_per_step=- fastdllm_gamma0.8=Y
+  HumanEval_11   one_token_per_step=- fastdllm_gamma0.8=Y
+  HumanEval_12   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_13   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_14   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_15   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_16   one_token_per_step=Y fastdllm_gamma0.8=-
+  HumanEval_17   one_token_per_step=- fastdllm_gamma0.8=Y
+  HumanEval_18   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_19   one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_20   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_21   one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_22   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_23   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_24   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_25   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_26   one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_27   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_28   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_29   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_30   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_31   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_32   one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_33   one_token_per_step=- fastdllm_gamma0.8=Y
+  HumanEval_34   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_35   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_36   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_37   one_token_per_step=- fastdllm_gamma0.8=Y
+  HumanEval_38   one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_39   one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_40   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_41   one_token_per_step=- fastdllm_gamma0.8=Y
+  HumanEval_42   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_43   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_44   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_45   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_46   one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_47   one_token_per_step=Y fastdllm_gamma0.8=-
+  HumanEval_48   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_49   one_token_per_step=Y fastdllm_gamma0.8=-
+  HumanEval_50   one_token_per_step=Y fastdllm_gamma0.8=-
+  HumanEval_51   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_52   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_53   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_54   one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_55   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_56   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_57   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_58   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_59   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_60   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_61   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_62   one_token_per_step=- fastdllm_gamma0.8=Y
+  HumanEval_63   one_token_per_step=Y fastdllm_gamma0.8=-
+  HumanEval_64   one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_65   one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_66   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_67   one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_68   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_69   one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_70   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_71   one_token_per_step=Y fastdllm_gamma0.8=-
+  HumanEval_72   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_73   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_74   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_75   one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_76   one_token_per_step=- fastdllm_gamma0.8=Y
+  HumanEval_77   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_78   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_79   one_token_per_step=- fastdllm_gamma0.8=Y
+  HumanEval_80   one_token_per_step=Y fastdllm_gamma0.8=-
+  HumanEval_81   one_token_per_step=Y fastdllm_gamma0.8=-
+  HumanEval_82   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_83   one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_84   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_85   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_86   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_87   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_88   one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_89   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_90   one_token_per_step=Y fastdllm_gamma0.8=-
+  HumanEval_91   one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_92   one_token_per_step=Y fastdllm_gamma0.8=-
+  HumanEval_93   one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_94   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_95   one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_96   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_97   one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_98   one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_99   one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_100  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_101  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_102  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_103  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_104  one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_105  one_token_per_step=Y fastdllm_gamma0.8=-
+  HumanEval_106  one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_107  one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_108  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_109  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_110  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_111  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_112  one_token_per_step=Y fastdllm_gamma0.8=-
+  HumanEval_113  one_token_per_step=Y fastdllm_gamma0.8=-
+  HumanEval_114  one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_115  one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_116  one_token_per_step=Y fastdllm_gamma0.8=-
+  HumanEval_117  one_token_per_step=- fastdllm_gamma0.8=Y
+  HumanEval_118  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_119  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_120  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_121  one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_122  one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_123  one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_124  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_125  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_126  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_127  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_128  one_token_per_step=- fastdllm_gamma0.8=Y
+  HumanEval_129  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_130  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_131  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_132  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_133  one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_134  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_135  one_token_per_step=Y fastdllm_gamma0.8=-
+  HumanEval_136  one_token_per_step=Y fastdllm_gamma0.8=-
+  HumanEval_137  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_138  one_token_per_step=- fastdllm_gamma0.8=Y
+  HumanEval_139  one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_140  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_141  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_142  one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_143  one_token_per_step=Y fastdllm_gamma0.8=-
+  HumanEval_144  one_token_per_step=Y fastdllm_gamma0.8=-
+  HumanEval_145  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_146  one_token_per_step=Y fastdllm_gamma0.8=-
+  HumanEval_147  one_token_per_step=Y fastdllm_gamma0.8=-
+  HumanEval_148  one_token_per_step=Y fastdllm_gamma0.8=-
+  HumanEval_149  one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_150  one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_151  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_152  one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_153  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_154  one_token_per_step=Y fastdllm_gamma0.8=-
+  HumanEval_155  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_156  one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_157  one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_158  one_token_per_step=Y fastdllm_gamma0.8=-
+  HumanEval_159  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_160  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_161  one_token_per_step=- fastdllm_gamma0.8=-
+  HumanEval_162  one_token_per_step=Y fastdllm_gamma0.8=Y
+  HumanEval_163  one_token_per_step=- fastdllm_gamma0.8=-
+
+Exp20 completed. Output: /mnt/mydisk/mery-splitdllm/split-dllm/dasr1/outputs/exp20_breadth_fastdllm_dream_humaneval_t3b
+     task             config  runs  seeds   acc  lost  gained  identical  acc_seed_min  acc_seed_max  mcnemar_p
+humaneval one_token_per_step   164      1 0.591     0       0        164         0.591         0.591      1.000
+humaneval  fastdllm_gamma0.8   164      1 0.530    24      14         10         0.530         0.530      0.143
+2026-12-12 22:53:51 HumanEval, Fast-dLLM gamma 0.8 done
+2026-12-12 22:53:51 === HumanEval, dLLM-Cache demonstration schedule (attempt 1) on GPU 2: NVIDIA RTX A6000, 42390 MiB
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  7.69it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  8.23it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  8.60it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  9.07it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  8.75it/s]
+/mnt/mydisk/mery-splitdllm/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`. This was detected when initializing the generation config instance, which means the corresponding file may hold incorrect parameterization and should be fixed.
+  warnings.warn(
+/mnt/mydisk/mery-splitdllm/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+Exp20 | dllm_cache | one GPU (cuda:0) | tasks ['humaneval'] | configs ['uncached', 'dllm_cache_demo']
+
+=== humaneval, seed 42: 164 of 164 problems to run  (2026-12-12 22:53:59)
+  HumanEval_0    uncached=Y dllm_cache_demo=Y
+  HumanEval_1    uncached=- dllm_cache_demo=-
+  HumanEval_2    uncached=Y dllm_cache_demo=Y
+  HumanEval_3    uncached=Y dllm_cache_demo=Y
+  HumanEval_4    uncached=Y dllm_cache_demo=Y
+  HumanEval_5    uncached=Y dllm_cache_demo=Y
+  HumanEval_6    uncached=- dllm_cache_demo=Y
+  HumanEval_7    uncached=Y dllm_cache_demo=Y
+  HumanEval_8    uncached=Y dllm_cache_demo=Y
+  HumanEval_9    uncached=- dllm_cache_demo=Y
+  HumanEval_10   uncached=Y dllm_cache_demo=Y
+  HumanEval_11   uncached=Y dllm_cache_demo=Y
+  HumanEval_12   uncached=Y dllm_cache_demo=Y
+  HumanEval_13   uncached=Y dllm_cache_demo=Y
+  HumanEval_14   uncached=Y dllm_cache_demo=-
+  HumanEval_15   uncached=Y dllm_cache_demo=Y
+  HumanEval_16   uncached=Y dllm_cache_demo=Y
+  HumanEval_17   uncached=Y dllm_cache_demo=Y
+  HumanEval_18   uncached=- dllm_cache_demo=Y
+  HumanEval_19   uncached=- dllm_cache_demo=-
+  HumanEval_20   uncached=Y dllm_cache_demo=Y
+  HumanEval_21   uncached=Y dllm_cache_demo=Y
+  HumanEval_22   uncached=Y dllm_cache_demo=Y
+  HumanEval_23   uncached=Y dllm_cache_demo=Y
+  HumanEval_24   uncached=Y dllm_cache_demo=Y
+  HumanEval_25   uncached=Y dllm_cache_demo=Y
+  HumanEval_26   uncached=- dllm_cache_demo=-
+  HumanEval_27   uncached=Y dllm_cache_demo=Y
+  HumanEval_28   uncached=Y dllm_cache_demo=Y
+  HumanEval_29   uncached=Y dllm_cache_demo=Y
+  HumanEval_30   uncached=Y dllm_cache_demo=Y
+  HumanEval_31   uncached=Y dllm_cache_demo=Y
+  HumanEval_32   uncached=- dllm_cache_demo=-
+  HumanEval_33   uncached=- dllm_cache_demo=-
+  HumanEval_34   uncached=Y dllm_cache_demo=Y
+  HumanEval_35   uncached=Y dllm_cache_demo=Y
+  HumanEval_36   uncached=Y dllm_cache_demo=Y
+  HumanEval_37   uncached=- dllm_cache_demo=Y
+  HumanEval_38   uncached=- dllm_cache_demo=-
+  HumanEval_39   uncached=- dllm_cache_demo=-
+  HumanEval_40   uncached=Y dllm_cache_demo=Y
+  HumanEval_41   uncached=- dllm_cache_demo=-
+  HumanEval_42   uncached=Y dllm_cache_demo=Y
+  HumanEval_43   uncached=Y dllm_cache_demo=Y
+  HumanEval_44   uncached=Y dllm_cache_demo=Y
+  HumanEval_45   uncached=Y dllm_cache_demo=Y
+  HumanEval_46   uncached=- dllm_cache_demo=-
+  HumanEval_47   uncached=Y dllm_cache_demo=Y
+  HumanEval_48   uncached=Y dllm_cache_demo=Y
+  HumanEval_49   uncached=- dllm_cache_demo=Y
+  HumanEval_50   uncached=- dllm_cache_demo=-
+  HumanEval_51   uncached=Y dllm_cache_demo=Y
+  HumanEval_52   uncached=Y dllm_cache_demo=Y
+  HumanEval_53   uncached=Y dllm_cache_demo=Y
+  HumanEval_54   uncached=- dllm_cache_demo=-
+  HumanEval_55   uncached=Y dllm_cache_demo=Y
+  HumanEval_56   uncached=Y dllm_cache_demo=Y
+  HumanEval_57   uncached=- dllm_cache_demo=Y
+  HumanEval_58   uncached=Y dllm_cache_demo=Y
+  HumanEval_59   uncached=Y dllm_cache_demo=Y
+  HumanEval_60   uncached=Y dllm_cache_demo=Y
+  HumanEval_61   uncached=Y dllm_cache_demo=Y
+  HumanEval_62   uncached=- dllm_cache_demo=-
+  HumanEval_63   uncached=- dllm_cache_demo=-
+  HumanEval_64   uncached=- dllm_cache_demo=-
+  HumanEval_65   uncached=- dllm_cache_demo=-
+  HumanEval_66   uncached=Y dllm_cache_demo=Y
+  HumanEval_67   uncached=- dllm_cache_demo=-
+  HumanEval_68   uncached=Y dllm_cache_demo=Y
+  HumanEval_69   uncached=Y dllm_cache_demo=Y
+  HumanEval_70   uncached=Y dllm_cache_demo=Y
+  HumanEval_71   uncached=Y dllm_cache_demo=Y
+  HumanEval_72   uncached=Y dllm_cache_demo=Y
+  HumanEval_73   uncached=- dllm_cache_demo=Y
+  HumanEval_74   uncached=Y dllm_cache_demo=Y
+  HumanEval_75   uncached=- dllm_cache_demo=-
+  HumanEval_76   uncached=Y dllm_cache_demo=Y
+  HumanEval_77   uncached=Y dllm_cache_demo=-
+  HumanEval_78   uncached=Y dllm_cache_demo=Y
+  HumanEval_79   uncached=Y dllm_cache_demo=Y
+  HumanEval_80   uncached=Y dllm_cache_demo=Y
+  HumanEval_81   uncached=Y dllm_cache_demo=Y
+  HumanEval_82   uncached=Y dllm_cache_demo=Y
+  HumanEval_83   uncached=- dllm_cache_demo=-
+  HumanEval_84   uncached=- dllm_cache_demo=Y
+  HumanEval_85   uncached=Y dllm_cache_demo=Y
+  HumanEval_86   uncached=Y dllm_cache_demo=Y
+  HumanEval_87   uncached=Y dllm_cache_demo=Y
+  HumanEval_88   uncached=- dllm_cache_demo=-
+  HumanEval_89   uncached=Y dllm_cache_demo=Y
+  HumanEval_90   uncached=- dllm_cache_demo=-
+  HumanEval_91   uncached=- dllm_cache_demo=-
+  HumanEval_92   uncached=Y dllm_cache_demo=Y
+  HumanEval_93   uncached=- dllm_cache_demo=-
+  HumanEval_94   uncached=Y dllm_cache_demo=Y
+  HumanEval_95   uncached=- dllm_cache_demo=-
+  HumanEval_96   uncached=Y dllm_cache_demo=-
+  HumanEval_97   uncached=Y dllm_cache_demo=Y
+  HumanEval_98   uncached=Y dllm_cache_demo=Y
+  HumanEval_99   uncached=- dllm_cache_demo=-
+  HumanEval_100  uncached=Y dllm_cache_demo=-
+  HumanEval_101  uncached=- dllm_cache_demo=-
+  HumanEval_102  uncached=- dllm_cache_demo=-
+  HumanEval_103  uncached=- dllm_cache_demo=-
+  HumanEval_104  uncached=Y dllm_cache_demo=Y
+  HumanEval_105  uncached=- dllm_cache_demo=-
+  HumanEval_106  uncached=Y dllm_cache_demo=Y
+  HumanEval_107  uncached=Y dllm_cache_demo=Y
+  HumanEval_108  uncached=- dllm_cache_demo=-
+  HumanEval_109  uncached=- dllm_cache_demo=-
+  HumanEval_110  uncached=- dllm_cache_demo=Y
+  HumanEval_111  uncached=- dllm_cache_demo=-
+  HumanEval_112  uncached=Y dllm_cache_demo=Y
+  HumanEval_113  uncached=- dllm_cache_demo=Y
+  HumanEval_114  uncached=Y dllm_cache_demo=Y
+  HumanEval_115  uncached=Y dllm_cache_demo=-
+  HumanEval_116  uncached=Y dllm_cache_demo=Y
+  HumanEval_117  uncached=- dllm_cache_demo=-
+  HumanEval_118  uncached=- dllm_cache_demo=-
+  HumanEval_119  uncached=- dllm_cache_demo=-
+  HumanEval_120  uncached=- dllm_cache_demo=-
+  HumanEval_121  uncached=Y dllm_cache_demo=Y
+  HumanEval_122  uncached=Y dllm_cache_demo=Y
+  HumanEval_123  uncached=Y dllm_cache_demo=Y
+  HumanEval_124  uncached=- dllm_cache_demo=-
+  HumanEval_125  uncached=- dllm_cache_demo=-
+  HumanEval_126  uncached=- dllm_cache_demo=-
+  HumanEval_127  uncached=- dllm_cache_demo=-
+  HumanEval_128  uncached=- dllm_cache_demo=Y
+  HumanEval_129  uncached=- dllm_cache_demo=-
+  HumanEval_130  uncached=- dllm_cache_demo=-
+  HumanEval_131  uncached=- dllm_cache_demo=-
+  HumanEval_132  uncached=- dllm_cache_demo=-
+  HumanEval_133  uncached=Y dllm_cache_demo=Y
+  HumanEval_134  uncached=- dllm_cache_demo=-
+  HumanEval_135  uncached=- dllm_cache_demo=-
+  HumanEval_136  uncached=Y dllm_cache_demo=Y
+  HumanEval_137  uncached=- dllm_cache_demo=-
+  HumanEval_138  uncached=- dllm_cache_demo=Y
+  HumanEval_139  uncached=Y dllm_cache_demo=Y
+  HumanEval_140  uncached=- dllm_cache_demo=-
+  HumanEval_141  uncached=- dllm_cache_demo=-
+  HumanEval_142  uncached=Y dllm_cache_demo=Y
+  HumanEval_143  uncached=Y dllm_cache_demo=Y
+  HumanEval_144  uncached=Y dllm_cache_demo=Y
+  HumanEval_145  uncached=- dllm_cache_demo=-
+  HumanEval_146  uncached=Y dllm_cache_demo=Y
+  HumanEval_147  uncached=Y dllm_cache_demo=Y
+  HumanEval_148  uncached=Y dllm_cache_demo=-
+  HumanEval_149  uncached=Y dllm_cache_demo=Y
+  HumanEval_150  uncached=Y dllm_cache_demo=Y
+  HumanEval_151  uncached=Y dllm_cache_demo=-
+  HumanEval_152  uncached=Y dllm_cache_demo=Y
+  HumanEval_153  uncached=- dllm_cache_demo=-
+  HumanEval_154  uncached=Y dllm_cache_demo=Y
+  HumanEval_155  uncached=- dllm_cache_demo=Y
+  HumanEval_156  uncached=- dllm_cache_demo=Y
+  HumanEval_157  uncached=Y dllm_cache_demo=Y
+  HumanEval_158  uncached=Y dllm_cache_demo=Y
+  HumanEval_159  uncached=- dllm_cache_demo=-
+  HumanEval_160  uncached=- dllm_cache_demo=-
+  HumanEval_161  uncached=- dllm_cache_demo=-
+  HumanEval_162  uncached=Y dllm_cache_demo=Y
+  HumanEval_163  uncached=- dllm_cache_demo=-
+
+Exp20 completed. Output: /mnt/mydisk/mery-splitdllm/split-dllm/dasr1/outputs/exp20_breadth_dllm_cache_dream_humaneval_t3b
+     task          config  runs  seeds   acc  lost  gained  identical  acc_seed_min  acc_seed_max  mcnemar_p
+humaneval        uncached   164      1 0.585     0       0        164         0.585         0.585      1.000
+humaneval dllm_cache_demo   164      1 0.628     7      14         41         0.628         0.628      0.189
+2026-12-13 03:47:23 HumanEval, dLLM-Cache demonstration schedule done
+2026-12-13 03:47:23 === Dream drift, GSM8K, 256 steps (attempt 1) on GPU 1: NVIDIA RTX A6000, 42582 MiB
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  7.13it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  7.43it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  7.86it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  8.24it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.97it/s]
+/mnt/mydisk/mery-splitdllm/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`. This was detected when initializing the generation config instance, which means the corresponding file may hold incorrect parameterization and should be fixed.
+  warnings.warn(
+/mnt/mydisk/mery-splitdllm/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+gsm8k_0000: prompt 99 tokens, 256 steps, 254 commit exactly one token, 1 commit none
+gsm8k_0001: prompt 60 tokens, 256 steps, 254 commit exactly one token, 1 commit none
+gsm8k_0002: prompt 91 tokens, 256 steps, 254 commit exactly one token, 1 commit none
+gsm8k_0003: prompt 69 tokens, 256 steps, 254 commit exactly one token, 1 commit none
+gsm8k_0004: prompt 145 tokens, 256 steps, 254 commit exactly one token, 1 commit none
+
+per layer (means over problems and transitions):
+ layer  mean_drift  median_drift  active_ratio_1e-4  active_ratio_5e-4  active_ratio_1e-3  active_ratio_5e-3  active_ratio_1e-2
+     4      0.0344        0.0094             0.9961             0.9961             0.9959             0.9876             0.5518
+     8      0.1266        0.0358             0.9961             0.9961             0.9961             0.9961             0.8561
+    12      0.1950        0.0782             0.9961             0.9961             0.9961             0.9961             0.9733
+    16      0.2432        0.1243             0.9961             0.9961             0.9961             0.9961             0.9913
+    20      0.2729        0.1635             0.9961             0.9961             0.9961             0.9961             0.9839
+    24      0.2352        0.1442             0.9961             0.9961             0.9961             0.9961             0.9625
+    28      0.2282        0.1592             0.9961             0.9961             0.9961             0.9961             0.9961
+
+Exp2b done. Output: /mnt/mydisk/mery-splitdllm/split-dllm/dasr1/outputs/exp2b_drift_gsm8k
+2026-12-13 03:51:32 Dream drift, GSM8K, 256 steps done
+2026-12-13 03:51:32 === L1, released runtime vs prototype, 10 problems (attempt 1) on GPU 1: NVIDIA RTX A6000, 42582 MiB
+2026-12-13 03:51:52 DASR cloud | backends ['fastdllm', 'dllm_cache'] | split after layer 4 | NVIDIA RTX A6000 | 22.9 GiB | listening on 127.0.0.1:7100
+edge connected to 127.0.0.1:7100, RTT 0.04 ms
+  fastdllm_bf16    gsm8k_0000: fastdllm, 13.6 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+  fastdllm_bf16    gsm8k_0001: fastdllm, 10.3 s, 50 steps, 27.8 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0002: fastdllm, 10.2 s, 50 steps, 29.5 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0003: fastdllm, 8.6 s, 42 steps, 26.4 MB, codecs {'bf16': 42}, gamma-low 0
+  fastdllm_bf16    gsm8k_0004: fastdllm, 15.9 s, 72 steps, 37.7 MB, codecs {'bf16': 72}, gamma-low 0
+  fastdllm_bf16    gsm8k_0005: fastdllm, 24.4 s, 112 steps, 43.7 MB, codecs {'bf16': 112}, gamma-low 0
+  fastdllm_bf16    gsm8k_0006: fastdllm, 10.5 s, 49 steps, 28.4 MB, codecs {'bf16': 49}, gamma-low 0
+  fastdllm_bf16    gsm8k_0007: fastdllm, 31.2 s, 142 steps, 51.4 MB, codecs {'bf16': 142}, gamma-low 0
+  fastdllm_bf16    gsm8k_0008: fastdllm, 20.7 s, 95 steps, 42.6 MB, codecs {'bf16': 95}, gamma-low 0
+  fastdllm_bf16    gsm8k_0009: fastdllm, 18.6 s, 85 steps, 37.7 MB, codecs {'bf16': 85}, gamma-low 0
+  dllm_bf16        gsm8k_0000: dllm_cache, 35.8 s, 256 steps, 479.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0001: dllm_cache, 35.8 s, 256 steps, 476.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0002: dllm_cache, 35.6 s, 256 steps, 478.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0003: dllm_cache, 35.9 s, 256 steps, 477.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0004: dllm_cache, 37.4 s, 256 steps, 483.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0005: dllm_cache, 36.0 s, 256 steps, 478.6 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0006: dllm_cache, 35.4 s, 256 steps, 477.5 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0007: dllm_cache, 35.7 s, 256 steps, 479.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0008: dllm_cache, 37.0 s, 256 steps, 482.4 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0009: dllm_cache, 36.0 s, 256 steps, 478.9 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_adaptive    gsm8k_0000: dllm_cache, 33.3 s, 256 steps, 480.0 MB, codecs {'bf16': 256}, gamma-low 0
+  fastdllm_int8    gsm8k_0000: fastdllm, 14.7 s, 66 steps, 16.8 MB, codecs {'int8': 66}, gamma-low 0
+  fastdllm_int8    gsm8k_0001: fastdllm, 8.8 s, 46 steps, 13.4 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0002: fastdllm, 9.3 s, 46 steps, 14.3 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0003: fastdllm, 9.0 s, 42 steps, 13.2 MB, codecs {'int8': 42}, gamma-low 0
+  fastdllm_int8    gsm8k_0004: fastdllm, 15.0 s, 70 steps, 18.6 MB, codecs {'int8': 70}, gamma-low 0
+  fastdllm_int8    gsm8k_0005: fastdllm, 23.6 s, 109 steps, 21.5 MB, codecs {'int8': 109}, gamma-low 0
+  fastdllm_int8    gsm8k_0006: fastdllm, 10.5 s, 49 steps, 14.2 MB, codecs {'int8': 49}, gamma-low 0
+  fastdllm_int8    gsm8k_0007: fastdllm, 27.7 s, 124 steps, 23.6 MB, codecs {'int8': 124}, gamma-low 0
+  fastdllm_int8    gsm8k_0008: fastdllm, 20.8 s, 93 steps, 21.1 MB, codecs {'int8': 93}, gamma-low 0
+  fastdllm_int8    gsm8k_0009: fastdllm, 13.4 s, 63 steps, 16.4 MB, codecs {'int8': 63}, gamma-low 0
+  fastdllm_int4    gsm8k_0000: fastdllm, 17.5 s, 79 steps, 9.4 MB, codecs {'int4': 79}, gamma-low 0
+  fastdllm_int4    gsm8k_0001: fastdllm, 9.5 s, 44 steps, 6.8 MB, codecs {'int4': 44}, gamma-low 0
+  fastdllm_int4    gsm8k_0002: fastdllm, 11.1 s, 51 steps, 7.7 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0003: fastdllm, 8.5 s, 42 steps, 6.8 MB, codecs {'int4': 42}, gamma-low 0
+  fastdllm_int4    gsm8k_0004: fastdllm, 21.6 s, 96 steps, 11.1 MB, codecs {'int4': 96}, gamma-low 0
+  fastdllm_int4    gsm8k_0005: fastdllm, 19.7 s, 91 steps, 10.0 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0006: fastdllm, 11.1 s, 51 steps, 7.5 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0007: fastdllm, 21.1 s, 94 steps, 10.4 MB, codecs {'int4': 94}, gamma-low 0
+  fastdllm_int4    gsm8k_0008: fastdllm, 20.4 s, 91 steps, 10.7 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0009: fastdllm, 18.2 s, 82 steps, 9.6 MB, codecs {'int4': 82}, gamma-low 0
+  dllm_int8        gsm8k_0000: dllm_cache, 36.6 s, 256 steps, 239.8 MB, codecs {'int8': 256}, gamma-low 0
+  auto_fast        gsm8k_0000: fastdllm, 13.2 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+edge connected to 127.0.0.1:7101, RTT 20.48 ms
+  auto_slow        gsm8k_0000: fastdllm, 31.0 s, 66 steps, 18.2 MB, codecs {'bf16': 2, 'int8': 64}, gamma-low 0
+  auto_slow_int4   gsm8k_0000: fastdllm, 25.0 s, 66 steps, 10.7 MB, codecs {'bf16': 2, 'int4': 64}, gamma-low 0
+  gamma_opt_in     gsm8k_0000: fastdllm, 26.7 s, 54 steps, 16.9 MB, codecs {'bf16': 2, 'int8': 52}, gamma-low 22
+
+DASR smoke test:
+  selector        PASS
+  exact_fastdllm  PASS
+  exact_dllm      PASS
+  dllm_adaptive   INFO (runs; PASS)
+  plain_codecs    FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast       PASS
+  auto_slow       PASS
+  auto_slow_int4  PASS
+  gamma_opt_in    PASS
+  concurrent      PASS
+2026-12-13 04:11:34 DASR smoke test done (outputs/dasr_smoke_n10/report.json)
+  selector         PASS
+  exact_fastdllm   PASS
+  exact_dllm       PASS
+  dllm_adaptive    INFO (runs; PASS)
+  plain_codecs     FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast        PASS
+  auto_slow        PASS
+  auto_slow_int4   PASS
+  gamma_opt_in     PASS
+  concurrent       PASS
+L1: FAILED ['plain_codecs']
+2026-12-13 04:11:34 L1, released runtime vs prototype, 10 problems stopped (code 1); retrying in 2 min, keeping the finished problems
+2026-12-13 04:13:34 === L1, released runtime vs prototype, 10 problems (attempt 2) on GPU 1: NVIDIA RTX A6000, 42580 MiB
+2026-12-13 04:13:54 DASR cloud | backends ['fastdllm', 'dllm_cache'] | split after layer 4 | NVIDIA RTX A6000 | 22.9 GiB | listening on 127.0.0.1:7100
+edge connected to 127.0.0.1:7100, RTT 0.05 ms
+  fastdllm_bf16    gsm8k_0000: fastdllm, 15.2 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+  fastdllm_bf16    gsm8k_0001: fastdllm, 10.7 s, 50 steps, 27.8 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0002: fastdllm, 10.7 s, 50 steps, 29.5 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0003: fastdllm, 8.9 s, 42 steps, 26.4 MB, codecs {'bf16': 42}, gamma-low 0
+  fastdllm_bf16    gsm8k_0004: fastdllm, 15.7 s, 72 steps, 37.7 MB, codecs {'bf16': 72}, gamma-low 0
+  fastdllm_bf16    gsm8k_0005: fastdllm, 24.9 s, 112 steps, 43.7 MB, codecs {'bf16': 112}, gamma-low 0
+  fastdllm_bf16    gsm8k_0006: fastdllm, 10.4 s, 49 steps, 28.4 MB, codecs {'bf16': 49}, gamma-low 0
+  fastdllm_bf16    gsm8k_0007: fastdllm, 31.5 s, 142 steps, 51.4 MB, codecs {'bf16': 142}, gamma-low 0
+  fastdllm_bf16    gsm8k_0008: fastdllm, 21.4 s, 95 steps, 42.6 MB, codecs {'bf16': 95}, gamma-low 0
+  fastdllm_bf16    gsm8k_0009: fastdllm, 18.1 s, 85 steps, 37.7 MB, codecs {'bf16': 85}, gamma-low 0
+  dllm_bf16        gsm8k_0000: dllm_cache, 35.3 s, 256 steps, 479.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0001: dllm_cache, 34.9 s, 256 steps, 476.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0002: dllm_cache, 35.8 s, 256 steps, 478.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0003: dllm_cache, 35.4 s, 256 steps, 477.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0004: dllm_cache, 37.1 s, 256 steps, 483.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0005: dllm_cache, 35.8 s, 256 steps, 478.6 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0006: dllm_cache, 35.3 s, 256 steps, 477.5 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0007: dllm_cache, 35.3 s, 256 steps, 479.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0008: dllm_cache, 37.3 s, 256 steps, 482.4 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0009: dllm_cache, 35.7 s, 256 steps, 478.9 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_adaptive    gsm8k_0000: dllm_cache, 33.7 s, 256 steps, 480.0 MB, codecs {'bf16': 256}, gamma-low 0
+  fastdllm_int8    gsm8k_0000: fastdllm, 14.7 s, 66 steps, 16.8 MB, codecs {'int8': 66}, gamma-low 0
+  fastdllm_int8    gsm8k_0001: fastdllm, 9.8 s, 46 steps, 13.4 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0002: fastdllm, 9.9 s, 46 steps, 14.3 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0003: fastdllm, 9.0 s, 42 steps, 13.2 MB, codecs {'int8': 42}, gamma-low 0
+  fastdllm_int8    gsm8k_0004: fastdllm, 15.9 s, 70 steps, 18.6 MB, codecs {'int8': 70}, gamma-low 0
+  fastdllm_int8    gsm8k_0005: fastdllm, 23.9 s, 109 steps, 21.5 MB, codecs {'int8': 109}, gamma-low 0
+  fastdllm_int8    gsm8k_0006: fastdllm, 10.6 s, 49 steps, 14.2 MB, codecs {'int8': 49}, gamma-low 0
+  fastdllm_int8    gsm8k_0007: fastdllm, 27.3 s, 124 steps, 23.6 MB, codecs {'int8': 124}, gamma-low 0
+  fastdllm_int8    gsm8k_0008: fastdllm, 21.1 s, 93 steps, 21.1 MB, codecs {'int8': 93}, gamma-low 0
+  fastdllm_int8    gsm8k_0009: fastdllm, 13.8 s, 63 steps, 16.4 MB, codecs {'int8': 63}, gamma-low 0
+  fastdllm_int4    gsm8k_0000: fastdllm, 17.6 s, 79 steps, 9.4 MB, codecs {'int4': 79}, gamma-low 0
+  fastdllm_int4    gsm8k_0001: fastdllm, 8.9 s, 44 steps, 6.8 MB, codecs {'int4': 44}, gamma-low 0
+  fastdllm_int4    gsm8k_0002: fastdllm, 11.1 s, 51 steps, 7.7 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0003: fastdllm, 8.4 s, 42 steps, 6.8 MB, codecs {'int4': 42}, gamma-low 0
+  fastdllm_int4    gsm8k_0004: fastdllm, 20.9 s, 96 steps, 11.1 MB, codecs {'int4': 96}, gamma-low 0
+  fastdllm_int4    gsm8k_0005: fastdllm, 19.8 s, 91 steps, 10.0 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0006: fastdllm, 11.1 s, 51 steps, 7.5 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0007: fastdllm, 20.5 s, 94 steps, 10.4 MB, codecs {'int4': 94}, gamma-low 0
+  fastdllm_int4    gsm8k_0008: fastdllm, 20.7 s, 91 steps, 10.7 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0009: fastdllm, 18.3 s, 82 steps, 9.6 MB, codecs {'int4': 82}, gamma-low 0
+  dllm_int8        gsm8k_0000: dllm_cache, 36.5 s, 256 steps, 239.8 MB, codecs {'int8': 256}, gamma-low 0
+  auto_fast        gsm8k_0000: fastdllm, 13.8 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+edge connected to 127.0.0.1:7101, RTT 20.50 ms
+  auto_slow        gsm8k_0000: fastdllm, 31.1 s, 66 steps, 18.2 MB, codecs {'bf16': 2, 'int8': 64}, gamma-low 0
+  auto_slow_int4   gsm8k_0000: fastdllm, 24.8 s, 66 steps, 10.7 MB, codecs {'bf16': 2, 'int4': 64}, gamma-low 0
+  gamma_opt_in     gsm8k_0000: fastdllm, 26.7 s, 54 steps, 16.9 MB, codecs {'bf16': 2, 'int8': 52}, gamma-low 22
+
+DASR smoke test:
+  selector        PASS
+  exact_fastdllm  PASS
+  exact_dllm      PASS
+  dllm_adaptive   INFO (runs; PASS)
+  plain_codecs    FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast       PASS
+  auto_slow       PASS
+  auto_slow_int4  PASS
+  gamma_opt_in    PASS
+  concurrent      PASS
+2026-12-13 04:33:45 DASR smoke test done (outputs/dasr_smoke_n10/report.json)
+  selector         PASS
+  exact_fastdllm   PASS
+  exact_dllm       PASS
+  dllm_adaptive    INFO (runs; PASS)
+  plain_codecs     FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast        PASS
+  auto_slow        PASS
+  auto_slow_int4   PASS
+  gamma_opt_in     PASS
+  concurrent       PASS
+L1: FAILED ['plain_codecs']
+2026-12-13 04:33:45 L1, released runtime vs prototype, 10 problems stopped (code 1); retrying in 2 min, keeping the finished problems
+2026-12-13 04:35:45 === L1, released runtime vs prototype, 10 problems (attempt 3) on GPU 1: NVIDIA RTX A6000, 42580 MiB
+2026-12-13 04:36:05 DASR cloud | backends ['fastdllm', 'dllm_cache'] | split after layer 4 | NVIDIA RTX A6000 | 22.9 GiB | listening on 127.0.0.1:7100
+edge connected to 127.0.0.1:7100, RTT 0.04 ms
+  fastdllm_bf16    gsm8k_0000: fastdllm, 15.2 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+  fastdllm_bf16    gsm8k_0001: fastdllm, 10.6 s, 50 steps, 27.8 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0002: fastdllm, 10.7 s, 50 steps, 29.5 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0003: fastdllm, 8.9 s, 42 steps, 26.4 MB, codecs {'bf16': 42}, gamma-low 0
+  fastdllm_bf16    gsm8k_0004: fastdllm, 16.1 s, 72 steps, 37.7 MB, codecs {'bf16': 72}, gamma-low 0
+  fastdllm_bf16    gsm8k_0005: fastdllm, 24.7 s, 112 steps, 43.7 MB, codecs {'bf16': 112}, gamma-low 0
+  fastdllm_bf16    gsm8k_0006: fastdllm, 10.3 s, 49 steps, 28.4 MB, codecs {'bf16': 49}, gamma-low 0
+  fastdllm_bf16    gsm8k_0007: fastdllm, 31.5 s, 142 steps, 51.4 MB, codecs {'bf16': 142}, gamma-low 0
+  fastdllm_bf16    gsm8k_0008: fastdllm, 21.4 s, 95 steps, 42.6 MB, codecs {'bf16': 95}, gamma-low 0
+  fastdllm_bf16    gsm8k_0009: fastdllm, 18.3 s, 85 steps, 37.7 MB, codecs {'bf16': 85}, gamma-low 0
+  dllm_bf16        gsm8k_0000: dllm_cache, 36.0 s, 256 steps, 479.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0001: dllm_cache, 35.4 s, 256 steps, 476.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0002: dllm_cache, 35.8 s, 256 steps, 478.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0003: dllm_cache, 35.7 s, 256 steps, 477.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0004: dllm_cache, 37.3 s, 256 steps, 483.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0005: dllm_cache, 35.7 s, 256 steps, 478.6 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0006: dllm_cache, 35.3 s, 256 steps, 477.5 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0007: dllm_cache, 34.8 s, 256 steps, 479.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0008: dllm_cache, 36.5 s, 256 steps, 482.4 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0009: dllm_cache, 35.6 s, 256 steps, 478.9 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_adaptive    gsm8k_0000: dllm_cache, 33.3 s, 256 steps, 480.0 MB, codecs {'bf16': 256}, gamma-low 0
+  fastdllm_int8    gsm8k_0000: fastdllm, 14.7 s, 66 steps, 16.8 MB, codecs {'int8': 66}, gamma-low 0
+  fastdllm_int8    gsm8k_0001: fastdllm, 9.8 s, 46 steps, 13.4 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0002: fastdllm, 9.8 s, 46 steps, 14.3 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0003: fastdllm, 8.6 s, 42 steps, 13.2 MB, codecs {'int8': 42}, gamma-low 0
+  fastdllm_int8    gsm8k_0004: fastdllm, 15.9 s, 70 steps, 18.6 MB, codecs {'int8': 70}, gamma-low 0
+  fastdllm_int8    gsm8k_0005: fastdllm, 24.3 s, 109 steps, 21.5 MB, codecs {'int8': 109}, gamma-low 0
+  fastdllm_int8    gsm8k_0006: fastdllm, 10.2 s, 49 steps, 14.2 MB, codecs {'int8': 49}, gamma-low 0
+  fastdllm_int8    gsm8k_0007: fastdllm, 27.7 s, 124 steps, 23.6 MB, codecs {'int8': 124}, gamma-low 0
+  fastdllm_int8    gsm8k_0008: fastdllm, 20.6 s, 93 steps, 21.1 MB, codecs {'int8': 93}, gamma-low 0
+  fastdllm_int8    gsm8k_0009: fastdllm, 13.9 s, 63 steps, 16.4 MB, codecs {'int8': 63}, gamma-low 0
+  fastdllm_int4    gsm8k_0000: fastdllm, 17.5 s, 79 steps, 9.4 MB, codecs {'int4': 79}, gamma-low 0
+  fastdllm_int4    gsm8k_0001: fastdllm, 9.6 s, 44 steps, 6.8 MB, codecs {'int4': 44}, gamma-low 0
+  fastdllm_int4    gsm8k_0002: fastdllm, 11.2 s, 51 steps, 7.7 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0003: fastdllm, 9.1 s, 42 steps, 6.8 MB, codecs {'int4': 42}, gamma-low 0
+  fastdllm_int4    gsm8k_0004: fastdllm, 21.8 s, 96 steps, 11.1 MB, codecs {'int4': 96}, gamma-low 0
+  fastdllm_int4    gsm8k_0005: fastdllm, 20.0 s, 91 steps, 10.0 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0006: fastdllm, 11.2 s, 51 steps, 7.5 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0007: fastdllm, 21.0 s, 94 steps, 10.4 MB, codecs {'int4': 94}, gamma-low 0
+  fastdllm_int4    gsm8k_0008: fastdllm, 20.3 s, 91 steps, 10.7 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0009: fastdllm, 18.4 s, 82 steps, 9.6 MB, codecs {'int4': 82}, gamma-low 0
+  dllm_int8        gsm8k_0000: dllm_cache, 36.0 s, 256 steps, 239.8 MB, codecs {'int8': 256}, gamma-low 0
+  auto_fast        gsm8k_0000: fastdllm, 13.4 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+edge connected to 127.0.0.1:7101, RTT 20.52 ms
+  auto_slow        gsm8k_0000: fastdllm, 30.6 s, 66 steps, 18.2 MB, codecs {'bf16': 2, 'int8': 64}, gamma-low 0
+  auto_slow_int4   gsm8k_0000: fastdllm, 24.6 s, 66 steps, 10.7 MB, codecs {'bf16': 2, 'int4': 64}, gamma-low 0
+  gamma_opt_in     gsm8k_0000: fastdllm, 26.8 s, 54 steps, 16.9 MB, codecs {'bf16': 2, 'int8': 52}, gamma-low 23
+
+DASR smoke test:
+  selector        PASS
+  exact_fastdllm  PASS
+  exact_dllm      PASS
+  dllm_adaptive   INFO (runs; PASS)
+  plain_codecs    FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast       PASS
+  auto_slow       PASS
+  auto_slow_int4  PASS
+  gamma_opt_in    PASS
+  concurrent      PASS
+2026-12-13 04:55:54 DASR smoke test done (outputs/dasr_smoke_n10/report.json)
+  selector         PASS
+  exact_fastdllm   PASS
+  exact_dllm       PASS
+  dllm_adaptive    INFO (runs; PASS)
+  plain_codecs     FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast        PASS
+  auto_slow        PASS
+  auto_slow_int4   PASS
+  gamma_opt_in     PASS
+  concurrent       PASS
+L1: FAILED ['plain_codecs']
+2026-12-13 04:55:54 L1, released runtime vs prototype, 10 problems stopped (code 1); retrying in 2 min, keeping the finished problems
+2026-12-13 04:57:54 === L1, released runtime vs prototype, 10 problems (attempt 4) on GPU 1: NVIDIA RTX A6000, 42580 MiB
+2026-12-13 04:58:15 DASR cloud | backends ['fastdllm', 'dllm_cache'] | split after layer 4 | NVIDIA RTX A6000 | 22.9 GiB | listening on 127.0.0.1:7100
+edge connected to 127.0.0.1:7100, RTT 0.05 ms
+  fastdllm_bf16    gsm8k_0000: fastdllm, 15.1 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+  fastdllm_bf16    gsm8k_0001: fastdllm, 10.8 s, 50 steps, 27.8 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0002: fastdllm, 10.7 s, 50 steps, 29.5 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0003: fastdllm, 9.0 s, 42 steps, 26.4 MB, codecs {'bf16': 42}, gamma-low 0
+  fastdllm_bf16    gsm8k_0004: fastdllm, 15.6 s, 72 steps, 37.7 MB, codecs {'bf16': 72}, gamma-low 0
+  fastdllm_bf16    gsm8k_0005: fastdllm, 23.5 s, 112 steps, 43.7 MB, codecs {'bf16': 112}, gamma-low 0
+  fastdllm_bf16    gsm8k_0006: fastdllm, 9.9 s, 49 steps, 28.4 MB, codecs {'bf16': 49}, gamma-low 0
+  fastdllm_bf16    gsm8k_0007: fastdllm, 31.1 s, 142 steps, 51.4 MB, codecs {'bf16': 142}, gamma-low 0
+  fastdllm_bf16    gsm8k_0008: fastdllm, 21.0 s, 95 steps, 42.6 MB, codecs {'bf16': 95}, gamma-low 0
+  fastdllm_bf16    gsm8k_0009: fastdllm, 18.7 s, 85 steps, 37.7 MB, codecs {'bf16': 85}, gamma-low 0
+  dllm_bf16        gsm8k_0000: dllm_cache, 35.9 s, 256 steps, 479.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0001: dllm_cache, 34.7 s, 256 steps, 476.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0002: dllm_cache, 35.5 s, 256 steps, 478.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0003: dllm_cache, 35.2 s, 256 steps, 477.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0004: dllm_cache, 37.0 s, 256 steps, 483.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0005: dllm_cache, 35.3 s, 256 steps, 478.6 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0006: dllm_cache, 36.1 s, 256 steps, 477.5 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0007: dllm_cache, 35.8 s, 256 steps, 479.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0008: dllm_cache, 37.3 s, 256 steps, 482.4 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0009: dllm_cache, 35.7 s, 256 steps, 478.9 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_adaptive    gsm8k_0000: dllm_cache, 33.1 s, 256 steps, 480.0 MB, codecs {'bf16': 256}, gamma-low 0
+  fastdllm_int8    gsm8k_0000: fastdllm, 14.5 s, 66 steps, 16.8 MB, codecs {'int8': 66}, gamma-low 0
+  fastdllm_int8    gsm8k_0001: fastdllm, 9.6 s, 46 steps, 13.4 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0002: fastdllm, 9.8 s, 46 steps, 14.3 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0003: fastdllm, 9.0 s, 42 steps, 13.2 MB, codecs {'int8': 42}, gamma-low 0
+  fastdllm_int8    gsm8k_0004: fastdllm, 15.8 s, 70 steps, 18.6 MB, codecs {'int8': 70}, gamma-low 0
+  fastdllm_int8    gsm8k_0005: fastdllm, 23.6 s, 109 steps, 21.5 MB, codecs {'int8': 109}, gamma-low 0
+  fastdllm_int8    gsm8k_0006: fastdllm, 9.3 s, 49 steps, 14.2 MB, codecs {'int8': 49}, gamma-low 0
+  fastdllm_int8    gsm8k_0007: fastdllm, 26.6 s, 124 steps, 23.6 MB, codecs {'int8': 124}, gamma-low 0
+  fastdllm_int8    gsm8k_0008: fastdllm, 20.8 s, 93 steps, 21.1 MB, codecs {'int8': 93}, gamma-low 0
+  fastdllm_int8    gsm8k_0009: fastdllm, 13.5 s, 63 steps, 16.4 MB, codecs {'int8': 63}, gamma-low 0
+  fastdllm_int4    gsm8k_0000: fastdllm, 17.4 s, 79 steps, 9.4 MB, codecs {'int4': 79}, gamma-low 0
+  fastdllm_int4    gsm8k_0001: fastdllm, 9.5 s, 44 steps, 6.8 MB, codecs {'int4': 44}, gamma-low 0
+  fastdllm_int4    gsm8k_0002: fastdllm, 11.2 s, 51 steps, 7.7 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0003: fastdllm, 8.9 s, 42 steps, 6.8 MB, codecs {'int4': 42}, gamma-low 0
+  fastdllm_int4    gsm8k_0004: fastdllm, 21.1 s, 96 steps, 11.1 MB, codecs {'int4': 96}, gamma-low 0
+  fastdllm_int4    gsm8k_0005: fastdllm, 19.6 s, 91 steps, 10.0 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0006: fastdllm, 11.0 s, 51 steps, 7.5 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0007: fastdllm, 20.5 s, 94 steps, 10.4 MB, codecs {'int4': 94}, gamma-low 0
+  fastdllm_int4    gsm8k_0008: fastdllm, 20.6 s, 91 steps, 10.7 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0009: fastdllm, 18.1 s, 82 steps, 9.6 MB, codecs {'int4': 82}, gamma-low 0
+  dllm_int8        gsm8k_0000: dllm_cache, 36.7 s, 256 steps, 239.8 MB, codecs {'int8': 256}, gamma-low 0
+  auto_fast        gsm8k_0000: fastdllm, 13.7 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+edge connected to 127.0.0.1:7101, RTT 20.43 ms
+  auto_slow        gsm8k_0000: fastdllm, 31.2 s, 66 steps, 18.2 MB, codecs {'bf16': 2, 'int8': 64}, gamma-low 0
+  auto_slow_int4   gsm8k_0000: fastdllm, 24.8 s, 66 steps, 10.7 MB, codecs {'bf16': 2, 'int4': 64}, gamma-low 0
+  gamma_opt_in     gsm8k_0000: fastdllm, 26.8 s, 54 steps, 16.9 MB, codecs {'bf16': 2, 'int8': 52}, gamma-low 22
+
+DASR smoke test:
+  selector        PASS
+  exact_fastdllm  PASS
+  exact_dllm      PASS
+  dllm_adaptive   INFO (runs; PASS)
+  plain_codecs    FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast       PASS
+  auto_slow       PASS
+  auto_slow_int4  PASS
+  gamma_opt_in    PASS
+  concurrent      PASS
+2026-12-13 05:18:00 DASR smoke test done (outputs/dasr_smoke_n10/report.json)
+  selector         PASS
+  exact_fastdllm   PASS
+  exact_dllm       PASS
+  dllm_adaptive    INFO (runs; PASS)
+  plain_codecs     FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast        PASS
+  auto_slow        PASS
+  auto_slow_int4   PASS
+  gamma_opt_in     PASS
+  concurrent       PASS
+L1: FAILED ['plain_codecs']
+2026-12-13 05:18:00 L1, released runtime vs prototype, 10 problems stopped (code 1); retrying in 2 min, keeping the finished problems
+2026-12-13 05:20:00 === L1, released runtime vs prototype, 10 problems (attempt 5) on GPU 2: NVIDIA RTX A6000, 43931 MiB
+2026-12-13 05:20:20 DASR cloud | backends ['fastdllm', 'dllm_cache'] | split after layer 4 | NVIDIA RTX A6000 | 22.9 GiB | listening on 127.0.0.1:7100
+edge connected to 127.0.0.1:7100, RTT 0.04 ms
+  fastdllm_bf16    gsm8k_0000: fastdllm, 14.6 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+  fastdllm_bf16    gsm8k_0001: fastdllm, 10.6 s, 50 steps, 27.8 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0002: fastdllm, 6.3 s, 50 steps, 29.5 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0003: fastdllm, 8.8 s, 42 steps, 26.4 MB, codecs {'bf16': 42}, gamma-low 0
+  fastdllm_bf16    gsm8k_0004: fastdllm, 15.9 s, 72 steps, 37.7 MB, codecs {'bf16': 72}, gamma-low 0
+  fastdllm_bf16    gsm8k_0005: fastdllm, 20.1 s, 112 steps, 43.7 MB, codecs {'bf16': 112}, gamma-low 0
+  fastdllm_bf16    gsm8k_0006: fastdllm, 9.5 s, 49 steps, 28.4 MB, codecs {'bf16': 49}, gamma-low 0
+  fastdllm_bf16    gsm8k_0007: fastdllm, 25.5 s, 142 steps, 51.4 MB, codecs {'bf16': 142}, gamma-low 0
+  fastdllm_bf16    gsm8k_0008: fastdllm, 16.6 s, 95 steps, 42.6 MB, codecs {'bf16': 95}, gamma-low 0
+  fastdllm_bf16    gsm8k_0009: fastdllm, 16.2 s, 85 steps, 37.7 MB, codecs {'bf16': 85}, gamma-low 0
+  dllm_bf16        gsm8k_0000: dllm_cache, 35.1 s, 256 steps, 479.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0001: dllm_cache, 34.7 s, 256 steps, 476.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0002: dllm_cache, 36.8 s, 256 steps, 478.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0003: dllm_cache, 33.4 s, 256 steps, 477.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0004: dllm_cache, 35.8 s, 256 steps, 483.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0005: dllm_cache, 35.1 s, 256 steps, 478.6 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0006: dllm_cache, 36.5 s, 256 steps, 477.5 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0007: dllm_cache, 35.3 s, 256 steps, 479.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0008: dllm_cache, 36.2 s, 256 steps, 482.4 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0009: dllm_cache, 36.6 s, 256 steps, 478.9 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_adaptive    gsm8k_0000: dllm_cache, 30.5 s, 256 steps, 480.0 MB, codecs {'bf16': 256}, gamma-low 0
+  fastdllm_int8    gsm8k_0000: fastdllm, 12.6 s, 66 steps, 16.8 MB, codecs {'int8': 66}, gamma-low 0
+  fastdllm_int8    gsm8k_0001: fastdllm, 8.5 s, 46 steps, 13.4 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0002: fastdllm, 9.7 s, 46 steps, 14.3 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0003: fastdllm, 8.8 s, 42 steps, 13.2 MB, codecs {'int8': 42}, gamma-low 0
+  fastdllm_int8    gsm8k_0004: fastdllm, 11.3 s, 70 steps, 18.6 MB, codecs {'int8': 70}, gamma-low 0
+  fastdllm_int8    gsm8k_0005: fastdllm, 24.3 s, 109 steps, 21.5 MB, codecs {'int8': 109}, gamma-low 0
+  fastdllm_int8    gsm8k_0006: fastdllm, 6.7 s, 49 steps, 14.2 MB, codecs {'int8': 49}, gamma-low 0
+  fastdllm_int8    gsm8k_0007: fastdllm, 27.6 s, 124 steps, 23.6 MB, codecs {'int8': 124}, gamma-low 0
+  fastdllm_int8    gsm8k_0008: fastdllm, 12.7 s, 93 steps, 21.1 MB, codecs {'int8': 93}, gamma-low 0
+  fastdllm_int8    gsm8k_0009: fastdllm, 12.9 s, 63 steps, 16.4 MB, codecs {'int8': 63}, gamma-low 0
+  fastdllm_int4    gsm8k_0000: fastdllm, 15.0 s, 79 steps, 9.4 MB, codecs {'int4': 79}, gamma-low 0
+  fastdllm_int4    gsm8k_0001: fastdllm, 9.5 s, 44 steps, 6.8 MB, codecs {'int4': 44}, gamma-low 0
+  fastdllm_int4    gsm8k_0002: fastdllm, 6.8 s, 51 steps, 7.7 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0003: fastdllm, 8.9 s, 42 steps, 6.8 MB, codecs {'int4': 42}, gamma-low 0
+  fastdllm_int4    gsm8k_0004: fastdllm, 22.0 s, 96 steps, 11.1 MB, codecs {'int4': 96}, gamma-low 0
+  fastdllm_int4    gsm8k_0005: fastdllm, 16.9 s, 91 steps, 10.0 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0006: fastdllm, 10.8 s, 51 steps, 7.5 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0007: fastdllm, 19.0 s, 94 steps, 10.4 MB, codecs {'int4': 94}, gamma-low 0
+  fastdllm_int4    gsm8k_0008: fastdllm, 18.2 s, 91 steps, 10.7 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0009: fastdllm, 18.3 s, 82 steps, 9.6 MB, codecs {'int4': 82}, gamma-low 0
+  dllm_int8        gsm8k_0000: dllm_cache, 32.6 s, 256 steps, 239.8 MB, codecs {'int8': 256}, gamma-low 0
+  auto_fast        gsm8k_0000: fastdllm, 12.3 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+edge connected to 127.0.0.1:7101, RTT 20.46 ms
+  auto_slow        gsm8k_0000: fastdllm, 30.6 s, 66 steps, 18.2 MB, codecs {'bf16': 2, 'int8': 64}, gamma-low 0
+  auto_slow_int4   gsm8k_0000: fastdllm, 23.6 s, 66 steps, 10.7 MB, codecs {'bf16': 2, 'int4': 64}, gamma-low 0
+  gamma_opt_in     gsm8k_0000: fastdllm, 26.8 s, 54 steps, 16.9 MB, codecs {'bf16': 2, 'int8': 52}, gamma-low 22
+
+DASR smoke test:
+  selector        PASS
+  exact_fastdllm  PASS
+  exact_dllm      PASS
+  dllm_adaptive   INFO (runs; PASS)
+  plain_codecs    FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast       PASS
+  auto_slow       PASS
+  auto_slow_int4  PASS
+  gamma_opt_in    PASS
+  concurrent      PASS
+2026-12-13 05:38:57 DASR smoke test done (outputs/dasr_smoke_n10/report.json)
+  selector         PASS
+  exact_fastdllm   PASS
+  exact_dllm       PASS
+  dllm_adaptive    INFO (runs; PASS)
+  plain_codecs     FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast        PASS
+  auto_slow        PASS
+  auto_slow_int4   PASS
+  gamma_opt_in     PASS
+  concurrent       PASS
+L1: FAILED ['plain_codecs']
+2026-12-13 05:38:57 L1, released runtime vs prototype, 10 problems stopped (code 1); retrying in 2 min, keeping the finished problems
+2026-12-13 05:40:57 === L1, released runtime vs prototype, 10 problems (attempt 6) on GPU 2: NVIDIA RTX A6000, 43931 MiB
+2026-12-13 05:41:17 DASR cloud | backends ['fastdllm', 'dllm_cache'] | split after layer 4 | NVIDIA RTX A6000 | 22.9 GiB | listening on 127.0.0.1:7100
+edge connected to 127.0.0.1:7100, RTT 0.06 ms
+  fastdllm_bf16    gsm8k_0000: fastdllm, 11.8 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+  fastdllm_bf16    gsm8k_0001: fastdllm, 9.8 s, 50 steps, 27.8 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0002: fastdllm, 7.1 s, 50 steps, 29.5 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0003: fastdllm, 8.4 s, 42 steps, 26.4 MB, codecs {'bf16': 42}, gamma-low 0
+  fastdllm_bf16    gsm8k_0004: fastdllm, 15.3 s, 72 steps, 37.7 MB, codecs {'bf16': 72}, gamma-low 0
+  fastdllm_bf16    gsm8k_0005: fastdllm, 20.4 s, 112 steps, 43.7 MB, codecs {'bf16': 112}, gamma-low 0
+  fastdllm_bf16    gsm8k_0006: fastdllm, 10.5 s, 49 steps, 28.4 MB, codecs {'bf16': 49}, gamma-low 0
+  fastdllm_bf16    gsm8k_0007: fastdllm, 28.1 s, 142 steps, 51.4 MB, codecs {'bf16': 142}, gamma-low 0
+  fastdllm_bf16    gsm8k_0008: fastdllm, 19.7 s, 95 steps, 42.6 MB, codecs {'bf16': 95}, gamma-low 0
+  fastdllm_bf16    gsm8k_0009: fastdllm, 12.2 s, 85 steps, 37.7 MB, codecs {'bf16': 85}, gamma-low 0
+  dllm_bf16        gsm8k_0000: dllm_cache, 35.0 s, 256 steps, 479.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0001: dllm_cache, 33.6 s, 256 steps, 476.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0002: dllm_cache, 34.8 s, 256 steps, 478.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0003: dllm_cache, 35.1 s, 256 steps, 477.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0004: dllm_cache, 35.1 s, 256 steps, 483.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0005: dllm_cache, 35.3 s, 256 steps, 478.6 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0006: dllm_cache, 35.4 s, 256 steps, 477.5 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0007: dllm_cache, 35.2 s, 256 steps, 479.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0008: dllm_cache, 36.6 s, 256 steps, 482.4 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0009: dllm_cache, 34.9 s, 256 steps, 478.9 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_adaptive    gsm8k_0000: dllm_cache, 32.1 s, 256 steps, 480.0 MB, codecs {'bf16': 256}, gamma-low 0
+  fastdllm_int8    gsm8k_0000: fastdllm, 12.7 s, 66 steps, 16.8 MB, codecs {'int8': 66}, gamma-low 0
+  fastdllm_int8    gsm8k_0001: fastdllm, 8.7 s, 46 steps, 13.4 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0002: fastdllm, 6.7 s, 46 steps, 14.3 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 13.2 MB, codecs {'int8': 42}, gamma-low 0
+  fastdllm_int8    gsm8k_0004: fastdllm, 3.3 s, 70 steps, 18.6 MB, codecs {'int8': 70}, gamma-low 0
+  fastdllm_int8    gsm8k_0005: fastdllm, 4.6 s, 109 steps, 21.5 MB, codecs {'int8': 109}, gamma-low 0
+  fastdllm_int8    gsm8k_0006: fastdllm, 2.1 s, 49 steps, 14.2 MB, codecs {'int8': 49}, gamma-low 0
+  fastdllm_int8    gsm8k_0007: fastdllm, 5.2 s, 124 steps, 23.6 MB, codecs {'int8': 124}, gamma-low 0
+  fastdllm_int8    gsm8k_0008: fastdllm, 4.3 s, 93 steps, 21.1 MB, codecs {'int8': 93}, gamma-low 0
+  fastdllm_int8    gsm8k_0009: fastdllm, 2.8 s, 63 steps, 16.4 MB, codecs {'int8': 63}, gamma-low 0
+  fastdllm_int4    gsm8k_0000: fastdllm, 3.5 s, 79 steps, 9.4 MB, codecs {'int4': 79}, gamma-low 0
+  fastdllm_int4    gsm8k_0001: fastdllm, 1.9 s, 44 steps, 6.8 MB, codecs {'int4': 44}, gamma-low 0
+  fastdllm_int4    gsm8k_0002: fastdllm, 2.3 s, 51 steps, 7.7 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 6.8 MB, codecs {'int4': 42}, gamma-low 0
+  fastdllm_int4    gsm8k_0004: fastdllm, 4.2 s, 96 steps, 11.1 MB, codecs {'int4': 96}, gamma-low 0
+  fastdllm_int4    gsm8k_0005: fastdllm, 3.9 s, 91 steps, 10.0 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0006: fastdllm, 2.2 s, 51 steps, 7.5 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0007: fastdllm, 3.9 s, 94 steps, 10.4 MB, codecs {'int4': 94}, gamma-low 0
+  fastdllm_int4    gsm8k_0008: fastdllm, 4.0 s, 91 steps, 10.7 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0009: fastdllm, 3.5 s, 82 steps, 9.6 MB, codecs {'int4': 82}, gamma-low 0
+  dllm_int8        gsm8k_0000: dllm_cache, 15.3 s, 256 steps, 239.8 MB, codecs {'int8': 256}, gamma-low 0
+  auto_fast        gsm8k_0000: fastdllm, 3.0 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+edge connected to 127.0.0.1:7101, RTT 20.54 ms
+  auto_slow        gsm8k_0000: fastdllm, 19.6 s, 66 steps, 18.2 MB, codecs {'bf16': 2, 'int8': 64}, gamma-low 0
+  auto_slow_int4   gsm8k_0000: fastdllm, 13.3 s, 66 steps, 10.7 MB, codecs {'bf16': 2, 'int4': 64}, gamma-low 0
+  gamma_opt_in     gsm8k_0000: fastdllm, 16.8 s, 49 steps, 16.3 MB, codecs {'bf16': 2, 'int8': 47}, gamma-low 40
+
+DASR smoke test:
+  selector        PASS
+  exact_fastdllm  PASS
+  exact_dllm      PASS
+  dllm_adaptive   INFO (runs; PASS)
+  plain_codecs    FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast       PASS
+  auto_slow       PASS
+  auto_slow_int4  PASS
+  gamma_opt_in    PASS
+  concurrent      PASS
+2026-12-13 05:54:00 DASR smoke test done (outputs/dasr_smoke_n10/report.json)
+  selector         PASS
+  exact_fastdllm   PASS
+  exact_dllm       PASS
+  dllm_adaptive    INFO (runs; PASS)
+  plain_codecs     FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast        PASS
+  auto_slow        PASS
+  auto_slow_int4   PASS
+  gamma_opt_in     PASS
+  concurrent       PASS
+L1: FAILED ['plain_codecs']
+2026-12-13 05:54:00 L1, released runtime vs prototype, 10 problems stopped (code 1); retrying in 2 min, keeping the finished problems
+2026-12-13 05:56:00 === L1, released runtime vs prototype, 10 problems (attempt 7) on GPU 2: NVIDIA RTX A6000, 48655 MiB
+2026-12-13 05:56:20 DASR cloud | backends ['fastdllm', 'dllm_cache'] | split after layer 4 | NVIDIA RTX A6000 | 22.9 GiB | listening on 127.0.0.1:7100
+Traceback (most recent call last):
+  File "/mnt/mydisk/mery-splitdllm/split-dllm/dasr1/experiments/dasr_smoke.py", line 185, in <module>
+    main()
+  File "/mnt/mydisk/mery-splitdllm/split-dllm/dasr1/experiments/dasr_smoke.py", line 103, in main
+    edge = DASREdge(a.direct, split=4)
+  File "/mnt/mydisk/mery-splitdllm/split-dllm/dasr_framework/edge.py", line 109, in __init__
+    models["fastdllm"] = load_edge_model("fastdllm", MODEL_NAME, self.split, dev,
+  File "/mnt/mydisk/mery-splitdllm/split-dllm/dasr1/src/remote_split.py", line 482, in load_edge_model
+    model = build(cfg)
+  File "/mnt/mydisk/mery-splitdllm/split-dllm/dasr1/src/remote_split.py", line 472, in <lambda>
+    build = lambda c: pkg.DreamModel(c)  # noqa: E731
+  File "/mnt/mydisk/mery-splitdllm/Fast-dLLM/v1/dream/model/modeling_dream.py", line 796, in __init__
+    self.model = DreamBaseModel(config)
+  File "/mnt/mydisk/mery-splitdllm/Fast-dLLM/v1/dream/model/modeling_dream.py", line 653, in __init__
+    [DreamDecoderLayer(config, layer_idx) for layer_idx in range(config.num_hidden_layers)]
+  File "/mnt/mydisk/mery-splitdllm/Fast-dLLM/v1/dream/model/modeling_dream.py", line 653, in <listcomp>
+    [DreamDecoderLayer(config, layer_idx) for layer_idx in range(config.num_hidden_layers)]
+  File "/mnt/mydisk/mery-splitdllm/Fast-dLLM/v1/dream/model/modeling_dream.py", line 487, in __init__
+    self.mlp = DreamMLP(config)
+  File "/mnt/mydisk/mery-splitdllm/Fast-dLLM/v1/dream/model/modeling_dream.py", line 232, in __init__
+    self.up_proj = nn.Linear(self.hidden_size, self.intermediate_size, bias=False)
+  File "/mnt/mydisk/mery-splitdllm/env/lib/python3.10/site-packages/torch/nn/modules/linear.py", line 106, in __init__
+    torch.empty((out_features, in_features), **factory_kwargs)
+  File "/mnt/mydisk/mery-splitdllm/env/lib/python3.10/site-packages/torch/utils/_device.py", line 106, in __torch_function__
+    return func(*args, **kwargs)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 130.00 MiB. GPU 0 has a total capacity of 47.53 GiB of which 33.62 MiB is free. Process 345387 has 23.42 GiB memory in use. Process 345223 has 19.33 GiB memory in use. Including non-PyTorch memory, this process has 4.72 GiB memory in use. Of the allocated memory 4.39 GiB is allocated by PyTorch, and 37.88 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+2026-12-13 05:56:26 DASR smoke test done (outputs/dasr_smoke_n10/report.json)
+  selector         PASS
+  exact_fastdllm   PASS
+  exact_dllm       PASS
+  dllm_adaptive    INFO (runs; PASS)
+  plain_codecs     FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast        PASS
+  auto_slow        PASS
+  auto_slow_int4   PASS
+  gamma_opt_in     PASS
+  concurrent       PASS
+L1: FAILED ['plain_codecs']
+2026-12-13 05:56:26 L1, released runtime vs prototype, 10 problems stopped (code 1); retrying in 2 min, keeping the finished problems
+2026-12-13 05:58:26 === L1, released runtime vs prototype, 10 problems (attempt 8) on GPU 2: NVIDIA RTX A6000, 48655 MiB
+2026-12-13 05:58:46 DASR cloud | backends ['fastdllm', 'dllm_cache'] | split after layer 4 | NVIDIA RTX A6000 | 22.9 GiB | listening on 127.0.0.1:7100
+edge connected to 127.0.0.1:7100, RTT 0.04 ms
+  fastdllm_bf16    gsm8k_0000: fastdllm, 4.4 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+  fastdllm_bf16    gsm8k_0001: fastdllm, 2.3 s, 50 steps, 27.8 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0002: fastdllm, 2.4 s, 50 steps, 29.5 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0003: fastdllm, 2.0 s, 42 steps, 26.4 MB, codecs {'bf16': 42}, gamma-low 0
+  fastdllm_bf16    gsm8k_0004: fastdllm, 3.5 s, 72 steps, 37.7 MB, codecs {'bf16': 72}, gamma-low 0
+  fastdllm_bf16    gsm8k_0005: fastdllm, 5.1 s, 112 steps, 43.7 MB, codecs {'bf16': 112}, gamma-low 0
+  fastdllm_bf16    gsm8k_0006: fastdllm, 2.2 s, 49 steps, 28.4 MB, codecs {'bf16': 49}, gamma-low 0
+  fastdllm_bf16    gsm8k_0007: fastdllm, 6.2 s, 142 steps, 51.4 MB, codecs {'bf16': 142}, gamma-low 0
+  fastdllm_bf16    gsm8k_0008: fastdllm, 4.3 s, 95 steps, 42.6 MB, codecs {'bf16': 95}, gamma-low 0
+  fastdllm_bf16    gsm8k_0009: fastdllm, 3.7 s, 85 steps, 37.7 MB, codecs {'bf16': 85}, gamma-low 0
+  dllm_bf16        gsm8k_0000: dllm_cache, 16.3 s, 256 steps, 479.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0001: dllm_cache, 16.1 s, 256 steps, 476.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0002: dllm_cache, 15.7 s, 256 steps, 478.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0003: dllm_cache, 15.8 s, 256 steps, 477.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0004: dllm_cache, 16.3 s, 256 steps, 483.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0005: dllm_cache, 16.3 s, 256 steps, 478.6 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0006: dllm_cache, 15.8 s, 256 steps, 477.5 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0007: dllm_cache, 15.9 s, 256 steps, 479.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0008: dllm_cache, 16.6 s, 256 steps, 482.4 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0009: dllm_cache, 15.6 s, 256 steps, 478.9 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_adaptive    gsm8k_0000: dllm_cache, 14.8 s, 256 steps, 480.0 MB, codecs {'bf16': 256}, gamma-low 0
+  fastdllm_int8    gsm8k_0000: fastdllm, 3.1 s, 66 steps, 16.8 MB, codecs {'int8': 66}, gamma-low 0
+  fastdllm_int8    gsm8k_0001: fastdllm, 2.1 s, 46 steps, 13.4 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0002: fastdllm, 2.1 s, 46 steps, 14.3 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 13.2 MB, codecs {'int8': 42}, gamma-low 0
+  fastdllm_int8    gsm8k_0004: fastdllm, 3.5 s, 70 steps, 18.6 MB, codecs {'int8': 70}, gamma-low 0
+  fastdllm_int8    gsm8k_0005: fastdllm, 4.8 s, 109 steps, 21.5 MB, codecs {'int8': 109}, gamma-low 0
+  fastdllm_int8    gsm8k_0006: fastdllm, 2.3 s, 49 steps, 14.2 MB, codecs {'int8': 49}, gamma-low 0
+  fastdllm_int8    gsm8k_0007: fastdllm, 5.6 s, 124 steps, 23.6 MB, codecs {'int8': 124}, gamma-low 0
+  fastdllm_int8    gsm8k_0008: fastdllm, 4.5 s, 93 steps, 21.1 MB, codecs {'int8': 93}, gamma-low 0
+  fastdllm_int8    gsm8k_0009: fastdllm, 2.9 s, 63 steps, 16.4 MB, codecs {'int8': 63}, gamma-low 0
+  fastdllm_int4    gsm8k_0000: fastdllm, 3.5 s, 79 steps, 9.4 MB, codecs {'int4': 79}, gamma-low 0
+  fastdllm_int4    gsm8k_0001: fastdllm, 2.1 s, 44 steps, 6.8 MB, codecs {'int4': 44}, gamma-low 0
+  fastdllm_int4    gsm8k_0002: fastdllm, 2.3 s, 51 steps, 7.7 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0003: fastdllm, 2.0 s, 42 steps, 6.8 MB, codecs {'int4': 42}, gamma-low 0
+  fastdllm_int4    gsm8k_0004: fastdllm, 4.6 s, 96 steps, 11.1 MB, codecs {'int4': 96}, gamma-low 0
+  fastdllm_int4    gsm8k_0005: fastdllm, 4.0 s, 91 steps, 10.0 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0006: fastdllm, 2.3 s, 51 steps, 7.5 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0007: fastdllm, 4.1 s, 94 steps, 10.4 MB, codecs {'int4': 94}, gamma-low 0
+  fastdllm_int4    gsm8k_0008: fastdllm, 4.3 s, 91 steps, 10.7 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0009: fastdllm, 3.7 s, 82 steps, 9.6 MB, codecs {'int4': 82}, gamma-low 0
+  dllm_int8        gsm8k_0000: dllm_cache, 16.0 s, 256 steps, 239.8 MB, codecs {'int8': 256}, gamma-low 0
+  auto_fast        gsm8k_0000: fastdllm, 2.9 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+edge connected to 127.0.0.1:7101, RTT 20.53 ms
+  auto_slow        gsm8k_0000: fastdllm, 19.5 s, 66 steps, 18.2 MB, codecs {'bf16': 2, 'int8': 64}, gamma-low 0
+  auto_slow_int4   gsm8k_0000: fastdllm, 13.3 s, 66 steps, 10.7 MB, codecs {'bf16': 2, 'int4': 64}, gamma-low 0
+  gamma_opt_in     gsm8k_0000: fastdllm, 16.8 s, 49 steps, 16.3 MB, codecs {'bf16': 2, 'int8': 47}, gamma-low 40
+
+DASR smoke test:
+  selector        PASS
+  exact_fastdllm  PASS
+  exact_dllm      PASS
+  dllm_adaptive   INFO (runs; PASS)
+  plain_codecs    FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast       PASS
+  auto_slow       PASS
+  auto_slow_int4  PASS
+  gamma_opt_in    PASS
+  concurrent      PASS
+2026-12-13 06:05:55 DASR smoke test done (outputs/dasr_smoke_n10/report.json)
+  selector         PASS
+  exact_fastdllm   PASS
+  exact_dllm       PASS
+  dllm_adaptive    INFO (runs; PASS)
+  plain_codecs     FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast        PASS
+  auto_slow        PASS
+  auto_slow_int4   PASS
+  gamma_opt_in     PASS
+  concurrent       PASS
+L1: FAILED ['plain_codecs']
+2026-12-13 06:05:55 L1, released runtime vs prototype, 10 problems stopped (code 1); retrying in 2 min, keeping the finished problems
+2026-12-13 06:07:55 === L1, released runtime vs prototype, 10 problems (attempt 9) on GPU 2: NVIDIA RTX A6000, 48655 MiB
+2026-12-13 06:08:15 DASR cloud | backends ['fastdllm', 'dllm_cache'] | split after layer 4 | NVIDIA RTX A6000 | 22.9 GiB | listening on 127.0.0.1:7100
+edge connected to 127.0.0.1:7100, RTT 0.04 ms
+  fastdllm_bf16    gsm8k_0000: fastdllm, 3.9 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+  fastdllm_bf16    gsm8k_0001: fastdllm, 2.1 s, 50 steps, 27.8 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0002: fastdllm, 2.2 s, 50 steps, 29.5 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 26.4 MB, codecs {'bf16': 42}, gamma-low 0
+  fastdllm_bf16    gsm8k_0004: fastdllm, 3.5 s, 72 steps, 37.7 MB, codecs {'bf16': 72}, gamma-low 0
+  fastdllm_bf16    gsm8k_0005: fastdllm, 4.9 s, 112 steps, 43.7 MB, codecs {'bf16': 112}, gamma-low 0
+  fastdllm_bf16    gsm8k_0006: fastdllm, 2.2 s, 49 steps, 28.4 MB, codecs {'bf16': 49}, gamma-low 0
+  fastdllm_bf16    gsm8k_0007: fastdllm, 6.0 s, 142 steps, 51.4 MB, codecs {'bf16': 142}, gamma-low 0
+  fastdllm_bf16    gsm8k_0008: fastdllm, 4.3 s, 95 steps, 42.6 MB, codecs {'bf16': 95}, gamma-low 0
+  fastdllm_bf16    gsm8k_0009: fastdllm, 3.6 s, 85 steps, 37.7 MB, codecs {'bf16': 85}, gamma-low 0
+  dllm_bf16        gsm8k_0000: dllm_cache, 15.4 s, 256 steps, 479.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0001: dllm_cache, 15.5 s, 256 steps, 476.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0002: dllm_cache, 16.0 s, 256 steps, 478.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0003: dllm_cache, 15.7 s, 256 steps, 477.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0004: dllm_cache, 16.6 s, 256 steps, 483.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0005: dllm_cache, 15.7 s, 256 steps, 478.6 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0006: dllm_cache, 15.5 s, 256 steps, 477.5 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0007: dllm_cache, 15.4 s, 256 steps, 479.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0008: dllm_cache, 16.0 s, 256 steps, 482.4 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0009: dllm_cache, 15.2 s, 256 steps, 478.9 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_adaptive    gsm8k_0000: dllm_cache, 14.8 s, 256 steps, 480.0 MB, codecs {'bf16': 256}, gamma-low 0
+  fastdllm_int8    gsm8k_0000: fastdllm, 3.3 s, 66 steps, 16.8 MB, codecs {'int8': 66}, gamma-low 0
+  fastdllm_int8    gsm8k_0001: fastdllm, 2.1 s, 46 steps, 13.4 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0002: fastdllm, 2.1 s, 46 steps, 14.3 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 13.2 MB, codecs {'int8': 42}, gamma-low 0
+  fastdllm_int8    gsm8k_0004: fastdllm, 3.3 s, 70 steps, 18.6 MB, codecs {'int8': 70}, gamma-low 0
+  fastdllm_int8    gsm8k_0005: fastdllm, 4.8 s, 109 steps, 21.5 MB, codecs {'int8': 109}, gamma-low 0
+  fastdllm_int8    gsm8k_0006: fastdllm, 2.2 s, 49 steps, 14.2 MB, codecs {'int8': 49}, gamma-low 0
+  fastdllm_int8    gsm8k_0007: fastdllm, 5.2 s, 124 steps, 23.6 MB, codecs {'int8': 124}, gamma-low 0
+  fastdllm_int8    gsm8k_0008: fastdllm, 4.2 s, 93 steps, 21.1 MB, codecs {'int8': 93}, gamma-low 0
+  fastdllm_int8    gsm8k_0009: fastdllm, 2.7 s, 63 steps, 16.4 MB, codecs {'int8': 63}, gamma-low 0
+  fastdllm_int4    gsm8k_0000: fastdllm, 3.5 s, 79 steps, 9.4 MB, codecs {'int4': 79}, gamma-low 0
+  fastdllm_int4    gsm8k_0001: fastdllm, 2.1 s, 44 steps, 6.8 MB, codecs {'int4': 44}, gamma-low 0
+  fastdllm_int4    gsm8k_0002: fastdllm, 2.2 s, 51 steps, 7.7 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 6.8 MB, codecs {'int4': 42}, gamma-low 0
+  fastdllm_int4    gsm8k_0004: fastdllm, 4.3 s, 96 steps, 11.1 MB, codecs {'int4': 96}, gamma-low 0
+  fastdllm_int4    gsm8k_0005: fastdllm, 3.9 s, 91 steps, 10.0 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0006: fastdllm, 2.3 s, 51 steps, 7.5 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0007: fastdllm, 4.0 s, 94 steps, 10.4 MB, codecs {'int4': 94}, gamma-low 0
+  fastdllm_int4    gsm8k_0008: fastdllm, 4.0 s, 91 steps, 10.7 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0009: fastdllm, 3.5 s, 82 steps, 9.6 MB, codecs {'int4': 82}, gamma-low 0
+  dllm_int8        gsm8k_0000: dllm_cache, 15.3 s, 256 steps, 239.8 MB, codecs {'int8': 256}, gamma-low 0
+  auto_fast        gsm8k_0000: fastdllm, 3.1 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+edge connected to 127.0.0.1:7101, RTT 20.48 ms
+  auto_slow        gsm8k_0000: fastdllm, 19.7 s, 66 steps, 18.2 MB, codecs {'bf16': 2, 'int8': 64}, gamma-low 0
+  auto_slow_int4   gsm8k_0000: fastdllm, 13.4 s, 66 steps, 10.7 MB, codecs {'bf16': 2, 'int4': 64}, gamma-low 0
+  gamma_opt_in     gsm8k_0000: fastdllm, 16.8 s, 49 steps, 16.3 MB, codecs {'bf16': 2, 'int8': 47}, gamma-low 40
+
+DASR smoke test:
+  selector        PASS
+  exact_fastdllm  PASS
+  exact_dllm      PASS
+  dllm_adaptive   INFO (runs; PASS)
+  plain_codecs    FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast       PASS
+  auto_slow       PASS
+  auto_slow_int4  PASS
+  gamma_opt_in    PASS
+  concurrent      PASS
+2026-12-13 06:15:16 DASR smoke test done (outputs/dasr_smoke_n10/report.json)
+  selector         PASS
+  exact_fastdllm   PASS
+  exact_dllm       PASS
+  dllm_adaptive    INFO (runs; PASS)
+  plain_codecs     FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast        PASS
+  auto_slow        PASS
+  auto_slow_int4   PASS
+  gamma_opt_in     PASS
+  concurrent       PASS
+L1: FAILED ['plain_codecs']
+2026-12-13 06:15:16 L1, released runtime vs prototype, 10 problems stopped (code 1); retrying in 2 min, keeping the finished problems
+2026-12-13 06:17:16 === L1, released runtime vs prototype, 10 problems (attempt 10) on GPU 2: NVIDIA RTX A6000, 48655 MiB
+2026-12-13 06:17:36 DASR cloud | backends ['fastdllm', 'dllm_cache'] | split after layer 4 | NVIDIA RTX A6000 | 22.9 GiB | listening on 127.0.0.1:7100
+edge connected to 127.0.0.1:7100, RTT 0.04 ms
+  fastdllm_bf16    gsm8k_0000: fastdllm, 4.2 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+  fastdllm_bf16    gsm8k_0001: fastdllm, 2.2 s, 50 steps, 27.8 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0002: fastdllm, 2.3 s, 50 steps, 29.5 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 26.4 MB, codecs {'bf16': 42}, gamma-low 0
+  fastdllm_bf16    gsm8k_0004: fastdllm, 3.4 s, 72 steps, 37.7 MB, codecs {'bf16': 72}, gamma-low 0
+  fastdllm_bf16    gsm8k_0005: fastdllm, 5.0 s, 112 steps, 43.7 MB, codecs {'bf16': 112}, gamma-low 0
+  fastdllm_bf16    gsm8k_0006: fastdllm, 2.2 s, 49 steps, 28.4 MB, codecs {'bf16': 49}, gamma-low 0
+  fastdllm_bf16    gsm8k_0007: fastdllm, 5.9 s, 142 steps, 51.4 MB, codecs {'bf16': 142}, gamma-low 0
+  fastdllm_bf16    gsm8k_0008: fastdllm, 4.3 s, 95 steps, 42.6 MB, codecs {'bf16': 95}, gamma-low 0
+  fastdllm_bf16    gsm8k_0009: fastdllm, 3.6 s, 85 steps, 37.7 MB, codecs {'bf16': 85}, gamma-low 0
+  dllm_bf16        gsm8k_0000: dllm_cache, 15.4 s, 256 steps, 479.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0001: dllm_cache, 15.8 s, 256 steps, 476.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0002: dllm_cache, 15.5 s, 256 steps, 478.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0003: dllm_cache, 15.3 s, 256 steps, 477.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0004: dllm_cache, 16.2 s, 256 steps, 483.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0005: dllm_cache, 15.4 s, 256 steps, 478.6 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0006: dllm_cache, 15.3 s, 256 steps, 477.5 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0007: dllm_cache, 16.0 s, 256 steps, 479.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0008: dllm_cache, 16.2 s, 256 steps, 482.4 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0009: dllm_cache, 15.4 s, 256 steps, 478.9 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_adaptive    gsm8k_0000: dllm_cache, 14.6 s, 256 steps, 480.0 MB, codecs {'bf16': 256}, gamma-low 0
+  fastdllm_int8    gsm8k_0000: fastdllm, 3.0 s, 66 steps, 16.8 MB, codecs {'int8': 66}, gamma-low 0
+  fastdllm_int8    gsm8k_0001: fastdllm, 2.1 s, 46 steps, 13.4 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0002: fastdllm, 2.0 s, 46 steps, 14.3 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 13.2 MB, codecs {'int8': 42}, gamma-low 0
+  fastdllm_int8    gsm8k_0004: fastdllm, 3.2 s, 70 steps, 18.6 MB, codecs {'int8': 70}, gamma-low 0
+  fastdllm_int8    gsm8k_0005: fastdllm, 4.6 s, 109 steps, 21.5 MB, codecs {'int8': 109}, gamma-low 0
+  fastdllm_int8    gsm8k_0006: fastdllm, 2.2 s, 49 steps, 14.2 MB, codecs {'int8': 49}, gamma-low 0
+  fastdllm_int8    gsm8k_0007: fastdllm, 5.4 s, 124 steps, 23.6 MB, codecs {'int8': 124}, gamma-low 0
+  fastdllm_int8    gsm8k_0008: fastdllm, 4.2 s, 93 steps, 21.1 MB, codecs {'int8': 93}, gamma-low 0
+  fastdllm_int8    gsm8k_0009: fastdllm, 2.8 s, 63 steps, 16.4 MB, codecs {'int8': 63}, gamma-low 0
+  fastdllm_int4    gsm8k_0000: fastdllm, 3.4 s, 79 steps, 9.4 MB, codecs {'int4': 79}, gamma-low 0
+  fastdllm_int4    gsm8k_0001: fastdllm, 2.0 s, 44 steps, 6.8 MB, codecs {'int4': 44}, gamma-low 0
+  fastdllm_int4    gsm8k_0002: fastdllm, 2.2 s, 51 steps, 7.7 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 6.8 MB, codecs {'int4': 42}, gamma-low 0
+  fastdllm_int4    gsm8k_0004: fastdllm, 4.6 s, 96 steps, 11.1 MB, codecs {'int4': 96}, gamma-low 0
+  fastdllm_int4    gsm8k_0005: fastdllm, 4.0 s, 91 steps, 10.0 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0006: fastdllm, 2.2 s, 51 steps, 7.5 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0007: fastdllm, 4.1 s, 94 steps, 10.4 MB, codecs {'int4': 94}, gamma-low 0
+  fastdllm_int4    gsm8k_0008: fastdllm, 4.1 s, 91 steps, 10.7 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0009: fastdllm, 3.6 s, 82 steps, 9.6 MB, codecs {'int4': 82}, gamma-low 0
+  dllm_int8        gsm8k_0000: dllm_cache, 15.4 s, 256 steps, 239.8 MB, codecs {'int8': 256}, gamma-low 0
+  auto_fast        gsm8k_0000: fastdllm, 2.9 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+edge connected to 127.0.0.1:7101, RTT 20.51 ms
+  auto_slow        gsm8k_0000: fastdllm, 19.9 s, 66 steps, 18.2 MB, codecs {'bf16': 2, 'int8': 64}, gamma-low 0
+  auto_slow_int4   gsm8k_0000: fastdllm, 13.3 s, 66 steps, 10.7 MB, codecs {'bf16': 2, 'int4': 64}, gamma-low 0
+  gamma_opt_in     gsm8k_0000: fastdllm, 16.7 s, 49 steps, 16.3 MB, codecs {'bf16': 2, 'int8': 47}, gamma-low 40
+
+DASR smoke test:
+  selector        PASS
+  exact_fastdllm  PASS
+  exact_dllm      PASS
+  dllm_adaptive   INFO (runs; PASS)
+  plain_codecs    FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast       PASS
+  auto_slow       PASS
+  auto_slow_int4  PASS
+  gamma_opt_in    PASS
+  concurrent      PASS
+2026-12-13 06:24:39 DASR smoke test done (outputs/dasr_smoke_n10/report.json)
+  selector         PASS
+  exact_fastdllm   PASS
+  exact_dllm       PASS
+  dllm_adaptive    INFO (runs; PASS)
+  plain_codecs     FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast        PASS
+  auto_slow        PASS
+  auto_slow_int4   PASS
+  gamma_opt_in     PASS
+  concurrent       PASS
+L1: FAILED ['plain_codecs']
+2026-12-13 06:24:39 L1, released runtime vs prototype, 10 problems stopped (code 1); retrying in 2 min, keeping the finished problems
+2026-12-13 06:26:39 === L1, released runtime vs prototype, 10 problems (attempt 11) on GPU 2: NVIDIA RTX A6000, 48655 MiB
+2026-12-13 06:26:39 DASR cloud | backends ['fastdllm', 'dllm_cache'] | split after layer 4 | NVIDIA RTX A6000 | 22.9 GiB | listening on 127.0.0.1:7100
+edge connected to 127.0.0.1:7100, RTT 0.04 ms
+  fastdllm_bf16    gsm8k_0000: fastdllm, 3.9 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+  fastdllm_bf16    gsm8k_0001: fastdllm, 2.4 s, 50 steps, 27.8 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0002: fastdllm, 2.3 s, 50 steps, 29.5 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0003: fastdllm, 1.8 s, 42 steps, 26.4 MB, codecs {'bf16': 42}, gamma-low 0
+  fastdllm_bf16    gsm8k_0004: fastdllm, 3.4 s, 72 steps, 37.7 MB, codecs {'bf16': 72}, gamma-low 0
+  fastdllm_bf16    gsm8k_0005: fastdllm, 5.3 s, 112 steps, 43.7 MB, codecs {'bf16': 112}, gamma-low 0
+  fastdllm_bf16    gsm8k_0006: fastdllm, 2.3 s, 49 steps, 28.4 MB, codecs {'bf16': 49}, gamma-low 0
+  fastdllm_bf16    gsm8k_0007: fastdllm, 6.3 s, 142 steps, 51.4 MB, codecs {'bf16': 142}, gamma-low 0
+  fastdllm_bf16    gsm8k_0008: fastdllm, 4.3 s, 95 steps, 42.6 MB, codecs {'bf16': 95}, gamma-low 0
+  fastdllm_bf16    gsm8k_0009: fastdllm, 3.9 s, 85 steps, 37.7 MB, codecs {'bf16': 85}, gamma-low 0
+  dllm_bf16        gsm8k_0000: dllm_cache, 16.4 s, 256 steps, 479.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0001: dllm_cache, 16.4 s, 256 steps, 476.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0002: dllm_cache, 16.1 s, 256 steps, 478.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0003: dllm_cache, 16.0 s, 256 steps, 477.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0004: dllm_cache, 16.4 s, 256 steps, 483.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0005: dllm_cache, 15.8 s, 256 steps, 478.6 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0006: dllm_cache, 15.9 s, 256 steps, 477.5 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0007: dllm_cache, 15.9 s, 256 steps, 479.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0008: dllm_cache, 16.7 s, 256 steps, 482.4 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0009: dllm_cache, 15.8 s, 256 steps, 478.9 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_adaptive    gsm8k_0000: dllm_cache, 14.7 s, 256 steps, 480.0 MB, codecs {'bf16': 256}, gamma-low 0
+  fastdllm_int8    gsm8k_0000: fastdllm, 3.1 s, 66 steps, 16.8 MB, codecs {'int8': 66}, gamma-low 0
+  fastdllm_int8    gsm8k_0001: fastdllm, 2.2 s, 46 steps, 13.4 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0002: fastdllm, 2.2 s, 46 steps, 14.3 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0003: fastdllm, 2.0 s, 42 steps, 13.2 MB, codecs {'int8': 42}, gamma-low 0
+  fastdllm_int8    gsm8k_0004: fastdllm, 3.3 s, 70 steps, 18.6 MB, codecs {'int8': 70}, gamma-low 0
+  fastdllm_int8    gsm8k_0005: fastdllm, 4.9 s, 109 steps, 21.5 MB, codecs {'int8': 109}, gamma-low 0
+  fastdllm_int8    gsm8k_0006: fastdllm, 2.3 s, 49 steps, 14.2 MB, codecs {'int8': 49}, gamma-low 0
+  fastdllm_int8    gsm8k_0007: fastdllm, 5.5 s, 124 steps, 23.6 MB, codecs {'int8': 124}, gamma-low 0
+  fastdllm_int8    gsm8k_0008: fastdllm, 4.2 s, 93 steps, 21.1 MB, codecs {'int8': 93}, gamma-low 0
+  fastdllm_int8    gsm8k_0009: fastdllm, 2.8 s, 63 steps, 16.4 MB, codecs {'int8': 63}, gamma-low 0
+  fastdllm_int4    gsm8k_0000: fastdllm, 3.7 s, 79 steps, 9.4 MB, codecs {'int4': 79}, gamma-low 0
+  fastdllm_int4    gsm8k_0001: fastdllm, 2.0 s, 44 steps, 6.8 MB, codecs {'int4': 44}, gamma-low 0
+  fastdllm_int4    gsm8k_0002: fastdllm, 2.4 s, 51 steps, 7.7 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0003: fastdllm, 2.0 s, 42 steps, 6.8 MB, codecs {'int4': 42}, gamma-low 0
+  fastdllm_int4    gsm8k_0004: fastdllm, 4.6 s, 96 steps, 11.1 MB, codecs {'int4': 96}, gamma-low 0
+  fastdllm_int4    gsm8k_0005: fastdllm, 4.0 s, 91 steps, 10.0 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0006: fastdllm, 2.5 s, 51 steps, 7.5 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0007: fastdllm, 4.2 s, 94 steps, 10.4 MB, codecs {'int4': 94}, gamma-low 0
+  fastdllm_int4    gsm8k_0008: fastdllm, 4.2 s, 91 steps, 10.7 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0009: fastdllm, 3.6 s, 82 steps, 9.6 MB, codecs {'int4': 82}, gamma-low 0
+  dllm_int8        gsm8k_0000: dllm_cache, 16.0 s, 256 steps, 239.8 MB, codecs {'int8': 256}, gamma-low 0
+  auto_fast        gsm8k_0000: fastdllm, 3.1 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+edge connected to 127.0.0.1:7101, RTT 20.52 ms
+  auto_slow        gsm8k_0000: fastdllm, 19.9 s, 66 steps, 18.2 MB, codecs {'bf16': 2, 'int8': 64}, gamma-low 0
+  auto_slow_int4   gsm8k_0000: fastdllm, 13.3 s, 66 steps, 10.7 MB, codecs {'bf16': 2, 'int4': 64}, gamma-low 0
+  gamma_opt_in     gsm8k_0000: fastdllm, 16.7 s, 49 steps, 16.3 MB, codecs {'bf16': 2, 'int8': 47}, gamma-low 40
+
+DASR smoke test:
+  selector        PASS
+  exact_fastdllm  PASS
+  exact_dllm      PASS
+  dllm_adaptive   INFO (runs; PASS)
+  plain_codecs    FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast       PASS
+  auto_slow       PASS
+  auto_slow_int4  PASS
+  gamma_opt_in    PASS
+  concurrent      PASS
+2026-12-13 06:34:00 DASR smoke test done (outputs/dasr_smoke_n10/report.json)
+  selector         PASS
+  exact_fastdllm   PASS
+  exact_dllm       PASS
+  dllm_adaptive    INFO (runs; PASS)
+  plain_codecs     FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast        PASS
+  auto_slow        PASS
+  auto_slow_int4   PASS
+  gamma_opt_in     PASS
+  concurrent       PASS
+L1: FAILED ['plain_codecs']
+2026-12-13 06:34:00 L1, released runtime vs prototype, 10 problems stopped (code 1); retrying in 2 min, keeping the finished problems
+2026-12-13 06:36:00 === L1, released runtime vs prototype, 10 problems (attempt 12) on GPU 2: NVIDIA RTX A6000, 48655 MiB
+2026-12-13 06:36:20 DASR cloud | backends ['fastdllm', 'dllm_cache'] | split after layer 4 | NVIDIA RTX A6000 | 22.9 GiB | listening on 127.0.0.1:7100
+edge connected to 127.0.0.1:7100, RTT 0.05 ms
+  fastdllm_bf16    gsm8k_0000: fastdllm, 3.9 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+  fastdllm_bf16    gsm8k_0001: fastdllm, 2.2 s, 50 steps, 27.8 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0002: fastdllm, 2.2 s, 50 steps, 29.5 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 26.4 MB, codecs {'bf16': 42}, gamma-low 0
+  fastdllm_bf16    gsm8k_0004: fastdllm, 3.3 s, 72 steps, 37.7 MB, codecs {'bf16': 72}, gamma-low 0
+  fastdllm_bf16    gsm8k_0005: fastdllm, 4.9 s, 112 steps, 43.7 MB, codecs {'bf16': 112}, gamma-low 0
+  fastdllm_bf16    gsm8k_0006: fastdllm, 2.2 s, 49 steps, 28.4 MB, codecs {'bf16': 49}, gamma-low 0
+  fastdllm_bf16    gsm8k_0007: fastdllm, 6.1 s, 142 steps, 51.4 MB, codecs {'bf16': 142}, gamma-low 0
+  fastdllm_bf16    gsm8k_0008: fastdllm, 4.3 s, 95 steps, 42.6 MB, codecs {'bf16': 95}, gamma-low 0
+  fastdllm_bf16    gsm8k_0009: fastdllm, 3.7 s, 85 steps, 37.7 MB, codecs {'bf16': 85}, gamma-low 0
+  dllm_bf16        gsm8k_0000: dllm_cache, 15.9 s, 256 steps, 479.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0001: dllm_cache, 15.5 s, 256 steps, 476.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0002: dllm_cache, 15.2 s, 256 steps, 478.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0003: dllm_cache, 15.1 s, 256 steps, 477.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0004: dllm_cache, 16.4 s, 256 steps, 483.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0005: dllm_cache, 15.2 s, 256 steps, 478.6 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0006: dllm_cache, 15.7 s, 256 steps, 477.5 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0007: dllm_cache, 15.3 s, 256 steps, 479.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0008: dllm_cache, 16.1 s, 256 steps, 482.4 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0009: dllm_cache, 15.6 s, 256 steps, 478.9 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_adaptive    gsm8k_0000: dllm_cache, 14.3 s, 256 steps, 480.0 MB, codecs {'bf16': 256}, gamma-low 0
+  fastdllm_int8    gsm8k_0000: fastdllm, 3.1 s, 66 steps, 16.8 MB, codecs {'int8': 66}, gamma-low 0
+  fastdllm_int8    gsm8k_0001: fastdllm, 2.1 s, 46 steps, 13.4 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0002: fastdllm, 2.0 s, 46 steps, 14.3 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 13.2 MB, codecs {'int8': 42}, gamma-low 0
+  fastdllm_int8    gsm8k_0004: fastdllm, 3.4 s, 70 steps, 18.6 MB, codecs {'int8': 70}, gamma-low 0
+  fastdllm_int8    gsm8k_0005: fastdllm, 4.7 s, 109 steps, 21.5 MB, codecs {'int8': 109}, gamma-low 0
+  fastdllm_int8    gsm8k_0006: fastdllm, 2.2 s, 49 steps, 14.2 MB, codecs {'int8': 49}, gamma-low 0
+  fastdllm_int8    gsm8k_0007: fastdllm, 5.5 s, 124 steps, 23.6 MB, codecs {'int8': 124}, gamma-low 0
+  fastdllm_int8    gsm8k_0008: fastdllm, 4.2 s, 93 steps, 21.1 MB, codecs {'int8': 93}, gamma-low 0
+  fastdllm_int8    gsm8k_0009: fastdllm, 2.8 s, 63 steps, 16.4 MB, codecs {'int8': 63}, gamma-low 0
+  fastdllm_int4    gsm8k_0000: fastdllm, 3.6 s, 79 steps, 9.4 MB, codecs {'int4': 79}, gamma-low 0
+  fastdllm_int4    gsm8k_0001: fastdllm, 1.9 s, 44 steps, 6.8 MB, codecs {'int4': 44}, gamma-low 0
+  fastdllm_int4    gsm8k_0002: fastdllm, 2.3 s, 51 steps, 7.7 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 6.8 MB, codecs {'int4': 42}, gamma-low 0
+  fastdllm_int4    gsm8k_0004: fastdllm, 4.4 s, 96 steps, 11.1 MB, codecs {'int4': 96}, gamma-low 0
+  fastdllm_int4    gsm8k_0005: fastdllm, 4.0 s, 91 steps, 10.0 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0006: fastdllm, 2.2 s, 51 steps, 7.5 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0007: fastdllm, 4.0 s, 94 steps, 10.4 MB, codecs {'int4': 94}, gamma-low 0
+  fastdllm_int4    gsm8k_0008: fastdllm, 4.1 s, 91 steps, 10.7 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0009: fastdllm, 3.6 s, 82 steps, 9.6 MB, codecs {'int4': 82}, gamma-low 0
+  dllm_int8        gsm8k_0000: dllm_cache, 15.3 s, 256 steps, 239.8 MB, codecs {'int8': 256}, gamma-low 0
+  auto_fast        gsm8k_0000: fastdllm, 2.7 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+edge connected to 127.0.0.1:7101, RTT 20.49 ms
+  auto_slow        gsm8k_0000: fastdllm, 19.8 s, 66 steps, 18.2 MB, codecs {'bf16': 2, 'int8': 64}, gamma-low 0
+  auto_slow_int4   gsm8k_0000: fastdllm, 13.2 s, 66 steps, 10.7 MB, codecs {'bf16': 2, 'int4': 64}, gamma-low 0
+  gamma_opt_in     gsm8k_0000: fastdllm, 16.7 s, 49 steps, 16.3 MB, codecs {'bf16': 2, 'int8': 47}, gamma-low 40
+
+DASR smoke test:
+  selector        PASS
+  exact_fastdllm  PASS
+  exact_dllm      PASS
+  dllm_adaptive   INFO (runs; PASS)
+  plain_codecs    FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast       PASS
+  auto_slow       PASS
+  auto_slow_int4  PASS
+  gamma_opt_in    PASS
+  concurrent      PASS
+2026-12-13 06:43:18 DASR smoke test done (outputs/dasr_smoke_n10/report.json)
+  selector         PASS
+  exact_fastdllm   PASS
+  exact_dllm       PASS
+  dllm_adaptive    INFO (runs; PASS)
+  plain_codecs     FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast        PASS
+  auto_slow        PASS
+  auto_slow_int4   PASS
+  gamma_opt_in     PASS
+  concurrent       PASS
+L1: FAILED ['plain_codecs']
+2026-12-13 06:43:18 L1, released runtime vs prototype, 10 problems stopped (code 1); retrying in 2 min, keeping the finished problems
+2026-12-13 06:45:19 === L1, released runtime vs prototype, 10 problems (attempt 13) on GPU 2: NVIDIA RTX A6000, 48655 MiB
+2026-12-13 06:45:39 DASR cloud | backends ['fastdllm', 'dllm_cache'] | split after layer 4 | NVIDIA RTX A6000 | 22.9 GiB | listening on 127.0.0.1:7100
+edge connected to 127.0.0.1:7100, RTT 0.05 ms
+  fastdllm_bf16    gsm8k_0000: fastdllm, 4.0 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+  fastdllm_bf16    gsm8k_0001: fastdllm, 2.2 s, 50 steps, 27.8 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0002: fastdllm, 2.2 s, 50 steps, 29.5 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 26.4 MB, codecs {'bf16': 42}, gamma-low 0
+  fastdllm_bf16    gsm8k_0004: fastdllm, 3.8 s, 72 steps, 37.7 MB, codecs {'bf16': 72}, gamma-low 0
+  fastdllm_bf16    gsm8k_0005: fastdllm, 5.0 s, 112 steps, 43.7 MB, codecs {'bf16': 112}, gamma-low 0
+  fastdllm_bf16    gsm8k_0006: fastdllm, 2.2 s, 49 steps, 28.4 MB, codecs {'bf16': 49}, gamma-low 0
+  fastdllm_bf16    gsm8k_0007: fastdllm, 5.9 s, 142 steps, 51.4 MB, codecs {'bf16': 142}, gamma-low 0
+  fastdllm_bf16    gsm8k_0008: fastdllm, 4.2 s, 95 steps, 42.6 MB, codecs {'bf16': 95}, gamma-low 0
+  fastdllm_bf16    gsm8k_0009: fastdllm, 3.6 s, 85 steps, 37.7 MB, codecs {'bf16': 85}, gamma-low 0
+  dllm_bf16        gsm8k_0000: dllm_cache, 15.4 s, 256 steps, 479.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0001: dllm_cache, 15.2 s, 256 steps, 476.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0002: dllm_cache, 15.5 s, 256 steps, 478.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0003: dllm_cache, 15.7 s, 256 steps, 477.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0004: dllm_cache, 16.0 s, 256 steps, 483.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0005: dllm_cache, 15.3 s, 256 steps, 478.6 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0006: dllm_cache, 15.6 s, 256 steps, 477.5 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0007: dllm_cache, 15.3 s, 256 steps, 479.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0008: dllm_cache, 16.1 s, 256 steps, 482.4 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0009: dllm_cache, 15.4 s, 256 steps, 478.9 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_adaptive    gsm8k_0000: dllm_cache, 14.5 s, 256 steps, 480.0 MB, codecs {'bf16': 256}, gamma-low 0
+  fastdllm_int8    gsm8k_0000: fastdllm, 3.0 s, 66 steps, 16.8 MB, codecs {'int8': 66}, gamma-low 0
+  fastdllm_int8    gsm8k_0001: fastdllm, 2.1 s, 46 steps, 13.4 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0002: fastdllm, 2.0 s, 46 steps, 14.3 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 13.2 MB, codecs {'int8': 42}, gamma-low 0
+  fastdllm_int8    gsm8k_0004: fastdllm, 3.2 s, 70 steps, 18.6 MB, codecs {'int8': 70}, gamma-low 0
+  fastdllm_int8    gsm8k_0005: fastdllm, 4.6 s, 109 steps, 21.5 MB, codecs {'int8': 109}, gamma-low 0
+  fastdllm_int8    gsm8k_0006: fastdllm, 2.1 s, 49 steps, 14.2 MB, codecs {'int8': 49}, gamma-low 0
+  fastdllm_int8    gsm8k_0007: fastdllm, 5.2 s, 124 steps, 23.6 MB, codecs {'int8': 124}, gamma-low 0
+  fastdllm_int8    gsm8k_0008: fastdllm, 4.3 s, 93 steps, 21.1 MB, codecs {'int8': 93}, gamma-low 0
+  fastdllm_int8    gsm8k_0009: fastdllm, 2.8 s, 63 steps, 16.4 MB, codecs {'int8': 63}, gamma-low 0
+  fastdllm_int4    gsm8k_0000: fastdllm, 3.4 s, 79 steps, 9.4 MB, codecs {'int4': 79}, gamma-low 0
+  fastdllm_int4    gsm8k_0001: fastdllm, 2.0 s, 44 steps, 6.8 MB, codecs {'int4': 44}, gamma-low 0
+  fastdllm_int4    gsm8k_0002: fastdllm, 2.3 s, 51 steps, 7.7 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 6.8 MB, codecs {'int4': 42}, gamma-low 0
+  fastdllm_int4    gsm8k_0004: fastdllm, 4.3 s, 96 steps, 11.1 MB, codecs {'int4': 96}, gamma-low 0
+  fastdllm_int4    gsm8k_0005: fastdllm, 3.9 s, 91 steps, 10.0 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0006: fastdllm, 2.2 s, 51 steps, 7.5 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0007: fastdllm, 4.0 s, 94 steps, 10.4 MB, codecs {'int4': 94}, gamma-low 0
+  fastdllm_int4    gsm8k_0008: fastdllm, 4.1 s, 91 steps, 10.7 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0009: fastdllm, 3.6 s, 82 steps, 9.6 MB, codecs {'int4': 82}, gamma-low 0
+  dllm_int8        gsm8k_0000: dllm_cache, 15.5 s, 256 steps, 239.8 MB, codecs {'int8': 256}, gamma-low 0
+  auto_fast        gsm8k_0000: fastdllm, 3.0 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+edge connected to 127.0.0.1:7101, RTT 20.40 ms
+  auto_slow        gsm8k_0000: fastdllm, 19.5 s, 66 steps, 18.2 MB, codecs {'bf16': 2, 'int8': 64}, gamma-low 0
+  auto_slow_int4   gsm8k_0000: fastdllm, 13.2 s, 66 steps, 10.7 MB, codecs {'bf16': 2, 'int4': 64}, gamma-low 0
+  gamma_opt_in     gsm8k_0000: fastdllm, 16.8 s, 49 steps, 16.3 MB, codecs {'bf16': 2, 'int8': 47}, gamma-low 40
+
+DASR smoke test:
+  selector        PASS
+  exact_fastdllm  PASS
+  exact_dllm      PASS
+  dllm_adaptive   INFO (runs; PASS)
+  plain_codecs    FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast       PASS
+  auto_slow       PASS
+  auto_slow_int4  PASS
+  gamma_opt_in    PASS
+  concurrent      PASS
+2026-12-13 06:52:38 DASR smoke test done (outputs/dasr_smoke_n10/report.json)
+  selector         PASS
+  exact_fastdllm   PASS
+  exact_dllm       PASS
+  dllm_adaptive    INFO (runs; PASS)
+  plain_codecs     FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast        PASS
+  auto_slow        PASS
+  auto_slow_int4   PASS
+  gamma_opt_in     PASS
+  concurrent       PASS
+L1: FAILED ['plain_codecs']
+2026-12-13 06:52:38 L1, released runtime vs prototype, 10 problems stopped (code 1); retrying in 2 min, keeping the finished problems
+2026-12-13 06:54:38 === L1, released runtime vs prototype, 10 problems (attempt 14) on GPU 2: NVIDIA RTX A6000, 48655 MiB
+2026-12-13 06:54:58 DASR cloud | backends ['fastdllm', 'dllm_cache'] | split after layer 4 | NVIDIA RTX A6000 | 22.9 GiB | listening on 127.0.0.1:7100
+edge connected to 127.0.0.1:7100, RTT 0.04 ms
+  fastdllm_bf16    gsm8k_0000: fastdllm, 3.9 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+  fastdllm_bf16    gsm8k_0001: fastdllm, 2.2 s, 50 steps, 27.8 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0002: fastdllm, 2.2 s, 50 steps, 29.5 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 26.4 MB, codecs {'bf16': 42}, gamma-low 0
+  fastdllm_bf16    gsm8k_0004: fastdllm, 3.3 s, 72 steps, 37.7 MB, codecs {'bf16': 72}, gamma-low 0
+  fastdllm_bf16    gsm8k_0005: fastdllm, 5.0 s, 112 steps, 43.7 MB, codecs {'bf16': 112}, gamma-low 0
+  fastdllm_bf16    gsm8k_0006: fastdllm, 2.1 s, 49 steps, 28.4 MB, codecs {'bf16': 49}, gamma-low 0
+  fastdllm_bf16    gsm8k_0007: fastdllm, 6.1 s, 142 steps, 51.4 MB, codecs {'bf16': 142}, gamma-low 0
+  fastdllm_bf16    gsm8k_0008: fastdllm, 4.2 s, 95 steps, 42.6 MB, codecs {'bf16': 95}, gamma-low 0
+  fastdllm_bf16    gsm8k_0009: fastdllm, 3.8 s, 85 steps, 37.7 MB, codecs {'bf16': 85}, gamma-low 0
+  dllm_bf16        gsm8k_0000: dllm_cache, 15.7 s, 256 steps, 479.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0001: dllm_cache, 15.6 s, 256 steps, 476.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0002: dllm_cache, 15.4 s, 256 steps, 478.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0003: dllm_cache, 15.2 s, 256 steps, 477.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0004: dllm_cache, 16.0 s, 256 steps, 483.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0005: dllm_cache, 15.7 s, 256 steps, 478.6 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0006: dllm_cache, 15.8 s, 256 steps, 477.5 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0007: dllm_cache, 16.6 s, 256 steps, 479.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0008: dllm_cache, 16.1 s, 256 steps, 482.4 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0009: dllm_cache, 15.2 s, 256 steps, 478.9 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_adaptive    gsm8k_0000: dllm_cache, 14.7 s, 256 steps, 480.0 MB, codecs {'bf16': 256}, gamma-low 0
+  fastdllm_int8    gsm8k_0000: fastdllm, 3.0 s, 66 steps, 16.8 MB, codecs {'int8': 66}, gamma-low 0
+  fastdllm_int8    gsm8k_0001: fastdllm, 2.1 s, 46 steps, 13.4 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0002: fastdllm, 2.1 s, 46 steps, 14.3 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 13.2 MB, codecs {'int8': 42}, gamma-low 0
+  fastdllm_int8    gsm8k_0004: fastdllm, 3.2 s, 70 steps, 18.6 MB, codecs {'int8': 70}, gamma-low 0
+  fastdllm_int8    gsm8k_0005: fastdllm, 4.7 s, 109 steps, 21.5 MB, codecs {'int8': 109}, gamma-low 0
+  fastdllm_int8    gsm8k_0006: fastdllm, 2.2 s, 49 steps, 14.2 MB, codecs {'int8': 49}, gamma-low 0
+  fastdllm_int8    gsm8k_0007: fastdllm, 5.2 s, 124 steps, 23.6 MB, codecs {'int8': 124}, gamma-low 0
+  fastdllm_int8    gsm8k_0008: fastdllm, 4.3 s, 93 steps, 21.1 MB, codecs {'int8': 93}, gamma-low 0
+  fastdllm_int8    gsm8k_0009: fastdllm, 2.7 s, 63 steps, 16.4 MB, codecs {'int8': 63}, gamma-low 0
+  fastdllm_int4    gsm8k_0000: fastdllm, 3.4 s, 79 steps, 9.4 MB, codecs {'int4': 79}, gamma-low 0
+  fastdllm_int4    gsm8k_0001: fastdllm, 2.0 s, 44 steps, 6.8 MB, codecs {'int4': 44}, gamma-low 0
+  fastdllm_int4    gsm8k_0002: fastdllm, 2.4 s, 51 steps, 7.7 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0003: fastdllm, 1.8 s, 42 steps, 6.8 MB, codecs {'int4': 42}, gamma-low 0
+  fastdllm_int4    gsm8k_0004: fastdllm, 4.2 s, 96 steps, 11.1 MB, codecs {'int4': 96}, gamma-low 0
+  fastdllm_int4    gsm8k_0005: fastdllm, 3.9 s, 91 steps, 10.0 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0006: fastdllm, 2.2 s, 51 steps, 7.5 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0007: fastdllm, 4.0 s, 94 steps, 10.4 MB, codecs {'int4': 94}, gamma-low 0
+  fastdllm_int4    gsm8k_0008: fastdllm, 4.0 s, 91 steps, 10.7 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0009: fastdllm, 3.7 s, 82 steps, 9.6 MB, codecs {'int4': 82}, gamma-low 0
+  dllm_int8        gsm8k_0000: dllm_cache, 15.4 s, 256 steps, 239.8 MB, codecs {'int8': 256}, gamma-low 0
+  auto_fast        gsm8k_0000: fastdllm, 2.9 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+edge connected to 127.0.0.1:7101, RTT 20.44 ms
+  auto_slow        gsm8k_0000: fastdllm, 19.6 s, 66 steps, 18.2 MB, codecs {'bf16': 2, 'int8': 64}, gamma-low 0
+  auto_slow_int4   gsm8k_0000: fastdllm, 13.4 s, 66 steps, 10.7 MB, codecs {'bf16': 2, 'int4': 64}, gamma-low 0
+  gamma_opt_in     gsm8k_0000: fastdllm, 16.9 s, 49 steps, 16.3 MB, codecs {'bf16': 2, 'int8': 47}, gamma-low 40
+
+DASR smoke test:
+  selector        PASS
+  exact_fastdllm  PASS
+  exact_dllm      PASS
+  dllm_adaptive   INFO (runs; PASS)
+  plain_codecs    FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast       PASS
+  auto_slow       PASS
+  auto_slow_int4  PASS
+  gamma_opt_in    PASS
+  concurrent      PASS
+2026-12-13 07:01:59 DASR smoke test done (outputs/dasr_smoke_n10/report.json)
+  selector         PASS
+  exact_fastdllm   PASS
+  exact_dllm       PASS
+  dllm_adaptive    INFO (runs; PASS)
+  plain_codecs     FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast        PASS
+  auto_slow        PASS
+  auto_slow_int4   PASS
+  gamma_opt_in     PASS
+  concurrent       PASS
+L1: FAILED ['plain_codecs']
+2026-12-13 07:01:59 L1, released runtime vs prototype, 10 problems stopped (code 1); retrying in 2 min, keeping the finished problems
+2026-12-13 07:03:59 === L1, released runtime vs prototype, 10 problems (attempt 15) on GPU 2: NVIDIA RTX A6000, 48655 MiB
+2026-12-13 07:03:59 
+edge connected to 127.0.0.1:7100, RTT 0.04 ms
+  fastdllm_bf16    gsm8k_0000: fastdllm, 4.1 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+  fastdllm_bf16    gsm8k_0001: fastdllm, 2.2 s, 50 steps, 27.8 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0002: fastdllm, 2.2 s, 50 steps, 29.5 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 26.4 MB, codecs {'bf16': 42}, gamma-low 0
+  fastdllm_bf16    gsm8k_0004: fastdllm, 3.2 s, 72 steps, 37.7 MB, codecs {'bf16': 72}, gamma-low 0
+  fastdllm_bf16    gsm8k_0005: fastdllm, 4.8 s, 112 steps, 43.7 MB, codecs {'bf16': 112}, gamma-low 0
+  fastdllm_bf16    gsm8k_0006: fastdllm, 2.2 s, 49 steps, 28.4 MB, codecs {'bf16': 49}, gamma-low 0
+  fastdllm_bf16    gsm8k_0007: fastdllm, 6.0 s, 142 steps, 51.4 MB, codecs {'bf16': 142}, gamma-low 0
+  fastdllm_bf16    gsm8k_0008: fastdllm, 4.3 s, 95 steps, 42.6 MB, codecs {'bf16': 95}, gamma-low 0
+  fastdllm_bf16    gsm8k_0009: fastdllm, 3.6 s, 85 steps, 37.7 MB, codecs {'bf16': 85}, gamma-low 0
+  dllm_bf16        gsm8k_0000: dllm_cache, 15.6 s, 256 steps, 479.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0001: dllm_cache, 15.1 s, 256 steps, 476.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0002: dllm_cache, 15.4 s, 256 steps, 478.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0003: dllm_cache, 15.8 s, 256 steps, 477.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0004: dllm_cache, 15.9 s, 256 steps, 483.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0005: dllm_cache, 15.2 s, 256 steps, 478.6 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0006: dllm_cache, 15.2 s, 256 steps, 477.5 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0007: dllm_cache, 15.8 s, 256 steps, 479.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0008: dllm_cache, 16.5 s, 256 steps, 482.4 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0009: dllm_cache, 15.5 s, 256 steps, 478.9 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_adaptive    gsm8k_0000: dllm_cache, 14.2 s, 256 steps, 480.0 MB, codecs {'bf16': 256}, gamma-low 0
+  fastdllm_int8    gsm8k_0000: fastdllm, 3.0 s, 66 steps, 16.8 MB, codecs {'int8': 66}, gamma-low 0
+  fastdllm_int8    gsm8k_0001: fastdllm, 2.1 s, 46 steps, 13.4 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0002: fastdllm, 2.1 s, 46 steps, 14.3 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0003: fastdllm, 1.8 s, 42 steps, 13.2 MB, codecs {'int8': 42}, gamma-low 0
+  fastdllm_int8    gsm8k_0004: fastdllm, 3.2 s, 70 steps, 18.6 MB, codecs {'int8': 70}, gamma-low 0
+  fastdllm_int8    gsm8k_0005: fastdllm, 4.6 s, 109 steps, 21.5 MB, codecs {'int8': 109}, gamma-low 0
+  fastdllm_int8    gsm8k_0006: fastdllm, 2.2 s, 49 steps, 14.2 MB, codecs {'int8': 49}, gamma-low 0
+  fastdllm_int8    gsm8k_0007: fastdllm, 5.3 s, 124 steps, 23.6 MB, codecs {'int8': 124}, gamma-low 0
+  fastdllm_int8    gsm8k_0008: fastdllm, 4.1 s, 93 steps, 21.1 MB, codecs {'int8': 93}, gamma-low 0
+  fastdllm_int8    gsm8k_0009: fastdllm, 2.8 s, 63 steps, 16.4 MB, codecs {'int8': 63}, gamma-low 0
+  fastdllm_int4    gsm8k_0000: fastdllm, 3.5 s, 79 steps, 9.4 MB, codecs {'int4': 79}, gamma-low 0
+  fastdllm_int4    gsm8k_0001: fastdllm, 2.0 s, 44 steps, 6.8 MB, codecs {'int4': 44}, gamma-low 0
+  fastdllm_int4    gsm8k_0002: fastdllm, 2.3 s, 51 steps, 7.7 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 6.8 MB, codecs {'int4': 42}, gamma-low 0
+  fastdllm_int4    gsm8k_0004: fastdllm, 4.3 s, 96 steps, 11.1 MB, codecs {'int4': 96}, gamma-low 0
+  fastdllm_int4    gsm8k_0005: fastdllm, 3.9 s, 91 steps, 10.0 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0006: fastdllm, 2.2 s, 51 steps, 7.5 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0007: fastdllm, 4.1 s, 94 steps, 10.4 MB, codecs {'int4': 94}, gamma-low 0
+  fastdllm_int4    gsm8k_0008: fastdllm, 4.1 s, 91 steps, 10.7 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0009: fastdllm, 3.6 s, 82 steps, 9.6 MB, codecs {'int4': 82}, gamma-low 0
+  dllm_int8        gsm8k_0000: dllm_cache, 15.6 s, 256 steps, 239.8 MB, codecs {'int8': 256}, gamma-low 0
+  auto_fast        gsm8k_0000: fastdllm, 3.0 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+edge connected to 127.0.0.1:7101, RTT 20.53 ms
+  auto_slow        gsm8k_0000: fastdllm, 19.5 s, 66 steps, 18.2 MB, codecs {'bf16': 2, 'int8': 64}, gamma-low 0
+  auto_slow_int4   gsm8k_0000: fastdllm, 13.2 s, 66 steps, 10.7 MB, codecs {'bf16': 2, 'int4': 64}, gamma-low 0
+  gamma_opt_in     gsm8k_0000: fastdllm, 16.8 s, 49 steps, 16.3 MB, codecs {'bf16': 2, 'int8': 47}, gamma-low 40
+
+DASR smoke test:
+  selector        PASS
+  exact_fastdllm  PASS
+  exact_dllm      PASS
+  dllm_adaptive   INFO (runs; PASS)
+  plain_codecs    FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast       PASS
+  auto_slow       PASS
+  auto_slow_int4  PASS
+  gamma_opt_in    PASS
+  concurrent      PASS
+2026-12-13 07:11:08 DASR smoke test done (outputs/dasr_smoke_n10/report.json)
+  selector         PASS
+  exact_fastdllm   PASS
+  exact_dllm       PASS
+  dllm_adaptive    INFO (runs; PASS)
+  plain_codecs     FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast        PASS
+  auto_slow        PASS
+  auto_slow_int4   PASS
+  gamma_opt_in     PASS
+  concurrent       PASS
+L1: FAILED ['plain_codecs']
+2026-12-13 07:11:08 L1, released runtime vs prototype, 10 problems stopped (code 1); retrying in 2 min, keeping the finished problems
+2026-12-13 07:13:08 === L1, released runtime vs prototype, 10 problems (attempt 16) on GPU 2: NVIDIA RTX A6000, 48655 MiB
+2026-12-13 07:13:28 DASR cloud | backends ['fastdllm', 'dllm_cache'] | split after layer 4 | NVIDIA RTX A6000 | 22.9 GiB | listening on 127.0.0.1:7100
+edge connected to 127.0.0.1:7100, RTT 0.03 ms
+  fastdllm_bf16    gsm8k_0000: fastdllm, 4.4 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+  fastdllm_bf16    gsm8k_0001: fastdllm, 2.2 s, 50 steps, 27.8 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0002: fastdllm, 2.3 s, 50 steps, 29.5 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 26.4 MB, codecs {'bf16': 42}, gamma-low 0
+  fastdllm_bf16    gsm8k_0004: fastdllm, 3.4 s, 72 steps, 37.7 MB, codecs {'bf16': 72}, gamma-low 0
+  fastdllm_bf16    gsm8k_0005: fastdllm, 5.4 s, 112 steps, 43.7 MB, codecs {'bf16': 112}, gamma-low 0
+  fastdllm_bf16    gsm8k_0006: fastdllm, 2.3 s, 49 steps, 28.4 MB, codecs {'bf16': 49}, gamma-low 0
+  fastdllm_bf16    gsm8k_0007: fastdllm, 6.4 s, 142 steps, 51.4 MB, codecs {'bf16': 142}, gamma-low 0
+  fastdllm_bf16    gsm8k_0008: fastdllm, 4.6 s, 95 steps, 42.6 MB, codecs {'bf16': 95}, gamma-low 0
+  fastdllm_bf16    gsm8k_0009: fastdllm, 3.8 s, 85 steps, 37.7 MB, codecs {'bf16': 85}, gamma-low 0
+  dllm_bf16        gsm8k_0000: dllm_cache, 16.1 s, 256 steps, 479.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0001: dllm_cache, 15.6 s, 256 steps, 476.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0002: dllm_cache, 15.7 s, 256 steps, 478.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0003: dllm_cache, 16.0 s, 256 steps, 477.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0004: dllm_cache, 16.3 s, 256 steps, 483.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0005: dllm_cache, 16.4 s, 256 steps, 478.6 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0006: dllm_cache, 16.2 s, 256 steps, 477.5 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0007: dllm_cache, 15.9 s, 256 steps, 479.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0008: dllm_cache, 16.4 s, 256 steps, 482.4 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0009: dllm_cache, 16.0 s, 256 steps, 478.9 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_adaptive    gsm8k_0000: dllm_cache, 14.7 s, 256 steps, 480.0 MB, codecs {'bf16': 256}, gamma-low 0
+  fastdllm_int8    gsm8k_0000: fastdllm, 3.3 s, 66 steps, 16.8 MB, codecs {'int8': 66}, gamma-low 0
+  fastdllm_int8    gsm8k_0001: fastdllm, 2.2 s, 46 steps, 13.4 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0002: fastdllm, 2.1 s, 46 steps, 14.3 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0003: fastdllm, 2.0 s, 42 steps, 13.2 MB, codecs {'int8': 42}, gamma-low 0
+  fastdllm_int8    gsm8k_0004: fastdllm, 3.5 s, 70 steps, 18.6 MB, codecs {'int8': 70}, gamma-low 0
+  fastdllm_int8    gsm8k_0005: fastdllm, 5.0 s, 109 steps, 21.5 MB, codecs {'int8': 109}, gamma-low 0
+  fastdllm_int8    gsm8k_0006: fastdllm, 2.3 s, 49 steps, 14.2 MB, codecs {'int8': 49}, gamma-low 0
+  fastdllm_int8    gsm8k_0007: fastdllm, 5.6 s, 124 steps, 23.6 MB, codecs {'int8': 124}, gamma-low 0
+  fastdllm_int8    gsm8k_0008: fastdllm, 4.4 s, 93 steps, 21.1 MB, codecs {'int8': 93}, gamma-low 0
+  fastdllm_int8    gsm8k_0009: fastdllm, 2.9 s, 63 steps, 16.4 MB, codecs {'int8': 63}, gamma-low 0
+  fastdllm_int4    gsm8k_0000: fastdllm, 3.7 s, 79 steps, 9.4 MB, codecs {'int4': 79}, gamma-low 0
+  fastdllm_int4    gsm8k_0001: fastdllm, 2.0 s, 44 steps, 6.8 MB, codecs {'int4': 44}, gamma-low 0
+  fastdllm_int4    gsm8k_0002: fastdllm, 2.4 s, 51 steps, 7.7 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0003: fastdllm, 2.0 s, 42 steps, 6.8 MB, codecs {'int4': 42}, gamma-low 0
+  fastdllm_int4    gsm8k_0004: fastdllm, 4.5 s, 96 steps, 11.1 MB, codecs {'int4': 96}, gamma-low 0
+  fastdllm_int4    gsm8k_0005: fastdllm, 4.2 s, 91 steps, 10.0 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0006: fastdllm, 2.4 s, 51 steps, 7.5 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0007: fastdllm, 4.2 s, 94 steps, 10.4 MB, codecs {'int4': 94}, gamma-low 0
+  fastdllm_int4    gsm8k_0008: fastdllm, 4.3 s, 91 steps, 10.7 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0009: fastdllm, 3.7 s, 82 steps, 9.6 MB, codecs {'int4': 82}, gamma-low 0
+  dllm_int8        gsm8k_0000: dllm_cache, 16.0 s, 256 steps, 239.8 MB, codecs {'int8': 256}, gamma-low 0
+  auto_fast        gsm8k_0000: fastdllm, 3.0 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+edge connected to 127.0.0.1:7101, RTT 20.44 ms
+  auto_slow        gsm8k_0000: fastdllm, 20.1 s, 66 steps, 18.2 MB, codecs {'bf16': 2, 'int8': 64}, gamma-low 0
+  auto_slow_int4   gsm8k_0000: fastdllm, 13.2 s, 66 steps, 10.7 MB, codecs {'bf16': 2, 'int4': 64}, gamma-low 0
+  gamma_opt_in     gsm8k_0000: fastdllm, 16.8 s, 49 steps, 16.3 MB, codecs {'bf16': 2, 'int8': 47}, gamma-low 40
+
+DASR smoke test:
+  selector        PASS
+  exact_fastdllm  PASS
+  exact_dllm      PASS
+  dllm_adaptive   INFO (runs; PASS)
+  plain_codecs    FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast       PASS
+  auto_slow       PASS
+  auto_slow_int4  PASS
+  gamma_opt_in    PASS
+  concurrent      PASS
+2026-12-13 07:20:40 DASR smoke test done (outputs/dasr_smoke_n10/report.json)
+  selector         PASS
+  exact_fastdllm   PASS
+  exact_dllm       PASS
+  dllm_adaptive    INFO (runs; PASS)
+  plain_codecs     FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast        PASS
+  auto_slow        PASS
+  auto_slow_int4   PASS
+  gamma_opt_in     PASS
+  concurrent       PASS
+L1: FAILED ['plain_codecs']
+2026-12-13 07:20:40 L1, released runtime vs prototype, 10 problems stopped (code 1); retrying in 2 min, keeping the finished problems
+2026-12-13 07:22:40 === L1, released runtime vs prototype, 10 problems (attempt 17) on GPU 2: NVIDIA RTX A6000, 48655 MiB
+2026-12-13 07:23:00 DASR cloud | backends ['fastdllm', 'dllm_cache'] | split after layer 4 | NVIDIA RTX A6000 | 22.9 GiB | listening on 127.0.0.1:7100
+edge connected to 127.0.0.1:7100, RTT 0.04 ms
+  fastdllm_bf16    gsm8k_0000: fastdllm, 3.9 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+  fastdllm_bf16    gsm8k_0001: fastdllm, 2.3 s, 50 steps, 27.8 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0002: fastdllm, 2.2 s, 50 steps, 29.5 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0003: fastdllm, 1.8 s, 42 steps, 26.4 MB, codecs {'bf16': 42}, gamma-low 0
+  fastdllm_bf16    gsm8k_0004: fastdllm, 3.6 s, 72 steps, 37.7 MB, codecs {'bf16': 72}, gamma-low 0
+  fastdllm_bf16    gsm8k_0005: fastdllm, 4.9 s, 112 steps, 43.7 MB, codecs {'bf16': 112}, gamma-low 0
+  fastdllm_bf16    gsm8k_0006: fastdllm, 2.2 s, 49 steps, 28.4 MB, codecs {'bf16': 49}, gamma-low 0
+  fastdllm_bf16    gsm8k_0007: fastdllm, 5.9 s, 142 steps, 51.4 MB, codecs {'bf16': 142}, gamma-low 0
+  fastdllm_bf16    gsm8k_0008: fastdllm, 4.3 s, 95 steps, 42.6 MB, codecs {'bf16': 95}, gamma-low 0
+  fastdllm_bf16    gsm8k_0009: fastdllm, 3.6 s, 85 steps, 37.7 MB, codecs {'bf16': 85}, gamma-low 0
+  dllm_bf16        gsm8k_0000: dllm_cache, 16.0 s, 256 steps, 479.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0001: dllm_cache, 15.7 s, 256 steps, 476.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0002: dllm_cache, 15.8 s, 256 steps, 478.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0003: dllm_cache, 15.4 s, 256 steps, 477.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0004: dllm_cache, 16.5 s, 256 steps, 483.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0005: dllm_cache, 15.5 s, 256 steps, 478.6 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0006: dllm_cache, 16.0 s, 256 steps, 477.5 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0007: dllm_cache, 15.3 s, 256 steps, 479.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0008: dllm_cache, 16.0 s, 256 steps, 482.4 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0009: dllm_cache, 15.2 s, 256 steps, 478.9 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_adaptive    gsm8k_0000: dllm_cache, 14.6 s, 256 steps, 480.0 MB, codecs {'bf16': 256}, gamma-low 0
+  fastdllm_int8    gsm8k_0000: fastdllm, 3.2 s, 66 steps, 16.8 MB, codecs {'int8': 66}, gamma-low 0
+  fastdllm_int8    gsm8k_0001: fastdllm, 2.0 s, 46 steps, 13.4 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0002: fastdllm, 2.1 s, 46 steps, 14.3 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 13.2 MB, codecs {'int8': 42}, gamma-low 0
+  fastdllm_int8    gsm8k_0004: fastdllm, 3.2 s, 70 steps, 18.6 MB, codecs {'int8': 70}, gamma-low 0
+  fastdllm_int8    gsm8k_0005: fastdllm, 4.6 s, 109 steps, 21.5 MB, codecs {'int8': 109}, gamma-low 0
+  fastdllm_int8    gsm8k_0006: fastdllm, 2.1 s, 49 steps, 14.2 MB, codecs {'int8': 49}, gamma-low 0
+  fastdllm_int8    gsm8k_0007: fastdllm, 5.2 s, 124 steps, 23.6 MB, codecs {'int8': 124}, gamma-low 0
+  fastdllm_int8    gsm8k_0008: fastdllm, 4.2 s, 93 steps, 21.1 MB, codecs {'int8': 93}, gamma-low 0
+  fastdllm_int8    gsm8k_0009: fastdllm, 2.7 s, 63 steps, 16.4 MB, codecs {'int8': 63}, gamma-low 0
+  fastdllm_int4    gsm8k_0000: fastdllm, 3.3 s, 79 steps, 9.4 MB, codecs {'int4': 79}, gamma-low 0
+  fastdllm_int4    gsm8k_0001: fastdllm, 2.0 s, 44 steps, 6.8 MB, codecs {'int4': 44}, gamma-low 0
+  fastdllm_int4    gsm8k_0002: fastdllm, 2.2 s, 51 steps, 7.7 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 6.8 MB, codecs {'int4': 42}, gamma-low 0
+  fastdllm_int4    gsm8k_0004: fastdllm, 4.3 s, 96 steps, 11.1 MB, codecs {'int4': 96}, gamma-low 0
+  fastdllm_int4    gsm8k_0005: fastdllm, 4.0 s, 91 steps, 10.0 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0006: fastdllm, 2.2 s, 51 steps, 7.5 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0007: fastdllm, 4.0 s, 94 steps, 10.4 MB, codecs {'int4': 94}, gamma-low 0
+  fastdllm_int4    gsm8k_0008: fastdllm, 4.1 s, 91 steps, 10.7 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0009: fastdllm, 3.6 s, 82 steps, 9.6 MB, codecs {'int4': 82}, gamma-low 0
+  dllm_int8        gsm8k_0000: dllm_cache, 15.6 s, 256 steps, 239.8 MB, codecs {'int8': 256}, gamma-low 0
+  auto_fast        gsm8k_0000: fastdllm, 2.8 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+edge connected to 127.0.0.1:7101, RTT 20.41 ms
+  auto_slow        gsm8k_0000: fastdllm, 19.6 s, 66 steps, 18.2 MB, codecs {'bf16': 2, 'int8': 64}, gamma-low 0
+  auto_slow_int4   gsm8k_0000: fastdllm, 13.2 s, 66 steps, 10.7 MB, codecs {'bf16': 2, 'int4': 64}, gamma-low 0
+  gamma_opt_in     gsm8k_0000: fastdllm, 16.7 s, 49 steps, 16.3 MB, codecs {'bf16': 2, 'int8': 47}, gamma-low 40
+
+DASR smoke test:
+  selector        PASS
+  exact_fastdllm  PASS
+  exact_dllm      PASS
+  dllm_adaptive   INFO (runs; PASS)
+  plain_codecs    FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast       PASS
+  auto_slow       PASS
+  auto_slow_int4  PASS
+  gamma_opt_in    PASS
+  concurrent      PASS
+2026-12-13 07:30:01 DASR smoke test done (outputs/dasr_smoke_n10/report.json)
+  selector         PASS
+  exact_fastdllm   PASS
+  exact_dllm       PASS
+  dllm_adaptive    INFO (runs; PASS)
+  plain_codecs     FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast        PASS
+  auto_slow        PASS
+  auto_slow_int4   PASS
+  gamma_opt_in     PASS
+  concurrent       PASS
+L1: FAILED ['plain_codecs']
+2026-12-13 07:30:01 L1, released runtime vs prototype, 10 problems stopped (code 1); retrying in 2 min, keeping the finished problems
+2026-12-13 07:32:01 === L1, released runtime vs prototype, 10 problems (attempt 18) on GPU 2: NVIDIA RTX A6000, 48655 MiB
+2026-12-13 07:32:21 DASR cloud | backends ['fastdllm', 'dllm_cache'] | split after layer 4 | NVIDIA RTX A6000 | 22.9 GiB | listening on 127.0.0.1:7100
+edge connected to 127.0.0.1:7100, RTT 0.04 ms
+  fastdllm_bf16    gsm8k_0000: fastdllm, 4.3 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+  fastdllm_bf16    gsm8k_0001: fastdllm, 2.1 s, 50 steps, 27.8 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0002: fastdllm, 2.3 s, 50 steps, 29.5 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0003: fastdllm, 2.0 s, 42 steps, 26.4 MB, codecs {'bf16': 42}, gamma-low 0
+  fastdllm_bf16    gsm8k_0004: fastdllm, 3.4 s, 72 steps, 37.7 MB, codecs {'bf16': 72}, gamma-low 0
+  fastdllm_bf16    gsm8k_0005: fastdllm, 4.9 s, 112 steps, 43.7 MB, codecs {'bf16': 112}, gamma-low 0
+  fastdllm_bf16    gsm8k_0006: fastdllm, 2.2 s, 49 steps, 28.4 MB, codecs {'bf16': 49}, gamma-low 0
+  fastdllm_bf16    gsm8k_0007: fastdllm, 5.9 s, 142 steps, 51.4 MB, codecs {'bf16': 142}, gamma-low 0
+  fastdllm_bf16    gsm8k_0008: fastdllm, 4.2 s, 95 steps, 42.6 MB, codecs {'bf16': 95}, gamma-low 0
+  fastdllm_bf16    gsm8k_0009: fastdllm, 3.6 s, 85 steps, 37.7 MB, codecs {'bf16': 85}, gamma-low 0
+  dllm_bf16        gsm8k_0000: dllm_cache, 16.2 s, 256 steps, 479.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0001: dllm_cache, 15.4 s, 256 steps, 476.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0002: dllm_cache, 15.5 s, 256 steps, 478.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0003: dllm_cache, 15.3 s, 256 steps, 477.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0004: dllm_cache, 16.0 s, 256 steps, 483.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0005: dllm_cache, 15.2 s, 256 steps, 478.6 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0006: dllm_cache, 15.5 s, 256 steps, 477.5 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0007: dllm_cache, 15.6 s, 256 steps, 479.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0008: dllm_cache, 16.6 s, 256 steps, 482.4 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0009: dllm_cache, 15.7 s, 256 steps, 478.9 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_adaptive    gsm8k_0000: dllm_cache, 14.2 s, 256 steps, 480.0 MB, codecs {'bf16': 256}, gamma-low 0
+  fastdllm_int8    gsm8k_0000: fastdllm, 3.3 s, 66 steps, 16.8 MB, codecs {'int8': 66}, gamma-low 0
+  fastdllm_int8    gsm8k_0001: fastdllm, 2.0 s, 46 steps, 13.4 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0002: fastdllm, 2.1 s, 46 steps, 14.3 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 13.2 MB, codecs {'int8': 42}, gamma-low 0
+  fastdllm_int8    gsm8k_0004: fastdllm, 3.3 s, 70 steps, 18.6 MB, codecs {'int8': 70}, gamma-low 0
+  fastdllm_int8    gsm8k_0005: fastdllm, 4.6 s, 109 steps, 21.5 MB, codecs {'int8': 109}, gamma-low 0
+  fastdllm_int8    gsm8k_0006: fastdllm, 2.2 s, 49 steps, 14.2 MB, codecs {'int8': 49}, gamma-low 0
+  fastdllm_int8    gsm8k_0007: fastdllm, 5.3 s, 124 steps, 23.6 MB, codecs {'int8': 124}, gamma-low 0
+  fastdllm_int8    gsm8k_0008: fastdllm, 4.2 s, 93 steps, 21.1 MB, codecs {'int8': 93}, gamma-low 0
+  fastdllm_int8    gsm8k_0009: fastdllm, 2.8 s, 63 steps, 16.4 MB, codecs {'int8': 63}, gamma-low 0
+  fastdllm_int4    gsm8k_0000: fastdllm, 3.5 s, 79 steps, 9.4 MB, codecs {'int4': 79}, gamma-low 0
+  fastdllm_int4    gsm8k_0001: fastdllm, 1.9 s, 44 steps, 6.8 MB, codecs {'int4': 44}, gamma-low 0
+  fastdllm_int4    gsm8k_0002: fastdllm, 2.2 s, 51 steps, 7.7 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 6.8 MB, codecs {'int4': 42}, gamma-low 0
+  fastdllm_int4    gsm8k_0004: fastdllm, 4.5 s, 96 steps, 11.1 MB, codecs {'int4': 96}, gamma-low 0
+  fastdllm_int4    gsm8k_0005: fastdllm, 3.9 s, 91 steps, 10.0 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0006: fastdllm, 2.2 s, 51 steps, 7.5 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0007: fastdllm, 4.0 s, 94 steps, 10.4 MB, codecs {'int4': 94}, gamma-low 0
+  fastdllm_int4    gsm8k_0008: fastdllm, 4.1 s, 91 steps, 10.7 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0009: fastdllm, 3.6 s, 82 steps, 9.6 MB, codecs {'int4': 82}, gamma-low 0
+  dllm_int8        gsm8k_0000: dllm_cache, 15.3 s, 256 steps, 239.8 MB, codecs {'int8': 256}, gamma-low 0
+  auto_fast        gsm8k_0000: fastdllm, 2.8 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+edge connected to 127.0.0.1:7101, RTT 20.46 ms
+  auto_slow        gsm8k_0000: fastdllm, 19.5 s, 66 steps, 18.2 MB, codecs {'bf16': 2, 'int8': 64}, gamma-low 0
+  auto_slow_int4   gsm8k_0000: fastdllm, 13.4 s, 66 steps, 10.7 MB, codecs {'bf16': 2, 'int4': 64}, gamma-low 0
+  gamma_opt_in     gsm8k_0000: fastdllm, 16.7 s, 49 steps, 16.3 MB, codecs {'bf16': 2, 'int8': 47}, gamma-low 40
+
+DASR smoke test:
+  selector        PASS
+  exact_fastdllm  PASS
+  exact_dllm      PASS
+  dllm_adaptive   INFO (runs; PASS)
+  plain_codecs    FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast       PASS
+  auto_slow       PASS
+  auto_slow_int4  PASS
+  gamma_opt_in    PASS
+  concurrent      PASS
+2026-12-13 07:39:21 DASR smoke test done (outputs/dasr_smoke_n10/report.json)
+  selector         PASS
+  exact_fastdllm   PASS
+  exact_dllm       PASS
+  dllm_adaptive    INFO (runs; PASS)
+  plain_codecs     FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast        PASS
+  auto_slow        PASS
+  auto_slow_int4   PASS
+  gamma_opt_in     PASS
+  concurrent       PASS
+L1: FAILED ['plain_codecs']
+2026-12-13 07:39:21 L1, released runtime vs prototype, 10 problems stopped (code 1); retrying in 2 min, keeping the finished problems
+2026-12-13 07:41:21 === L1, released runtime vs prototype, 10 problems (attempt 19) on GPU 2: NVIDIA RTX A6000, 48655 MiB
+2026-12-13 07:41:41 DASR cloud | backends ['fastdllm', 'dllm_cache'] | split after layer 4 | NVIDIA RTX A6000 | 22.9 GiB | listening on 127.0.0.1:7100
+edge connected to 127.0.0.1:7100, RTT 0.04 ms
+  fastdllm_bf16    gsm8k_0000: fastdllm, 4.1 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+  fastdllm_bf16    gsm8k_0001: fastdllm, 2.2 s, 50 steps, 27.8 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0002: fastdllm, 2.2 s, 50 steps, 29.5 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 26.4 MB, codecs {'bf16': 42}, gamma-low 0
+  fastdllm_bf16    gsm8k_0004: fastdllm, 3.5 s, 72 steps, 37.7 MB, codecs {'bf16': 72}, gamma-low 0
+  fastdllm_bf16    gsm8k_0005: fastdllm, 4.9 s, 112 steps, 43.7 MB, codecs {'bf16': 112}, gamma-low 0
+  fastdllm_bf16    gsm8k_0006: fastdllm, 2.2 s, 49 steps, 28.4 MB, codecs {'bf16': 49}, gamma-low 0
+  fastdllm_bf16    gsm8k_0007: fastdllm, 5.8 s, 142 steps, 51.4 MB, codecs {'bf16': 142}, gamma-low 0
+  fastdllm_bf16    gsm8k_0008: fastdllm, 4.2 s, 95 steps, 42.6 MB, codecs {'bf16': 95}, gamma-low 0
+  fastdllm_bf16    gsm8k_0009: fastdllm, 3.6 s, 85 steps, 37.7 MB, codecs {'bf16': 85}, gamma-low 0
+  dllm_bf16        gsm8k_0000: dllm_cache, 16.0 s, 256 steps, 479.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0001: dllm_cache, 15.7 s, 256 steps, 476.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0002: dllm_cache, 15.1 s, 256 steps, 478.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0003: dllm_cache, 15.0 s, 256 steps, 477.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0004: dllm_cache, 15.8 s, 256 steps, 483.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0005: dllm_cache, 15.3 s, 256 steps, 478.6 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0006: dllm_cache, 15.4 s, 256 steps, 477.5 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0007: dllm_cache, 15.4 s, 256 steps, 479.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0008: dllm_cache, 16.4 s, 256 steps, 482.4 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0009: dllm_cache, 15.6 s, 256 steps, 478.9 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_adaptive    gsm8k_0000: dllm_cache, 14.4 s, 256 steps, 480.0 MB, codecs {'bf16': 256}, gamma-low 0
+  fastdllm_int8    gsm8k_0000: fastdllm, 3.2 s, 66 steps, 16.8 MB, codecs {'int8': 66}, gamma-low 0
+  fastdllm_int8    gsm8k_0001: fastdllm, 2.0 s, 46 steps, 13.4 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0002: fastdllm, 2.2 s, 46 steps, 14.3 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 13.2 MB, codecs {'int8': 42}, gamma-low 0
+  fastdllm_int8    gsm8k_0004: fastdllm, 3.3 s, 70 steps, 18.6 MB, codecs {'int8': 70}, gamma-low 0
+  fastdllm_int8    gsm8k_0005: fastdllm, 4.6 s, 109 steps, 21.5 MB, codecs {'int8': 109}, gamma-low 0
+  fastdllm_int8    gsm8k_0006: fastdllm, 2.2 s, 49 steps, 14.2 MB, codecs {'int8': 49}, gamma-low 0
+  fastdllm_int8    gsm8k_0007: fastdllm, 5.4 s, 124 steps, 23.6 MB, codecs {'int8': 124}, gamma-low 0
+  fastdllm_int8    gsm8k_0008: fastdllm, 4.1 s, 93 steps, 21.1 MB, codecs {'int8': 93}, gamma-low 0
+  fastdllm_int8    gsm8k_0009: fastdllm, 2.7 s, 63 steps, 16.4 MB, codecs {'int8': 63}, gamma-low 0
+  fastdllm_int4    gsm8k_0000: fastdllm, 3.5 s, 79 steps, 9.4 MB, codecs {'int4': 79}, gamma-low 0
+  fastdllm_int4    gsm8k_0001: fastdllm, 2.0 s, 44 steps, 6.8 MB, codecs {'int4': 44}, gamma-low 0
+  fastdllm_int4    gsm8k_0002: fastdllm, 2.3 s, 51 steps, 7.7 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 6.8 MB, codecs {'int4': 42}, gamma-low 0
+  fastdllm_int4    gsm8k_0004: fastdllm, 4.4 s, 96 steps, 11.1 MB, codecs {'int4': 96}, gamma-low 0
+  fastdllm_int4    gsm8k_0005: fastdllm, 3.9 s, 91 steps, 10.0 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0006: fastdllm, 2.2 s, 51 steps, 7.5 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0007: fastdllm, 4.0 s, 94 steps, 10.4 MB, codecs {'int4': 94}, gamma-low 0
+  fastdllm_int4    gsm8k_0008: fastdllm, 4.1 s, 91 steps, 10.7 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0009: fastdllm, 3.6 s, 82 steps, 9.6 MB, codecs {'int4': 82}, gamma-low 0
+  dllm_int8        gsm8k_0000: dllm_cache, 15.2 s, 256 steps, 239.8 MB, codecs {'int8': 256}, gamma-low 0
+  auto_fast        gsm8k_0000: fastdllm, 2.7 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+edge connected to 127.0.0.1:7101, RTT 20.47 ms
+  auto_slow        gsm8k_0000: fastdllm, 19.5 s, 66 steps, 18.2 MB, codecs {'bf16': 2, 'int8': 64}, gamma-low 0
+  auto_slow_int4   gsm8k_0000: fastdllm, 13.3 s, 66 steps, 10.7 MB, codecs {'bf16': 2, 'int4': 64}, gamma-low 0
+  gamma_opt_in     gsm8k_0000: fastdllm, 16.7 s, 49 steps, 16.3 MB, codecs {'bf16': 2, 'int8': 47}, gamma-low 40
+
+DASR smoke test:
+  selector        PASS
+  exact_fastdllm  PASS
+  exact_dllm      PASS
+  dllm_adaptive   INFO (runs; PASS)
+  plain_codecs    FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast       PASS
+  auto_slow       PASS
+  auto_slow_int4  PASS
+  gamma_opt_in    PASS
+  concurrent      PASS
+2026-12-13 07:48:39 DASR smoke test done (outputs/dasr_smoke_n10/report.json)
+  selector         PASS
+  exact_fastdllm   PASS
+  exact_dllm       PASS
+  dllm_adaptive    INFO (runs; PASS)
+  plain_codecs     FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast        PASS
+  auto_slow        PASS
+  auto_slow_int4   PASS
+  gamma_opt_in     PASS
+  concurrent       PASS
+L1: FAILED ['plain_codecs']
+2026-12-13 07:48:39 L1, released runtime vs prototype, 10 problems stopped (code 1); retrying in 2 min, keeping the finished problems
+2026-12-13 07:50:39 === L1, released runtime vs prototype, 10 problems (attempt 20) on GPU 2: NVIDIA RTX A6000, 48655 MiB
+2026-12-13 07:50:59 DASR cloud | backends ['fastdllm', 'dllm_cache'] | split after layer 4 | NVIDIA RTX A6000 | 22.9 GiB | listening on 127.0.0.1:7100
+edge connected to 127.0.0.1:7100, RTT 0.06 ms
+  fastdllm_bf16    gsm8k_0000: fastdllm, 4.2 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+  fastdllm_bf16    gsm8k_0001: fastdllm, 2.3 s, 50 steps, 27.8 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0002: fastdllm, 2.3 s, 50 steps, 29.5 MB, codecs {'bf16': 50}, gamma-low 0
+  fastdllm_bf16    gsm8k_0003: fastdllm, 2.0 s, 42 steps, 26.4 MB, codecs {'bf16': 42}, gamma-low 0
+  fastdllm_bf16    gsm8k_0004: fastdllm, 3.6 s, 72 steps, 37.7 MB, codecs {'bf16': 72}, gamma-low 0
+  fastdllm_bf16    gsm8k_0005: fastdllm, 5.1 s, 112 steps, 43.7 MB, codecs {'bf16': 112}, gamma-low 0
+  fastdllm_bf16    gsm8k_0006: fastdllm, 2.2 s, 49 steps, 28.4 MB, codecs {'bf16': 49}, gamma-low 0
+  fastdllm_bf16    gsm8k_0007: fastdllm, 6.3 s, 142 steps, 51.4 MB, codecs {'bf16': 142}, gamma-low 0
+  fastdllm_bf16    gsm8k_0008: fastdllm, 4.3 s, 95 steps, 42.6 MB, codecs {'bf16': 95}, gamma-low 0
+  fastdllm_bf16    gsm8k_0009: fastdllm, 3.6 s, 85 steps, 37.7 MB, codecs {'bf16': 85}, gamma-low 0
+  dllm_bf16        gsm8k_0000: dllm_cache, 16.0 s, 256 steps, 479.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0001: dllm_cache, 15.4 s, 256 steps, 476.3 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0002: dllm_cache, 15.6 s, 256 steps, 478.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0003: dllm_cache, 15.8 s, 256 steps, 477.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0004: dllm_cache, 16.5 s, 256 steps, 483.0 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0005: dllm_cache, 15.7 s, 256 steps, 478.6 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0006: dllm_cache, 15.4 s, 256 steps, 477.5 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0007: dllm_cache, 15.6 s, 256 steps, 479.7 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0008: dllm_cache, 16.1 s, 256 steps, 482.4 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_bf16        gsm8k_0009: dllm_cache, 15.7 s, 256 steps, 478.9 MB, codecs {'bf16': 256}, gamma-low 0
+  dllm_adaptive    gsm8k_0000: dllm_cache, 14.7 s, 256 steps, 480.0 MB, codecs {'bf16': 256}, gamma-low 0
+  fastdllm_int8    gsm8k_0000: fastdllm, 3.4 s, 66 steps, 16.8 MB, codecs {'int8': 66}, gamma-low 0
+  fastdllm_int8    gsm8k_0001: fastdllm, 2.2 s, 46 steps, 13.4 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0002: fastdllm, 2.0 s, 46 steps, 14.3 MB, codecs {'int8': 46}, gamma-low 0
+  fastdllm_int8    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 13.2 MB, codecs {'int8': 42}, gamma-low 0
+  fastdllm_int8    gsm8k_0004: fastdllm, 3.4 s, 70 steps, 18.6 MB, codecs {'int8': 70}, gamma-low 0
+  fastdllm_int8    gsm8k_0005: fastdllm, 4.7 s, 109 steps, 21.5 MB, codecs {'int8': 109}, gamma-low 0
+  fastdllm_int8    gsm8k_0006: fastdllm, 2.1 s, 49 steps, 14.2 MB, codecs {'int8': 49}, gamma-low 0
+  fastdllm_int8    gsm8k_0007: fastdllm, 5.2 s, 124 steps, 23.6 MB, codecs {'int8': 124}, gamma-low 0
+  fastdllm_int8    gsm8k_0008: fastdllm, 4.1 s, 93 steps, 21.1 MB, codecs {'int8': 93}, gamma-low 0
+  fastdllm_int8    gsm8k_0009: fastdllm, 2.7 s, 63 steps, 16.4 MB, codecs {'int8': 63}, gamma-low 0
+  fastdllm_int4    gsm8k_0000: fastdllm, 3.5 s, 79 steps, 9.4 MB, codecs {'int4': 79}, gamma-low 0
+  fastdllm_int4    gsm8k_0001: fastdllm, 1.9 s, 44 steps, 6.8 MB, codecs {'int4': 44}, gamma-low 0
+  fastdllm_int4    gsm8k_0002: fastdllm, 2.2 s, 51 steps, 7.7 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0003: fastdllm, 1.9 s, 42 steps, 6.8 MB, codecs {'int4': 42}, gamma-low 0
+  fastdllm_int4    gsm8k_0004: fastdllm, 4.5 s, 96 steps, 11.1 MB, codecs {'int4': 96}, gamma-low 0
+  fastdllm_int4    gsm8k_0005: fastdllm, 4.0 s, 91 steps, 10.0 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0006: fastdllm, 2.3 s, 51 steps, 7.5 MB, codecs {'int4': 51}, gamma-low 0
+  fastdllm_int4    gsm8k_0007: fastdllm, 4.1 s, 94 steps, 10.4 MB, codecs {'int4': 94}, gamma-low 0
+  fastdllm_int4    gsm8k_0008: fastdllm, 4.1 s, 91 steps, 10.7 MB, codecs {'int4': 91}, gamma-low 0
+  fastdllm_int4    gsm8k_0009: fastdllm, 3.6 s, 82 steps, 9.6 MB, codecs {'int4': 82}, gamma-low 0
+  dllm_int8        gsm8k_0000: dllm_cache, 15.6 s, 256 steps, 239.8 MB, codecs {'int8': 256}, gamma-low 0
+  auto_fast        gsm8k_0000: fastdllm, 2.8 s, 63 steps, 33.0 MB, codecs {'bf16': 63}, gamma-low 0
+edge connected to 127.0.0.1:7101, RTT 20.45 ms
+  auto_slow        gsm8k_0000: fastdllm, 19.6 s, 66 steps, 18.2 MB, codecs {'bf16': 2, 'int8': 64}, gamma-low 0
+  auto_slow_int4   gsm8k_0000: fastdllm, 13.3 s, 66 steps, 10.7 MB, codecs {'bf16': 2, 'int4': 64}, gamma-low 0
+  gamma_opt_in     gsm8k_0000: fastdllm, 16.7 s, 49 steps, 16.3 MB, codecs {'bf16': 2, 'int8': 47}, gamma-low 40
+
+DASR smoke test:
+  selector        PASS
+  exact_fastdllm  PASS
+  exact_dllm      PASS
+  dllm_adaptive   INFO (runs; PASS)
+  plain_codecs    FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast       PASS
+  auto_slow       PASS
+  auto_slow_int4  PASS
+  gamma_opt_in    PASS
+  concurrent      PASS
+2026-12-13 07:58:02 DASR smoke test done (outputs/dasr_smoke_n10/report.json)
+  selector         PASS
+  exact_fastdllm   PASS
+  exact_dllm       PASS
+  dllm_adaptive    INFO (runs; PASS)
+  plain_codecs     FAIL | int8 gsm8k_0000: bytes per step 0.488 of bf16, same as Exp19: True; int8 gsm8k_0001: bytes per step 0.526 of bf16, same as Exp19: True; int8 gsm8k_0002: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0003: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0004: bytes per step 0.508 of bf16, same as Exp19: True; int8 gsm8k_0005: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0006: bytes per step 0.500 of bf16, same as Exp19: True; int8 gsm8k_0007: bytes per step 0.527 of bf16, same as Exp19: True; int8 gsm8k_0008: bytes per step 0.506 of bf16, same as Exp19: True; int8 gsm8k_0009: bytes per step 0.585 of bf16, same as Exp19: True; int4 gsm8k_0000: bytes per step 0.229 of bf16, same as Exp19: True; int4 gsm8k_0001: bytes per step 0.278 of bf16, same as Exp19: True; int4 gsm8k_0002: bytes per step 0.255 of bf16, same as Exp19: True; int4 gsm8k_0003: bytes per step 0.258 of bf16, same as Exp19: True; int4 gsm8k_0004: bytes per step 0.222 of bf16, same as Exp19: True; int4 gsm8k_0005: bytes per step 0.282 of bf16, same as Exp19: True; int4 gsm8k_0006: bytes per step 0.252 of bf16, same as Exp19: True; int4 gsm8k_0007: bytes per step 0.306 of bf16, same as Exp19: True; int4 gsm8k_0008: bytes per step 0.263 of bf16, same as Exp19: True; int4 gsm8k_0009: bytes per step 0.262 of bf16, same as Exp19: True
+  auto_fast        PASS
+  auto_slow        PASS
+  auto_slow_int4   PASS
+  gamma_opt_in     PASS
+  concurrent       PASS
+L1: FAILED ['plain_codecs']
+2026-12-13 07:58:02 L1, released runtime vs prototype, 10 problems stopped (code 1); retrying in 2 min, keeping the finished problems
+2026-12-13 08:00:02 L1, released runtime vs prototype, 10 problems FAILED 20 times
+fastdllm: reference reproduced on 164 of 164 problems (accuracy 0.591 now, 0.591 before)
+dllm_cache: reference reproduced on 164 of 164 problems (accuracy 0.585 now, 0.585 before)
+2026-12-13 08:00:03 LAB EXTRAS FAILED (see above; run the same command again to continue)

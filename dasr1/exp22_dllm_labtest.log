@@ -1,0 +1,22 @@
+2026-12-12 23:31:13 === cloud_only (split 0): starting the cloud program on GPU 1
+Exp22 edge | dllm_cache | NVIDIA RTX A6000 | cloud_only (split 0) | links ['paper'] | users [1, 2] | slowdown 3 | edge compute
+  2026-12-12 23:35:28 paper     users= 1:   2 answers in  144.5 s |    49.8 answers/h | latency  72.22 s (median  72.22, p90  77.17) | steps 256.0 | acc 1.00
+  2026-12-12 23:38:22 paper     users= 2:   2 answers in  106.8 s |    67.4 answers/h | latency 106.79 s (median 106.79, p90 106.81) | steps 256.0 | acc 1.00
+
+Exp22 edge cloud_only completed. Output: /mnt/mydisk/mery-splitdllm/split-dllm/dasr1/outputs/exp22_multiuser_labtest_smoke
+    config  link  users  split  answers  acc  answers_per_hour  answers_per_hour_whole_run  latency_s  latency_median_s  latency_p90_s  steps  up_mb  edge_s  edge_with_slowdown_s  cloud_gen_s  wire_s  same_as_one_user
+cloud_only paper      1      0        2  1.0             49.84                       49.84      72.22             72.22          77.17  256.0    0.0     0.0                   0.0        72.11     0.0               1.0
+cloud_only paper      2      0        2  1.0             67.42                       67.41     106.79            106.79         106.81  256.0    0.0     0.0                   0.0       106.75     0.0               1.0
+2026-12-12 23:38:30 === split4 (split 4): starting the cloud program on GPU 1
+Exp22 edge | dllm_cache | NVIDIA RTX A6000 | split4 (split 4) | links ['paper'] | users [1, 2] | slowdown 3 | edge replay
+  recording pass: 2 questions, 512 steps in 295 s
+  2026-12-12 23:51:11 paper     users= 1:   2 answers in  289.8 s |    24.9 answers/h | latency 144.78 s (median 144.78, p90 146.25) | steps 256.0 | acc 1.00
+  2026-12-12 23:56:05 paper     users= 2:   2 answers in  146.4 s |    49.5 answers/h | latency 145.38 s (median 145.38, p90 146.21) | steps 256.0 | acc 1.00
+
+Exp22 edge split4 completed. Output: /mnt/mydisk/mery-splitdllm/split-dllm/dasr1/outputs/exp22_multiuser_labtest_smoke
+    config  link  users  split  answers  acc  answers_per_hour  answers_per_hour_whole_run  latency_s  latency_median_s  latency_p90_s  steps  up_mb  edge_s  edge_with_slowdown_s  cloud_gen_s  wire_s  same_as_one_user
+cloud_only paper      1      0        2  1.0             49.84                       49.84      72.22             72.22          77.17  256.0   0.00     0.0                  0.00        72.11    0.00               1.0
+cloud_only paper      2      0        2  1.0             67.42                       67.41     106.79            106.79         106.81  256.0   0.00     0.0                  0.00       106.75    0.00               1.0
+    split4 paper      1      4        2  1.0             24.86                       24.86     144.78            144.78         146.25  256.0 477.79     6.0                 17.99       144.72   68.28               1.0
+    split4 paper      2      4        2  1.0             49.53                       49.17     145.38            145.38         146.21  256.0 477.79     6.0                 17.99       145.32   66.23               1.0
+2026-12-12 23:56:12 Exp22 completed. Output: outputs/exp22_multiuser_labtest_smoke/

@@ -1,0 +1,15 @@
+2026-12-11 06:50:42 === preflight (edge lab_a6000)
+python 3.10.22 | torch 2.5.1+cu124 | transformers 4.46.2 | accelerate 1.15.0
+../../dLLM-cache-official 17235bf
+../../Fast-dLLM a9b81e4
+Dream snapshot 05334cb9faaf763692dcf9d8737c642be2b2a6ae
+edge GPU NVIDIA RTX A6000 | torch 2.5.1+cu124 | energy counter 911328041.426 J
+guard reachable at 127.0.0.1:7001
+Traceback (most recent call last):
+  File "<stdin>", line 17, in <module>
+  File "/mnt/mydisk/mery-splitdllm/env/lib/python3.10/socket.py", line 857, in create_connection
+    raise err
+  File "/mnt/mydisk/mery-splitdllm/env/lib/python3.10/socket.py", line 845, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [Errno 111] Connection refused
+2026-12-11 06:50:45 PREFLIGHT FAILED
