@@ -1,0 +1,89 @@
+diff --git a/dasr1/experiments/exp19_vast_check.py b/dasr1/experiments/exp19_vast_check.py
+new file mode 100644
+index 0000000..f0db1f7
+--- /dev/null
++++ b/dasr1/experiments/exp19_vast_check.py
+@@ -0,0 +1,64 @@
++"""Check of the Exp19 latency substitution on the clean rented rerun (no GPU).
++
++The lab Exp19 runs shared their cloud GPU with another job, so exp19_clean_latency.py builds
++the latency of the plain INT8 / INT4 configurations from their own steps, bytes, edge and
++encoding times plus the cloud and sampling time per step of the same computation in bf16
++(S3, S4 -> S0; C5, C6 -> C2; K4, K5 -> K2).
++
++The rented rerun (outputs/exp1[13]_*_baselines_vast, 2x RTX A6000, December 2026) measured
++the plain-codec configurations and their bf16 references on the same clean GPUs. For every
++plain-codec configuration this script evaluates Eq. (latency) at 100 Mbit/s, RTT 20 ms and
++edge slowdown 3 in two ways, both from the rented run only:
++  * estimated: the substitution of exp19_clean_latency.py (bf16 reference's cloud time);
++  * measured:  the configuration's own cloud and sampling time.
++The error estimated / measured - 1 shows what the substitution changes. Both values come from
++the same machine, so no correction between the lab and rented GPUs is involved.
++It also counts the answers of the rented run that equal the lab run's answer (same case).
++
++Run from dasr1/:  python experiments/exp19_vast_check.py
++Output: outputs/exp19_vast_check.csv
++"""
++from pathlib import Path
++
++import pandas as pd
++
++from exp19_clean_latency import SAME_COMPUTE, estimate, latency, own_latency
++
++ROOT = Path(__file__).resolve().parents[1]
++OUT = ROOT / "outputs"
++RUNS = [  # (model, backend, rented folder, lab folder)
++    ("dream", "dllm_cache", "exp11_gsm8k_k4_t256_T0.1_baselines_vast", "exp11_gsm8k_k4_t256_T0.1_baselines"),
++    ("llada", "dllm_cache", "exp11_llada_gsm8k_k4_t256_T0_baselines_vast", "exp11_llada_gsm8k_k4_t256_T0_baselines"),
++    ("dream", "fastdllm", "exp13_dream_gsm8k_k4_t256_b32_baselines_vast", "exp13_dream_gsm8k_k4_t256_b32_baselines"),
++    ("llada", "fastdllm", "exp13_llada_gsm8k_k4_t256_b32_baselines_vast", "exp13_llada_gsm8k_k4_t256_b32_baselines"),
++]
++MBPS = 100
++
++
++def main():
++    rows = []
++    for model, backend, vdir, ldir in RUNS:
++        steps = pd.read_csv(OUT / vdir / "steps.csv")
++        vruns = pd.read_csv(OUT / vdir / "runs.csv")
++        lruns = pd.read_csv(OUT / ldir / "runs.csv")
++        for variant, base in SAME_COMPUTE.items():
++            own = steps[steps["variant"] == variant]
++            if own.empty:
++                continue
++            est = latency(estimate(own, steps, base).set_index("case_id"), MBPS).mean()
++            meas = own_latency(steps, variant, MBPS).mean()
++            v = vruns[vruns["variant"] == variant].set_index("case_id")["text"]
++            lab = lruns[lruns["variant"] == variant].set_index("case_id")["text"]
++            common = v.index.intersection(lab.index)
++            same = int((v.loc[common].fillna("") == lab.loc[common].fillna("")).sum())
++            rows.append({"model": model, "backend": backend, "variant": variant,
++                         "cloud_time_from": base, "n": len(common),
++                         f"estimated_{MBPS}mbps_s": est, f"measured_{MBPS}mbps_s": meas,
++                         "error": est / meas - 1, "answers_same_as_lab": same})
++    out = pd.DataFrame(rows)
++    out.to_csv(OUT / "exp19_vast_check.csv", index=False)
++    print(out.round(4).to_string(index=False))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/dasr1/outputs/exp19_vast_check.csv b/dasr1/outputs/exp19_vast_check.csv
+new file mode 100644
+index 0000000..a1b860b
+--- /dev/null
++++ b/dasr1/outputs/exp19_vast_check.csv
+@@ -0,0 +1,13 @@
++model,backend,variant,cloud_time_from,n,estimated_100mbps_s,measured_100mbps_s,error,answers_same_as_lab
++dream,dllm_cache,S3_split_int8abs,S0_split_full,30,55.43446130516174,55.38580512903971,0.0008784954196958683,30
++dream,dllm_cache,S4_split_int4,S0_split_full,30,43.02449451381128,42.944122913207224,0.0018715389942063343,30
++dream,dllm_cache,C5_cache_aware_int8abs,C2_cache_aware,30,50.57884517301063,51.949255903483824,-0.026379795179728327,30
++dream,dllm_cache,C6_cache_aware_int4,C2_cache_aware,30,40.94256636707914,41.677540659087235,-0.017634780756859425,30
++llada,dllm_cache,S3_split_int8abs,S0_split_full,30,61.473436174259724,61.42559145834261,0.0007789052540025931,30
++llada,dllm_cache,S4_split_int4,S0_split_full,30,47.37696665079194,47.31643144845961,0.00127936956526975,30
++llada,dllm_cache,C5_cache_aware_int8abs,C2_cache_aware,30,50.94412496019769,51.98444782245327,-0.02001219414330757,30
++llada,dllm_cache,C6_cache_aware_int4,C2_cache_aware,30,40.866759668696915,42.628948058546584,-0.04133783426767834,30
++dream,fastdllm,K4_dual_thr0.9_int8abs,K2_dual_thr0.9,30,8.425160885574535,8.367758366960244,0.006859963696005167,30
++dream,fastdllm,K5_dual_thr0.9_int4,K2_dual_thr0.9,30,8.040359135578102,8.070902336981666,-0.0037843601778715374,30
++llada,fastdllm,K4_dual_thr0.9_int8abs,K2_dual_thr0.9,30,12.020541334146516,12.074518304628786,-0.004470320812845818,30
++llada,fastdllm,K5_dual_thr0.9_int4,K2_dual_thr0.9,30,10.908198303164365,11.0388533080365,-0.011835921832298979,30
