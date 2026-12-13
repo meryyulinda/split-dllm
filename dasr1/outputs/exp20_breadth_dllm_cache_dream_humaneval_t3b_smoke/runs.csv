@@ -1,0 +1,101 @@
+task,seed,case_id,config,paper_name,ok,extracted,same_as_ref,n_steps,text
+humaneval,42,HumanEval_0,uncached,No cache (reference),True,,True,256,"Here is the complete function:
+
+```python
+from typing import List
+
+def has_close_elements(numbers: List[float], threshold: float) -> bool:
+    """""" Check if in given list of numbers there are any two numbers closer to each other than
+    given threshold.
+    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)
+    False
+    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)
+    True
+    """"""
+    numbers.sort()
+    for i in range(len(numbers) - 1):
+        if numbers[i + 1] - numbers[i] < threshold:
+            return True
+    return False
+```
+
+This function first sorts the list of numbers in ascending order. Then, it iterates through the list and checks if the difference between each pair of adjacent numbers is less than the given threshold. If it finds any such pair, it returns `True`. If it finishes iterating through the list without finding any such pair, it returns `False`."
+humaneval,42,HumanEval_0,dllm_cache_demo,"DASR + dLLM-Cache (bf16), demonstration schedule Kp=100, Kr=7",True,,False,256,"Here is the complete function:
+
+```python
+from typing import List
+
+def has_close_elements(numbers: List[float], threshold: float) -> bool:
+    """""" Check if in given list of numbers there are any two numbers closer to each other than
+    given threshold.
+    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)
+    False
+    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)
+    True
+    """"""
+    for i in range(len(numbers)):
+        for j in range(i + 1, len(numbers)):
+            if abs(numbers[i] - numbers[j]) < threshold:
+                return True
+    return False
+```"
+humaneval,42,HumanEval_1,uncached,No cache (reference),False,,True,256,"Here is the complete function:
+
+```python
+from typing import List
+
+def separate_paren_groups(paren_string: str) -> List[str]:
+    """""" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to
+    separate those group into separate strings and return the list of those.
+    Separate groups are balanced (each open brace is properly closed) and not nested within each other
+    Ignore any spaces in the input string.
+    >>> separate_paren_groups('( ) (( )) (( )( ))')
+    ['()', '(())', '(()())']
+    """"""
+    stack = []
+    groups = []
+    current_group = ''
+    for char in paren_string:
+        if char == '(':
+            stack.append(char)
+            current_group += char
+        elif char == ')':
+            if stack:
+                current_group += char
+            else:
+                groups.append(current_group)
+                current_group = ''
+                if stack:
+                    stack.pop()
+    if current_group:
+        groups.append(current_group)
+    return groups
+```"
+humaneval,42,HumanEval_1,dllm_cache_demo,"DASR + dLLM-Cache (bf16), demonstration schedule Kp=100, Kr=7",False,,False,256,"Here is the complete function:
+
+```python
+from typing import List
+
+def separate_paren_groups(paren_string: str) -> List[str]:
+    stack = []
+    result = []
+    current_group = ''
+
+    for char in paren_string:
+        if char == '(':
+            stack.append(char)
+        elif char == ')':
+            if stack:
+                stack.pop()
+                current_group += char
+            else:
+                result.append(current_group)
+                current_group = ''
+        else:
+            current_group += char
+
+    if current_group:
+        result.append(current_group)
+
+    return result
+```"

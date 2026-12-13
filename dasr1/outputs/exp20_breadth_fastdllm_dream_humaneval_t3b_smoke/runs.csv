@@ -1,0 +1,93 @@
+task,seed,case_id,config,paper_name,ok,extracted,same_as_ref,n_steps,text
+humaneval,42,HumanEval_0,one_token_per_step,"No cache, one token per step (reference)",True,,True,256,"Here is the completed Python function:
+
+```python
+from typing import List
+
+
+def has_close_elements(numbers: List[float], threshold: float) -> bool:
+    """""" Check if in given list of numbers, are any two numbers closer to each other than
+    given threshold.
+    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)
+    False
+    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)
+    True
+    """"""
+    for i in range(len(numbers)):
+        for j in range(i + 1, len(numbers)):
+            if abs(numbers[i] - numbers[j]) < threshold:
+                return True
+    return False
+```
+
+This function iterates through the list of numbers using two nested loops. The outer loop iterates over each number in the list, and the inner loop iterates over the remaining numbers in the list. If the absolute difference between any two numbers is less than the given threshold, the function returns `True`. If no such pair is found, the function returns `False`."
+humaneval,42,HumanEval_0,fastdllm_gamma0.8,"DASR + Fast-dLLM (bf16), gamma = 0.8",True,,False,96,"Here is the completed Python function:
+
+```python
+from typing import List
+
+
+def has_close_elements(numbers: List[float], threshold: float) -> bool:
+    """""" Check if in given list of numbers there are any two numbers closer to each other than
+    given threshold.
+    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)
+    False
+    >>> has_close_elements([1.0, 28.0, 3.0, 4.0, 5.0, 2.0], 0.3)
+    True
+    """"""
+    for i in range(len(numbers)):
+        for j in range(i + 1, len(numbers)):
+            if abs(numbers[i] - numbers[j]) < threshold:
+                return True
+    return False
+```
+
+This function iterates through the list of numbers and checks if any two numbers are closer to each other than the given threshold. If it finds such a pair, it returns `True`. If it doesn't find any such pair, it returns `False`. The function has a time complexity of O(n^2), where n is the length of the list, because it uses a nested loop to compare numbers."
+humaneval,42,HumanEval_1,one_token_per_step,"No cache, one token per step (reference)",False,,True,256,"```python
+from typing import List
+
+def separate_paren_groups(paren_string: str) -> List[str]:
+    """""" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to
+    separate those group into separate strings and return the list of those.
+    Separate groups are balanced (each open brace is properly closed) and not nested within each other
+    Ignore any spaces in the input string.
+    >>> separate_paren_groups('( ) (( )) (( )( ))')
+    ['()', '(())', '(()())']
+    """"""
+    stack = []
+    groups = []
+    group = ''
+    for char in paren_string:
+        if char == '(':
+            stack.append(char)
+        elif char == ')':
+            stack.pop()
+            if not stack:
+                groups.append(group)
+                group = ''
+        else:
+            group += char
+    if group:
+        groups.append(group)
+    return groups
+```"
+humaneval,42,HumanEval_1,fastdllm_gamma0.8,"DASR + Fast-dLLM (bf16), gamma = 0.8",False,,False,45,"Here is the complete function:
+
+```python
+def separate_paren_groups(paren_string: str) -> List[str]:
+    stack = []
+    result = []
+    current_group = ''
+    for char in paren_string:
+        if char == '(':
+            stack.append(char)
+        elif char == ')':
+            if not stack:
+                result.append(current_group)
+                current_group = ''
+            else:
+                current_group += char
+    if current_group:
+        result.append(current_group)
+    return result
+```"

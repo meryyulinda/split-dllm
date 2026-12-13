@@ -1,0 +1,113 @@
+machine: 3060   time: 2026-12-12 13:06:42 UTC
+== GPU
+index, name, pci.bus_id, driver_version, memory.total [MiB], power.limit [W], power.default_limit [W], power.max_limit [W], clocks.max.sm [MHz], clocks.max.memory [MHz], pcie.link.gen.current, pcie.link.width.current, temperature.gpu
+0, NVIDIA GeForce RTX 3060, 00000000:01:00.0, 610.57.04, 12288 MiB, 170.00 W, 170.00 W, 170.00 W, 2130 MHz, 7501 MHz, 1, 16, 57
+
+==============NVSMI LOG==============
+
+Timestamp                                              : Sat Dec 12 13:06:42 2026
+Driver Version                                         : 610.57.04 [Deprecated; will be removed in CUDA 14.0. Use KMD Version instead]
+CUDA Version                                           : 13.3 [Deprecated; will be removed in CUDA 14.0. Use CUDA UMD Version instead]
+KMD Version                                            : 610.57.04
+CUDA UMD Version                                       : 13.3
+
+Attached GPUs                                          : 1
+GPU 00000000:01:00.0
+    Performance State                                  : P8
+    Clocks Event Reasons
+        Idle                                           : Active
+        Applications Clocks Setting                    : Not Active
+        SW Power Cap                                   : Not Active
+        HW Slowdown                                    : Not Active
+            HW Thermal Slowdown                        : Not Active
+            HW Power Brake Slowdown                    : Not Active
+        Sync Boost                                     : Not Active
+        SW Thermal Slowdown                            : Not Active
+        Display Clock Setting                          : Not Active
+    Clocks Event Reasons Counters
+        SW Power Capping                               : 420210558548 us
+        Sync Boost                                     : 0 us
+        SW Thermal Slowdown                            : 0 us
+        HW Thermal Slowdown                            : 0 us
+        HW Power Braking                               : 0 us
+    Sparse Operation Mode                              : N/A
+    GPU Power Readings
+        Average Power Draw                             : 20.39 W
+        Instantaneous Power Draw                       : 20.38 W
+        GPU Ceiling Power Limit
+            Current Power Limit                        : 170.00 W
+            Requested Power Limit                      : 170.00 W
+            Default Power Limit                        : 170.00 W
+        GPU Base Power
+            Current Base Power                         : N/A
+            Requested Base Power                       : N/A
+            Default Base Power                         : N/A
+        Min Power Limit                                : 100.00 W
+        Max Power Limit                                : 170.00 W
+    Power Samples
+        Duration                                       : 104.35 sec
+        Number of Samples                              : 119
+        Max                                            : 20.69 W
+        Min                                            : 20.12 W
+        Avg                                            : 20.34 W
+    GPU Memory Power Readings 
+        Average Power Draw                             : N/A
+        Instantaneous Power Draw                       : N/A
+    Module Power Readings
+        Average Power Draw                             : N/A
+        Instantaneous Power Draw                       : N/A
+        Current Power Limit                            : N/A
+        Requested Power Limit                          : N/A
+        Default Power Limit                            : N/A
+        Min Power Limit                                : N/A
+        Max Power Limit                                : N/A
+    EDPp Multiplier                                    : N/A
+    Clocks
+        Graphics                                       : 210 MHz
+        SM                                             : 210 MHz
+        Memory                                         : 405 MHz
+        Video                                          : 555 MHz
+    Applications Clocks
+        Graphics                                       : Requested functionality has been deprecated
+        Memory                                         : Requested functionality has been deprecated
+    Default Applications Clocks
+        Graphics                                       : Requested functionality has been deprecated
+        Memory                                         : Requested functionality has been deprecated
+    Deferred Clocks
+        Memory                                         : N/A
+    Max Clocks
+        Graphics                                       : 2130 MHz
+        SM                                             : 2130 MHz
+        Memory                                         : 7501 MHz
+        Video                                          : 1980 MHz
+    Max Customer Boost Clocks
+        Graphics                                       : N/A
+== CUDA / Python packages
+python 3.10.22
+torch 2.5.1+cu124 cuda 12.4 cudnn 90100
+transformers 4.46.2 accelerate 1.15.0
+huggingface_hub==2.4.0
+numpy==2.5.5
+torch==2.14.1+cu132
+torchcodec==0.16.0+cu132
+torchvision==0.29.1+cu132
+== repos
+. e9181583771df2d16772d0cb90916760382a1973
+../../dLLM-cache-official 17235bffc8c5b587a2dc6f7dc76fcd01eab76e3a
+../../Fast-dLLM a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b
+Dream snapshot 05334cb9faaf763692dcf9d8737c642be2b2a6ae
+== CPU / memory / disk
+CPU(s):                                  48
+Model name:                              AMD EPYC 7402 24-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      24
+Socket(s):                               1
+CPU(s) scaling MHz:                      73%
+CPU max MHz:                             2800.0000
+CPU min MHz:                             1500.0000
+               total        used        free      shared  buff/cache   available
+Mem:             125          23          16           0          86         102
+overlay          40G   21G   20G  52% /
+== OS
+Linux 6.8.0-149-generic x86_64
+PRETTY_NAME="Ubuntu 24.04.5 LTS"

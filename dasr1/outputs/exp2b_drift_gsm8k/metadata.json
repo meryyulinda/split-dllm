@@ -1,0 +1,32 @@
+{
+  "experiment": "Exp2b: layer-by-layer hidden-state drift, GSM8K, 256 steps",
+  "model": "Dream-org/Dream-v0-Instruct-7B",
+  "problems": [
+    "gsm8k_0000",
+    "gsm8k_0001",
+    "gsm8k_0002",
+    "gsm8k_0003",
+    "gsm8k_0004"
+  ],
+  "steps": 256,
+  "new_tokens": 256,
+  "sampler": "entropy",
+  "temperature": 0.1,
+  "top_p": 0.9,
+  "seed": 42,
+  "layers": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28
+  ],
+  "drift_eps": 1e-08,
+  "gpu": "NVIDIA RTX A6000",
+  "torch": "2.5.1+cu124",
+  "transformers": "4.46.2",
+  "python": "3.10.22",
+  "seconds_this_run": 237.5
+}

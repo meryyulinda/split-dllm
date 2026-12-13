@@ -1,0 +1,112 @@
+machine: a6000_ref   time: 2026-12-12 12:10:11 UTC
+== GPU
+index, name, pci.bus_id, driver_version, memory.total [MiB], power.limit [W], power.default_limit [W], power.max_limit [W], clocks.max.sm [MHz], clocks.max.memory [MHz], pcie.link.gen.current, pcie.link.width.current, temperature.gpu
+0, NVIDIA RTX A6000, 00000000:05:00.0, 560.35.05, 49140 MiB, 240.00 W, 300.00 W, 300.00 W, 2100 MHz, 8001 MHz, 4, 4, 30
+
+==============NVSMI LOG==============
+
+Timestamp                                 : Sat Dec 12 12:10:11 2026
+Driver Version                            : 560.35.05
+CUDA Version                              : 12.6
+
+Attached GPUs                             : 1
+GPU 00000000:05:00.0
+    Performance State                     : P2
+    Clocks Event Reasons
+        Idle                              : Not Active
+        Applications Clocks Setting       : Not Active
+        SW Power Cap                      : Not Active
+        HW Slowdown                       : Not Active
+            HW Thermal Slowdown           : Not Active
+            HW Power Brake Slowdown       : Not Active
+        Sync Boost                        : Not Active
+        SW Thermal Slowdown               : Not Active
+        Display Clock Setting             : Not Active
+    Sparse Operation Mode                 : N/A
+    GPU Power Readings
+        Power Draw                        : 70.55 W
+        Current Power Limit               : 240.00 W
+        Requested Power Limit             : 240.00 W
+        Default Power Limit               : 300.00 W
+        Min Power Limit                   : 100.00 W
+        Max Power Limit                   : 300.00 W
+    Power Samples
+        Duration                          : 6.28 sec
+        Number of Samples                 : 119
+        Max                               : 90.40 W
+        Min                               : 70.49 W
+        Avg                               : 76.41 W
+    GPU Memory Power Readings 
+        Power Draw                        : N/A
+    Module Power Readings
+        Power Draw                        : N/A
+        Current Power Limit               : N/A
+        Requested Power Limit             : N/A
+        Default Power Limit               : N/A
+        Min Power Limit                   : N/A
+        Max Power Limit                   : N/A
+    Clocks
+        Graphics                          : 1800 MHz
+        SM                                : 1800 MHz
+        Memory                            : 7600 MHz
+        Video                             : 1590 MHz
+    Applications Clocks
+        Graphics                          : 1800 MHz
+        Memory                            : 8001 MHz
+    Default Applications Clocks
+        Graphics                          : 1800 MHz
+        Memory                            : 8001 MHz
+    Deferred Clocks
+        Memory                            : N/A
+    Max Clocks
+        Graphics                          : 2100 MHz
+        SM                                : 2100 MHz
+        Memory                            : 8001 MHz
+        Video                             : 1950 MHz
+    Max Customer Boost Clocks
+        Graphics                          : N/A
+    SM Clock Samples
+        Duration                          : Not Found
+        Number of Samples                 : Not Found
+        Max                               : Not Found
+        Min                               : Not Found
+        Avg                               : Not Found
+    Memory Clock Samples
+        Duration                          : Not Found
+        Number of Samples                 : Not Found
+        Max                               : Not Found
+        Min                               : Not Found
+        Avg                               : Not Found
+    Clock Policy
+        Auto Boost                        : N/A
+        Auto Boost Default                : N/A
+
+== CUDA / Python packages
+python 3.10.22
+torch 2.5.1+cu124 cuda 12.4 cudnn 90100
+transformers 4.46.2 accelerate 1.15.0
+huggingface_hub==2.4.0
+numpy==2.5.5
+torch==2.14.1+cu126
+torchcodec==0.16.0+cu126
+torchvision==0.29.1+cu126
+== repos
+. e9181583771df2d16772d0cb90916760382a1973
+../../dLLM-cache-official 17235bffc8c5b587a2dc6f7dc76fcd01eab76e3a
+../../Fast-dLLM a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b
+Dream snapshot 05334cb9faaf763692dcf9d8737c642be2b2a6ae
+== CPU / memory / disk
+CPU(s):                                  12
+Model name:                              12th Gen Intel(R) Core(TM) i5-12400F
+Thread(s) per core:                      2
+Core(s) per socket:                      6
+Socket(s):                               1
+CPU(s) scaling MHz:                      33%
+CPU max MHz:                             2500.0000
+CPU min MHz:                             800.0000
+               total        used        free      shared  buff/cache   available
+Mem:             125           4          74           0          47         121
+overlay          50G   21G   30G  42% /
+== OS
+Linux 5.15.0-191-generic x86_64
+PRETTY_NAME="Ubuntu 24.04.5 LTS"

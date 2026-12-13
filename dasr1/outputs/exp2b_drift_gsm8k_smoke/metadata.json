@@ -1,0 +1,35 @@
+{
+  "experiment": "Exp2b: layer-by-layer hidden-state drift, GSM8K, 256 steps",
+  "model": "Dream-org/Dream-v0-Instruct-7B",
+  "problems": [
+    "gsm8k_0000"
+  ],
+  "steps": 32,
+  "new_tokens": 32,
+  "sampler": "entropy",
+  "temperature": 0.1,
+  "top_p": 0.9,
+  "seed": 42,
+  "layers": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28
+  ],
+  "drift_eps": 1e-08,
+  "gpu": "NVIDIA RTX A6000",
+  "torch": "2.5.1+cu124",
+  "transformers": "4.46.2",
+  "python": "3.10.22",
+  "seconds": 15.5,
+  "answers": [
+    {
+      "case_id": "gsm8k_0000",
+      "prompt_tokens": 99,
+      "text": "Janet eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses 3 + 4 = 7 eggs per day"
+    }
+  ]
+}

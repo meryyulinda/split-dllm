@@ -1,0 +1,6 @@
+backend,trace,case_id,policy,trace_offset_s,trace_mean_mbps,rtt_ms,latency_s,wall_s,steps,up_mb,edge_s,cloud_s,share_bf16,share_int8,share_int4,share_int8_delta,codec_steps,gamma_low_steps,ctl_codec,ctl_throughput_mbps,ctl_compute_ms,edge_energy_j,edge_energy_above_idle_j,edge_idle_w,text,extracted,ok,same_as_bf16,started,finished,split,guarded
+dllm_cache,direct,gsm8k_0000,bf16,0.0,,0.1916550099849701,14.678926938213408,14.686086179688573,256,480.032993,7.889230003356934,14.649213090538979,1.0,0.0,0.0,0.0,"{""bf16"": 256}",0,,,,3105.89999999851,2787.303388626292,21.693772423373716,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast every morning, so she has 16 - 3 = 13 eggs left.
+She bakes muffins for her friends every day with 4 eggs, so she has 13 - 4 = 9 eggs left.
+She sells the remainder at the farmers' market daily for $2 per fresh duck egg, so she makes 9 * $2 = $18 every day at the farmers' market.
+The answer is: 18",18.0,True,True,2026-12-12 12:13:09,2026-12-12 12:13:24,20,False

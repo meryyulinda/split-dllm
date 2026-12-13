@@ -1,0 +1,1 @@
+240.0 W enforced power limit

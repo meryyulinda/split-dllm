@@ -1,0 +1,57 @@
+{
+  "experiment": "Exp22 several users on one cloud GPU (dllm_cache, bf16)",
+  "backend": "dllm_cache",
+  "decoding": "dLLM-Cache official GSM8K schedule (Kp=25, Kr=2), entropy, greedy (temperature 0) so replays match; one cache state per user (CacheMux)",
+  "tag": "a6000_dllm",
+  "pool": 16,
+  "min_q": 6,
+  "model": "Dream-org/Dream-v0-Instruct-7B",
+  "torch": "2.5.1+cu124",
+  "transformers": "4.46.2",
+  "python": "3.10.22",
+  "host": "12cc7b907750",
+  "configs": {
+    "split4": {
+      "split": 4,
+      "links": [
+        {
+          "name": "paper",
+          "addr": "127.0.0.1:6211",
+          "mbps": 100.0,
+          "rtt_ms": 20.0
+        }
+      ],
+      "users": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "slowdown": 3.0,
+      "edge_mode": "replay",
+      "guard": null,
+      "edge_gpu": "NVIDIA RTX A6000"
+    },
+    "split20": {
+      "split": 20,
+      "links": [
+        {
+          "name": "paper",
+          "addr": "127.0.0.1:6211",
+          "mbps": 100.0,
+          "rtt_ms": 20.0
+        }
+      ],
+      "users": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "slowdown": 3.0,
+      "edge_mode": "replay",
+      "guard": null,
+      "edge_gpu": "NVIDIA RTX A6000"
+    }
+  }
+}

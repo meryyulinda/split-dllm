@@ -1,0 +1,115 @@
+backend,trace,case_id,policy,trace_offset_s,trace_mean_mbps,rtt_ms,latency_s,wall_s,steps,up_mb,edge_s,cloud_s,share_bf16,share_int8,share_int4,share_int8_delta,codec_steps,gamma_low_steps,ctl_codec,ctl_throughput_mbps,ctl_compute_ms,edge_energy_j,edge_energy_above_idle_j,edge_idle_w,text,extracted,ok,same_as_bf16,started,finished,split,guarded
+fastdllm,direct,gsm8k_0000,bf16,0.0,,63.33665701095015,13.617622574034613,14.122638957051095,63,32.974971,0.9362751016616822,13.411731673404574,1.0,0.0,0.0,0.0,"{""bf16"": 63}",0,,,,679.1640000008047,279.3564704105809,28.309689910369723,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses a total of 3 + 4 = 7 eggs per day.
+She sells the remaining eggs at the farmers' market, which is 16 - 7 = 9 eggs per day.
+She sells each egg for $2, so she makes 9 * $2 = $18 per day at the farmers' market.
+The answer is: 18",18.0,True,True,2026-12-12 13:16:02,2026-12-12 13:16:17,4,False
+fastdllm,direct,gsm8k_0001,bf16,0.0,,62.98520497512072,10.707590169971809,11.162069457001053,50,27.756174,0.8033596773147583,10.524505036883056,1.0,0.0,0.0,0.0,"{""bf16"": 50}",0,,,,554.5930000003427,238.59827491463398,28.309689910369723,"The robe takes 2 bolts of blue fiber.
+It also takes half that much white fiber, which is 2/2 = 1 bolt of white fiber.
+In total, the robe takes 2 + 1 = 3 bolts.
+The answer is: 3.",3.0,True,True,2026-12-12 13:16:17,2026-12-12 13:16:28,4,False
+fastdllm,direct,gsm8k_0002,bf16,0.0,,64.67593502020463,10.64126539597055,11.116985947010107,49,29.304589,0.7904196462631226,10.449831014499068,1.0,0.0,0.0,0.0,"{""bf16"": 49}",0,,,,549.0429999995977,234.32457510180365,28.309689910369723,"The total cost of the house is $80,000 + $50,000 = $130,000.
+The value of the house is $130,000 * 150% = $195,000.
+The profit is $195,000 - $130,000 = $65,000.
+The answer is: 65000",65000.0,False,True,2026-12-12 13:16:28,2026-12-12 13:16:39,4,False
+fastdllm,direct,gsm8k_0003,bf16,0.0,,64.23837394686416,9.051115187001415,9.517220616980921,41,26.207743,0.6898471698760986,8.916023498401046,1.0,0.0,0.0,0.0,"{""bf16"": 41}",0,,,,477.6469999998808,208.21743552457326,28.309689910369723,"James runs 3 sprints 3 times a week, so he runs 3 * 3 = 9 sprints per week.
+Each sprint is 60 meters, so he runs 9 * 60 = 540 meters per week.
+#### 540
+The answer is: 540",540.0,True,True,2026-12-12 13:16:39,2026-12-12 13:16:48,4,False
+fastdllm,direct,gsm8k_0004,bf16,0.0,,63.746081024874,15.451700534962583,15.9143576429924,73,37.907022,1.2004314270019532,15.32461404800415,1.0,0.0,0.0,0.0,"{""bf16"": 73}",0,,,,790.8450000006706,340.3144700048333,28.309689910369723,"Wendi feeds each of her chickens three cups of feed per day, so she needs a total of 3 * 20 = 60 cups of feed per day.
+In the morning, she gives her chickens 15 cups of feed.
+In the afternoon, she gives her chickens 25 cups of feed.
+So far, she has given her chickens 15 + 25 = 40 cups of feed.
+Therefore, she needs to give her chickens 60 - 40 = 20 cups of feed in the final meal of the day.
+The answer is: 20",20.0,True,True,2026-12-12 13:16:48,2026-12-12 13:17:04,4,False
+fastdllm,direct,gsm8k_0005,bf16,0.0,,62.92157300049439,18.233100745012052,18.68787597998744,90,38.652523,1.3353227558135987,18.08639197796583,1.0,0.0,0.0,0.0,"{""bf16"": 90}",0,,,,924.3300000000745,395.28202592318337,28.309689910369723,"First, let's calculate the cost of the first 8 glasses, which are priced at $5 each. The cost of the first 8 glasses is 8 * $5 = $40.
+Next, let's calculate the cost of the remaining 8 glasses, which are priced at 60% of the original price. The cost of the remaining 8 glasses is 8 * 0.6 * $5 = $24.
+Finally, let's add the cost of the first 8 glasses and the cost of the remaining 8 glasses to find the total cost. The total cost is $40 + $24 = $64.
+Therefore, Kylar needs to pay $64 for the glasses.
+The answer is: 64",64.0,True,True,2026-12-12 13:17:04,2026-12-12 13:17:23,4,False
+fastdllm,direct,gsm8k_0006,bf16,0.0,,64.34332497883588,10.991388880007435,11.459040987014305,49,28.444368,0.8048821096420288,10.857324399985373,1.0,0.0,0.0,0.0,"{""bf16"": 49}",0,,,,567.4499999992549,243.04810298666297,28.309689910369723,"If Seattle has 20 sheep, and Charleston has 4 times as many sheep as Seattle, then Charleston has 4 * 20 = 80 sheep.
+Toulouse has twice as many sheep as Charleston, so Toulouse has 2 * 80 = 160 sheep.
+Therefore, Toulouse, Charleston, and Seattle have 20 + 80 + 160 = 260 sheep together.
+The answer is: 260",260.0,True,True,2026-12-12 13:17:23,2026-12-12 13:17:35,4,False
+fastdllm,direct,gsm8k_0007,bf16,0.0,,67.71280197426677,25.178208154975437,26.052314164000563,127,47.943104,1.8427269430160522,25.037163802422583,1.0,0.0,0.0,0.0,"{""bf16"": 127}",0,,,,1279.679999999702,542.147064569313,28.309689910369723,"Carla can download 2 GB/minute, so she can download 200 GB / 2 GB/minute = 100 minutes.
+40% of the way through the download is 40% * 100 minutes = 40 minutes.
+So Carla downloads 40 minutes * 2 GB/minute = 80 GB before the restart.
+She still has 200 GB - 80 GB = 120 GB left to download.
+So it takes her 120 GB / 2 GB/minute = 60 minutes to download the remaining 120 GB.
+Then it takes her 20 minutes to restart the download.
+So in total, it takes her 40 minutes + 60 minutes + 20 minutes = 120 minutes to download the file.
+The answer is: 120",120.0,False,True,2026-12-12 13:17:35,2026-12-12 13:18:01,4,False
+fastdllm,direct,gsm8k_0008,bf16,0.0,,168.00983902066946,18.800727772002574,19.70292493602028,92,41.864097,1.4223309755325317,18.67406325880438,1.0,0.0,0.0,0.0,"{""bf16"": 92}",0,,,,971.1269999984652,413.34330473243983,28.309689910369723,"John drives for 3 hours at a speed of 60 mph, so he covers a distance of 3 * 60 = 180 miles.
+He then turns around and tries to get home in 4 hours.
+For the first 2 hours in standstill traffic, he covers no distance.
+For the next half-hour, he drives at a speed of 30 mph, so he covers a distance of 0.5 * 30 = 15 miles.
+For the remaining 1.5 hours, he drives at a speed of 80 mph, so he covers a distance of 1.5 * 80 = 120 miles.
+In total, he covers a distance of 0 + 15 + 120 = 135 miles.
+Therefore, at the end of the 4 hours, he is 180 - 135 = 45 miles from home.
+The answer is: 45",45.0,True,True,2026-12-12 13:18:01,2026-12-12 13:18:20,4,False
+fastdllm,direct,gsm8k_0009,bf16,0.0,,63.429887988604605,15.78712292900309,16.241019797045738,76,35.67037,1.1526253776550293,15.655884886160493,1.0,0.0,0.0,0.0,"{""bf16"": 76}",0,,,,801.5240000002086,341.74576571766795,28.309689910369723,"Eliza's rate per hour for the first 40 hours is $10, so her earnings for the first 40 hours is $10 x 40 = $400.
+She worked a total of 45 hours, so she worked 45 - 40 = 5 hours of overtime.
+Her overtime pay is 1.2 times her regular hourly rate, which is 1.2 x $10 = $12 per hour.
+Her earnings for the overtime hours is $12 x 5 = $60.
+Therefore, her total earnings for the week is $400 + $60 = $460.
+The answer is: 460",460.0,True,True,2026-12-12 13:18:20,2026-12-12 13:18:37,4,False
+dllm_cache,direct,gsm8k_0000,bf16,0.0,,63.03507596021518,53.458414208027534,53.91162234102376,256,480.032992,6.004166658401489,53.33761822618544,1.0,0.0,0.0,0.0,"{""bf16"": 256}",0,,,,2885.821000000462,1359.5996889611188,28.309689910369723,"Janet's ducks lay 16 eggs per day.
+She eats 3 eggs for breakfast every morning, so she has 16 - 3 = 13 eggs left.
+She bakes muffins for her friends every day with 4 eggs, so she has 13 - 4 = 9 eggs left.
+She sells the remainder at the farmers' market daily for $2 per fresh duck egg, so she makes 9 * $2 = $18 every day at the farmers' market.
+The answer is: 18",18.0,True,True,2026-12-12 13:18:37,2026-12-12 13:19:30,4,False
+dllm_cache,direct,gsm8k_0001,bf16,0.0,,64.95731195900589,54.09933330502827,54.57844854798168,256,475.832324,5.72553962135315,53.97215526923537,1.0,0.0,0.0,0.0,"{""bf16"": 256}",0,,,,2876.644999999553,1331.5460458171228,28.309689910369723,"The robe takes 2 bolts of blue fiber.
+It takes half that much white fiber, so it takes 2/2 = 1 bolt of white fiber.
+In total, the robe takes 2 + 1 = 3 bolts of fiber.
+The answer is: 3",3.0,True,True,2026-12-12 13:19:31,2026-12-12 13:20:25,4,False
+dllm_cache,direct,gsm8k_0002,bf16,0.0,,64.97407000279054,56.92564838397084,57.402121471997816,256,479.344792,6.062903300285339,56.806502607651055,1.0,0.0,0.0,0.0,"{""bf16"": 256}",0,,,,3058.1790000014007,1433.1427409317669,28.309689910369723,"The total cost of the house is $80,000 + $50,000 = $130,000.
+The value of the house increased by 150%, so the new value is $130,000 * 1.5 = $195,000.
+The profit is the difference between the new value and the total cost, so the profit is $195,000 - $130,000 = $65,000.
+#### 65000",65000.0,False,True,2026-12-12 13:20:25,2026-12-12 13:21:23,4,False
+dllm_cache,direct,gsm8k_0003,bf16,0.0,,69.06001997413114,67.65167287900113,68.14200240699574,256,476.964914,5.847357524871827,67.52800365258008,1.0,0.0,0.0,0.0,"{""bf16"": 256}",0,,,,3529.3980000000447,1600.3190419863279,28.309689910369723,"James runs 3 sprints 3 times a week, so he runs a total of 3 * 3 = 9 sprints per week.
+Each sprint is 60 meters, so he runs a total of 9 * 60 = 540 meters per week.
+#### 540
+The answer is: 540",540.0,True,True,2026-12-12 13:21:23,2026-12-12 13:22:31,4,False
+dllm_cache,direct,gsm8k_0004,bf16,0.0,,63.70164698455483,55.07242145499913,55.533845325990114,256,483.989985,6.768457624435425,54.961904760450125,1.0,0.0,0.0,0.0,"{""bf16"": 256}",0,,,,3021.984999999404,1449.8390592901887,28.309689910369723,"Wendi feeds each of her chickens 3 cups of feed per day, so she needs a total of 3 * 20 = 60 cups of feed per day.
+In the morning, she gives her chickens 15 cups of feed.
+In the afternoon, she gives her chickens another 25 cups of feed.
+So far, she has given her chickens 15 + 25 = 40 cups of feed.
+Therefore, she needs to give her chickens 60 - 40 = 20 cups of feed in the final meal of the day.
+The answer is: 20",20.0,True,True,2026-12-12 13:22:31,2026-12-12 13:23:26,4,False
+dllm_cache,direct,gsm8k_0005,bf16,0.0,,63.05924599291757,54.95629988797009,55.399273317016196,256,481.172633,6.479390312194824,54.837806140072644,1.0,0.0,0.0,0.0,"{""bf16"": 256}",0,,,,2963.4030000008643,1395.0667511363163,28.309689910369723,"Kylar wants to buy 16 glasses, so he will need to pay for 16 glasses.
+The first glass costs $5, and every second glass costs 60% of the price, which is $5 * 0.6 = $3.
+So, the cost of the first glass is $5, and the cost of every second glass is $3.
+Since Kylar wants to buy 16 glasses, he will need to pay for 16 glasses.
+Out of these 16 glasses, 8 glasses will be the first glass, and 8 glasses will be the second glass.
+So, the total cost of the first glasses is 8 * $5 = $40.
+And the total cost of the second glasses is 8 * $3 = $24.
+Therefore, the total cost of the 16 glasses is $40 + $24 = $64.
+#### 64
+The answer is: 64",64.0,True,True,2026-12-12 13:23:26,2026-12-12 13:24:22,4,False
+dllm_cache,direct,gsm8k_0006,bf16,0.0,,64.92830399656668,54.83739218697883,55.30096028500702,256,477.516891,5.958383261680603,54.725720496848226,1.0,0.0,0.0,0.0,"{""bf16"": 256}",0,,,,2930.021999999881,1364.4689625856606,28.309689910369723,"If Seattle has 20 sheep, then Charleston has 4 times as many sheep as Seattle, so Charleston has 4 * 20 = 80 sheep.
+Toulouse has twice as many sheep as Charleston, so Toulouse has 2 * 80 = 160 sheep.
+The total number of sheep is 20 + 80 + 160 = 260 sheep.
+#### 260
+The answer is: 260",260.0,True,True,2026-12-12 13:24:22,2026-12-12 13:25:17,4,False
+dllm_cache,direct,gsm8k_0007,bf16,0.0,,63.067227019928396,53.74942538602045,54.21975617000135,256,481.201381,6.2621157836914065,53.622774311341345,1.0,0.0,0.0,0.0,"{""bf16"": 256}",0,,,,2901.2039999999106,1366.259515811317,28.309689910369723,"Carla can download 2 GB/minute, so it takes her 200/2 = 100 minutes to download the file.
+40% of the way through the download, Carla has downloaded 200 * 40 / 100 = 80 GB.
+She has downloaded 80 GB in 80 / 2 = 40 minutes.
+After the restart, Carla has to download 200 - 80 = 120 GB.
+She has to download 120 GB in 120 / 2 = 60 minutes.
+Carla spends 40 + 20 + 60 = 120 minutes downloading the file.
+The answer is: 120",120.0,False,True,2026-12-12 13:25:17,2026-12-12 13:26:11,4,False
+dllm_cache,direct,gsm8k_0008,bf16,0.0,,62.725402996875346,57.385384512948804,57.838147616013885,256,487.315877,7.363685363769531,57.26067207381129,1.0,0.0,0.0,0.0,"{""bf16"": 256}",0,,,,3158.2980000004172,1520.9179760008742,28.309689910369723,"John drives for 3 hours at a speed of 60 mph, so he covers a distance of 3 * 60 = 180 miles.
+He then turns around and tries to get home in 4 hours.
+He spends the first 2 hours in standstill traffic, so he covers a distance of 2 * 0 = 0 miles.
+He spends the next half-hour driving at a speed of 30 mph, so he covers a distance of 0.5 * 30 = 15 miles.
+He spends the remaining 1.5 hours driving at a speed of 80 mph, so he covers a distance of 1.5 * 80 = 120 miles.
+The total distance he covers in the 4 hours is 0 + 15 + 120 = 135 miles.
+Since he started 180 miles away from home and covered 135 miles, he is 180 - 135 = 45 miles from home at the end of those 4 hours.
+#### 45
+The answer is: 45",45.0,True,True,2026-12-12 13:26:11,2026-12-12 13:27:09,4,False
+dllm_cache,direct,gsm8k_0009,bf16,0.0,,63.65159497363493,54.34302778803976,54.81056012795307,256,479.60287,6.127986138343811,54.22313003707677,1.0,0.0,0.0,0.0,"{""bf16"": 256}",0,,,,2945.644999999553,1393.975038963527,28.309689910369723,"Eliza's earnings for the first 40 hours are $10 x 40 = $400.
+For the overtime hours, she earns 1.2 times her regular hourly rate, which is $10 x 1.2 = $12 per hour.
+She worked 45 - 40 = 5 overtime hours.
+So, her earnings for the overtime hours are $12 x 5 = $60.
+Therefore, Eliza's total earnings for this week are $400 + $60 = $460.
+The answer is: 460",460.0,True,True,2026-12-12 13:27:09,2026-12-12 13:28:04,4,False

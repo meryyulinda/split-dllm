@@ -1,0 +1,29 @@
+user,j,question,case_id,start,end,cloud_gen_s,n_steps,cloud_ms,sample_ms,wire_ms,edge_ms_reported,up_bytes,down_bytes,edge_wall_s,edge_steps,edge_compute_ms,edge_sleep_ms,edge_up_bytes,edge_down_bytes,edge_codec_steps,config,split,link,backend,mbps,rtt_ms,users,slowdown,edge_mode,latency_s,ok,text
+0,0,0,gsm8k_0000,1797108523.0338254,1797108537.847001,14.790622793138027,256,0.0,0.0,0.0,0.0,0,0,14.812985532917082,0,0.0,0.0,959,3373,{},cloud_only,0,paper,dllm_cache,100.0,20.0,1,1.0,compute,14.812985532917082,True,"Janet sells 16 - 3 - 4 = 9 eggs per day at the farmers' market.
+Therefore, she makes 9 * $2 = $18 per day.
+The answer is: 18"
+0,1,1,gsm8k_0001,1797108537.8470151,1797108552.6703277,14.801283238455651,256,0.0,0.0,0.0,0.0,0,0,14.82318940293044,0,0.0,0.0,739,3351,{},cloud_only,0,paper,dllm_cache,100.0,20.0,1,1.0,compute,14.82318940293044,True,"The robe takes 2 bolts of blue fiber and 1 bolt of white fiber.
+So, in total, it takes 2 + 1 = 3 bolts.
+#### 3
+The answer is: 3"
+1,0,1,gsm8k_0001,1797108567.5816295,1797108595.6939886,28.089446488767862,256,0.0,0.0,0.0,0.0,0,0,28.11203293781728,0,0.0,0.0,739,3351,{},cloud_only,0,paper,dllm_cache,100.0,20.0,2,1.0,compute,28.11203293781728,True,"The robe takes 2 bolts of blue fiber and 1 bolt of white fiber.
+So, in total, it takes 2 + 1 = 3 bolts.
+#### 3
+The answer is: 3"
+0,0,0,gsm8k_0000,1797108567.5817022,1797108595.7009575,28.09642393328249,256,0.0,0.0,0.0,0.0,0,0,28.11894255317748,0,0.0,0.0,959,3373,{},cloud_only,0,paper,dllm_cache,100.0,20.0,2,1.0,compute,28.11894255317748,True,"Janet sells 16 - 3 - 4 = 9 eggs per day at the farmers' market.
+Therefore, she makes 9 * $2 = $18 per day.
+The answer is: 18"
+0,0,0,gsm8k_0000,1797108817.5376968,1797108883.2857053,65.72536027431488,256,11425.907707214355,1727.851746916771,52491.964221931994,2435.1322059631348,479329536,13044,65.74782659765333,256,2435.1322059631348,4870.2644119262695,479330491,13330,{},split4,4,paper,dllm_cache,100.0,20.0,1,3.0,replay,65.74782659765333,True,"Janet sells 16 - 3 - 4 = 9 eggs per day at the farmers' market.
+Therefore, she makes 9 * $2 = $18 per day.
+The answer is: 18"
+0,1,1,gsm8k_0001,1797108883.2857177,1797108947.720135,64.41229399200529,256,11396.566013336182,1711.5190722942352,51268.827475607395,2112.934881210327,476254464,13044,64.43428605236113,256,2112.934881210327,4225.869762420654,476255199,13326,{},split4,4,paper,dllm_cache,100.0,20.0,1,3.0,replay,64.43428605236113,True,"The robe takes 2 bolts of blue fiber and 1 bolt of white fiber.
+So, in total, it takes 2 + 1 = 3 bolts.
+#### 3
+The answer is: 3"
+0,0,0,gsm8k_0000,1797109013.5661995,1797109079.3081498,65.71980055142194,256,11416.167400360107,1797.317338347435,52425.677918829024,2435.1322059631348,479329536,13044,65.74175701849163,256,2435.1322059631348,4870.2644119262695,479330491,13330,{},split4,4,paper,dllm_cache,100.0,20.0,2,3.0,replay,65.74175701849163,True,"Janet sells 16 - 3 - 4 = 9 eggs per day at the farmers' market.
+Therefore, she makes 9 * $2 = $18 per day.
+The answer is: 18"
+1,0,1,gsm8k_0001,1797109013.5666485,1797109078.3720593,64.78256033174694,256,11785.94100189209,1709.8820147514343,51211.93850878626,2112.934881210327,476254464,13044,64.80515140388161,256,2112.934881210327,4225.869762420654,476255199,13324,{},split4,4,paper,dllm_cache,100.0,20.0,2,3.0,replay,64.80515140388161,True,"The robe takes 2 bolts of blue fiber and 1 bolt of white fiber.
+So, in total, it takes 2 + 1 = 3 bolts.
+#### 3
+The answer is: 3"
