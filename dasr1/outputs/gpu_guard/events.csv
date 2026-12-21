@@ -8,3 +8,35 @@ time,event,count,gpus,foreign
 2026-12-11 17:38:44,BUSY,3,1,GPU 1 pid 3364521 SM 39% python scripts/07_train_transformer.py --config configs/r24.yaml --exp runs/20261211_172308_r24_confirm/sets/n1_p3_mix_v; GPU 1 pid 3364523 SM 39% python scripts/07_train_transformer.py --config configs/r24.yaml --exp runs/20261211_172308_r24_confirm/sets/n1_p5_mix_v; GPU 1 pid 3364526 SM 19% python scripts/07_train_transformer.py --config configs/r24.yaml --exp runs/20261211_172308_r24_confirm/sets/n1_p5_mix_v
 2026-12-11 18:10:07,CLEAN,3,1,
 2026-12-11 18:52:18,BUSY,4,1,GPU 1 pid 3611724 SM 16% python -u scripts/attack_split.py configs/b1_12b_a6000.yaml --protocol prefill_split --sigmas 0 10 --split val --n-test 
+2026-12-15 22:08:22,CLEAN,4,1,
+2026-12-15 22:09:42,BUSY,5,1,GPU 1 pid 1315493 SM 7% /mnt/mydisk/sam/DIP_final_project/dip_quality_v42_v45/envs/supir/bin/python -u /mnt/mydisk/sam/DIP_final_project/dip_qua
+2026-12-16 11:30:12,CLEAN,5,1,
+2026-12-16 12:17:16,BUSY,6,1,GPU 1 pid 1674876 SM 34% ray::FederatedTrainerActor.train_tera_cpsc_sample_dp
+2026-12-16 14:12:12,CLEAN,6,1,
+2026-12-16 14:26:13,BUSY,7,1,GPU 1 pid 2356866 SM 30% ray::FederatedTrainerActor.train_tera_cpsc_sample_dp
+2026-12-16 15:31:29,CLEAN,7,1,
+2026-12-16 15:35:35,BUSY,8,1,GPU 1 pid 2744462 SM 7% /mnt/mydisk/sam/DIP_final_project/dip_quality_v53_restoration/envs/rcod/bin/python -u /mnt/mydisk/sam/DIP_final_project/
+2026-12-16 16:39:16,CLEAN,8,1,
+2026-12-16 16:51:29,BUSY,9,1,GPU 1 pid 3102063 SM 8% /mnt/mydisk/sam/DIP_final_project/dip_quality_v53_restoration/envs/rcod/bin/python -u /mnt/mydisk/sam/DIP_final_project/
+2026-12-17 02:33:28,CLEAN,9,1,
+2026-12-17 02:49:22,BUSY,10,1,GPU 1 pid 1936784 SM 31% ray::FederatedTrainerActor.train_tera_har_sample_dp
+2026-12-17 03:50:23,CLEAN,10,1,
+2026-12-17 11:20:56,BUSY,11,1,GPU 1 pid 3951123 SM 30% ../.venv/bin/python -Bu train.py
+2026-12-17 11:54:05,CLEAN,11,1,
+2026-12-17 12:15:13,BUSY,12,1,GPU 1 pid 4188390 SM 33% ray::FederatedTrainerActor.train_tera_cpsc_sample_dp
+2026-12-17 13:20:29,CLEAN,12,1,
+2026-12-17 13:37:45,BUSY,13,1,GPU 1 pid 436714 SM 46% ray::FederatedTrainerActor.train_tera_no_dp
+2026-12-18 12:41:48,CLEAN,13,1,
+2026-12-18 12:43:28,BUSY,14,1,GPU 1 pid 3422624 SM 18% /mnt/mydisk/brian/vflair-llm/venv/bin/python -B /mnt/mydisk/brian/splitllm-cls/codex_analysis/system_disk_vflair_case.py
+2026-12-21 08:06:00,CLEAN,14,1,
+2026-12-21 12:18:52,BUSY,15,1,GPU 1 pid 1224141 SM 31% /home/york/anaconda3/envs/csi/bin/python src/train.py --name v3_dm_mix --gpu 1 --arch shared --width 32 --prep demean --
+2026-12-21 13:46:13,CLEAN,15,1,
+2026-12-21 13:53:15,BUSY,16,1,GPU 1 pid 1596334 SM 14% .venv/bin/python -Bu baseline01/run.py base sft02
+2026-12-21 14:02:14,CLEAN,16,1,
+2026-12-21 14:04:10,BUSY,17,1,GPU 1 pid 1637175 SM 30% /home/york/anaconda3/envs/csi/bin/python src/train.py --name v3_w48_e80 --gpu 1 --arch shared --prep demean_pc --mixup 0
+2026-12-21 15:04:29,CLEAN,17,1,
+2026-12-21 16:04:46,BUSY,18,1,GPU 1 pid 2044595 SM 14% /home/york/anaconda3/envs/csi/bin/python src/train.py --name full_tf_s7 --gpu 1 --arch shared --prep demean_pc --mixup 0
+2026-12-21 16:14:19,CLEAN,18,1,
+2026-12-21 16:14:33,BUSY,19,1,GPU 1 pid 2073700 SM 15% /usr/local/bin/ollama runner --model /mnt/mydisk/REVERIE-TSC_Classifier/ecg_50patterns/ecg_ang_work/patterns50/reverie_s
+2026-12-21 16:30:02,CLEAN,19,1,
+2026-12-21 17:25:38,BUSY,20,1,GPU 1 pid 2261298 SM 6% /mnt/mydisk/sam/conda_envs/dl/bin/python code/v35/v35_compare.py --root . --out results/v35_cmp_g1 --methods cnn_lp_onli
