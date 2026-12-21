@@ -43,17 +43,17 @@ Dream, split after layer 4, latency emulated at 100 Mbit/s with a 20 ms round tr
 
 ## The DASR framework
 
-`dasr_framework/` is the end-to-end runtime, with a cloud server for any number of edge devices and an edge client. It builds on the research code in `dasr1/` (protocol, caches and split runtime in `dasr1/src`, settings in `dasr1/configs`) and writes its logs to `dasr1/outputs/`.
+`dasr_framework/` is the end-to-end runtime, with a cloud server for any number of edge devices and an edge client. It builds on the research code in `dasr_experiments/` (protocol, caches and split runtime in `dasr_experiments/src`, settings in `dasr_experiments/configs`) and writes its logs to `dasr_experiments/outputs/`.
 
 ```bash
 cd split-dllm
 # cloud (one GPU): both backends, split after layer 4, listens on 127.0.0.1:7000
 CUDA_VISIBLE_DEVICES=1 python -m dasr_framework.cloud --split 4 --port 7000
-# edge (another GPU or machine; for a remote machine use an SSH tunnel, see dasr1/experiments/EXP21_NOTES.md)
+# edge (another GPU or machine; for a remote machine use an SSH tunnel, see dasr_experiments/experiments/EXP21_NOTES.md)
 CUDA_VISIBLE_DEVICES=2 python -m dasr_framework.edge --cloud 127.0.0.1:7000 --prompt "What is 17 * 23?"
 ```
 
-From `dasr1/`, run the same commands with `PYTHONPATH=..` in front.
+From `dasr_experiments/`, run the same commands with `PYTHONPATH=..` in front.
 
 ```python
 from dasr_framework.edge import DASREdge, Request
@@ -69,11 +69,11 @@ For every request, the edge
 * **lowers γ** (Fast-dLLM, opt-in with `allow_lower_gamma=True`) at steps at which the link takes more than half of the step time.
 * **refreshes the dLLM-Cache** with the adaptive rule by default, because the task of a request is unknown (`refresh="official"` uses dLLM-Cache's GSM8K schedule).
 
-The cloud serves every connection in its own thread and CUDA stream on one copy of the model (no batching). Fast-dLLM answers run concurrently, dLLM-Cache answers one at a time. The wire protocol is in `dasr1/src/remote_split.py`.
+The cloud serves every connection in its own thread and CUDA stream on one copy of the model (no batching). Fast-dLLM answers run concurrently, dLLM-Cache answers one at a time. The wire protocol is in `dasr_experiments/src/remote_split.py`.
 
 Smoke test (one GPU; checks the framework's answers against the prototype's; `N=10 TAG=n10` gives the 10-problem check in `outputs/dasr_smoke_n10`):
 ```bash
-cd split-dllm/dasr1
+cd split-dllm/dasr_experiments
 GPU=1 N=10 TAG=n10 nohup bash experiments/run_dasr_smoke.sh > dasr_smoke.log 2>&1 &
 ```
 
@@ -81,7 +81,7 @@ GPU=1 N=10 TAG=n10 nohup bash experiments/run_dasr_smoke.sh > dasr_smoke.log 2>&
 
 ```
 dasr_framework/                  the DASR framework (cloud server, edge client, codecs, codec controller)
-dasr1/
+dasr_experiments/
   configs/experiment_config.py   all settings (models, GPUs, experiment parameters)
   src/                           split runtime, protocol, caches, codecs, network emulator, iLLaDA support
   experiments/                   one script per experiment, run_*.sh launchers, EXP*_NOTES.md
@@ -118,7 +118,7 @@ Each experiment from Exp13 on has an `experiments/EXP*_NOTES.md` (iLLaDA: `ILLAD
 
 ```bash
 git clone https://github.com/meryyulinda/split-dllm.git
-cd split-dllm/dasr1
+cd split-dllm/dasr_experiments
 conda create -n dream python=3.10 -y && conda activate dream
 pip install -r requirements_dream.txt accelerate==1.15.0 nvidia-ml-py pyarrow
 git clone https://github.com/maomaocun/dLLM-cache.git ../../dLLM-cache-official && git -C ../../dLLM-cache-official checkout 17235bf
@@ -127,7 +127,7 @@ git clone https://github.com/NVlabs/Fast-dLLM.git ../../Fast-dLLM && git -C ../.
 
 On a fresh machine, `ROLE=cloud bash experiments/setup_dasr_machine.sh` (or `ROLE=edge`) installs exactly the versions of the December 2026 runs (Python 3.10, PyTorch 2.5.1+cu124, Transformers 4.46.2, Accelerate 1.15.0, the two cache commits above and Dream snapshot 05334cb), checks GPU memory and records the machine in `outputs/env_<role>.txt`. On rented machines, `experiments/vast_watch_dec12.sh` (run on another machine) copies the results back while the runs go on and destroys each rented machine once its copy is verified.
 
-Models and HotpotQA download automatically from Hugging Face. iLLaDA's model code runs with `trust_remote_code`, pinned to the reviewed revision in `src/illada_support.py`. Run the experiments from `dasr1/`; settings are in `configs/experiment_config.py`. Every `experiments/run_*.sh` runs in the background and waits until its GPUs are idle, for example:
+Models and HotpotQA download automatically from Hugging Face. iLLaDA's model code runs with `trust_remote_code`, pinned to the reviewed revision in `src/illada_support.py`. Run the experiments from `dasr_experiments/`; settings are in `configs/experiment_config.py`. Every `experiments/run_*.sh` runs in the background and waits until its GPUs are idle, for example:
 
 ```bash
 nohup bash experiments/run_exp11_clean.sh > exp11_clean.log 2>&1 &   # dLLM-Cache prototype, ~3 h

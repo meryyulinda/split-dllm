@@ -1,7 +1,7 @@
 """DASR edge client: the edge half of the model, the backend selector and the link-aware
 codec choice. Talks to a DASR cloud server (dasr_framework/cloud.py).
 
-Command line (run from the repository root, or from dasr1/ with PYTHONPATH=..):
+Command line (run from the repository root, or from dasr_experiments/ with PYTHONPATH=..):
   python -m dasr_framework.edge --cloud 127.0.0.1:7000 --prompt "What is 17 * 23?"
   python -m dasr_framework.edge --cloud 127.0.0.1:7000 --prompts questions.jsonl --out answers.jsonl
       (one JSON object per line with "prompt" and optional Request fields)
@@ -38,7 +38,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]      # split-dllm/
-ROOT = REPO / "dasr1"                              # research code (src/, configs/), outputs/
+ROOT = REPO / "dasr_experiments"                              # research code (src/, configs/), outputs/
 for _p in (REPO, ROOT):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))

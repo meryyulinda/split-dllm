@@ -2,8 +2,8 @@
 
   python -m dasr_framework.cloud --split 4 --port 7000 [--backends fastdllm,dllm_cache] [--host 127.0.0.1]
 
-Run from the repository root (split-dllm/), or from dasr1/ with PYTHONPATH=.. ; the framework
-uses the research code in dasr1/src and dasr1/configs. Loads Dream once per backend, keeps only layers k+1..L of each (or all
+Run from the repository root (split-dllm/), or from dasr_experiments/ with PYTHONPATH=.. ; the framework
+uses the research code in dasr_experiments/src and dasr_experiments/configs. Loads Dream once per backend, keeps only layers k+1..L of each (or all
 layers with --split 0, cloud-only), and listens for edge connections (protocol:
 src/remote_split.py). Every connection is served in its own thread and CUDA stream on the
 shared model, as in Exp22 (no batching):
@@ -13,9 +13,9 @@ shared model, as in Exp22 (no batching):
 Per answer, the edge's BEGIN says which backend and settings to use (the edge's backend
 selector decides, dasr_framework/edge.py); with allow_lower_gamma, Fast-dLLM's sampler uses the
 lower threshold at the steps at which the edge asks for it.
-One line per answer is appended to dasr1/outputs/dasr_cloud_logs/<backends>_k<split>.jsonl.
+One line per answer is appended to dasr_experiments/outputs/dasr_cloud_logs/<backends>_k<split>.jsonl.
 It listens on 127.0.0.1 by default; a remote edge reaches it through an SSH tunnel
-(see dasr1/experiments/EXP21_NOTES.md) or set --host.
+(see dasr_experiments/experiments/EXP21_NOTES.md) or set --host.
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]      # split-dllm/
-ROOT = REPO / "dasr1"                              # research code (src/, configs/), outputs/
+ROOT = REPO / "dasr_experiments"                              # research code (src/, configs/), outputs/
 for _p in (REPO, ROOT):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
